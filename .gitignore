@@ -1,0 +1,33 @@
+# Local settings and secrets. Keep templates, never real credential values.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+credentials*.json
+*_service_account.json
+.secrets/
+# Python and local development tools.
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+# Disposable generated output. Required evidence remains versioned in logs/.
+build/
+dist/
+*.egg-info/
+.tmp/
+tmp/
+artifacts/tmp/
+# Do not add blanket logs/, *.log or *.pdf rules: failure evidence and slides are required.
