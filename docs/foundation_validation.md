@@ -145,4 +145,10 @@ The existing validator environment was reused without installing application dep
 /Users/sofiyaserbina/Documents/Codex/2026-12-10/referenced-chatgpt-conversation-this-is-an/work/contract-validator/bin/python /Users/sofiyaserbina/Documents/Codex/2026-12-10/referenced-chatgpt-conversation-this-is-an/work/validate_part_a.py /Users/sofiyaserbina/.codex/worktrees/linqo-a1/Linqo
 ```
 
-The CLI returned OK and all static helper checks passed. Runtime tests executed: **0**. PR publication is the remaining Part A.1 step; its actual URL is recorded only after creation. All real team approvals remain pending.
+The CLI returned OK and all static helper checks passed. Runtime tests executed: **0**. The new branch was pushed successfully. The following command created the real PR:
+
+```sh
+gh pr create --repo vesta-12/Linqo --base main --head docs/foundation-contract-pr --title 'docs: establish Linqo architecture and versioned service contracts' --body-file docs/foundation_pr.md
+```
+
+Result: [PR #1](https://github.com/vesta-12/Linqo/pull/1), OPEN and not draft, prepared for genuine review. GitHub reported base main at the empty commit `103001ff5cc94f7392b773fd1fa4b9af697ac643`, head docs/foundation-contract-pr, mergeable=MERGEABLE, reviews=[] and exactly the ten foundation files. MERGEABLE describes Git ancestry/conflicts, not team approval or permission to merge. No merge or approval was performed. The original branch remains unchanged. A documentation-only follow-up records the actual PR link; the final head is reported after that push. All real team approvals remain pending.

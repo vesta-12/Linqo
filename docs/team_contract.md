@@ -64,6 +64,6 @@ Coordinate at least weekly through issues/PRs or dated notes in tasks.md. During
 | Student A acceptance of final contract revision | PENDING | Not yet recorded |
 | Student B identity and agreement | PENDING | Not yet supplied |
 | Student C identity and agreement | PENDING | Not yet supplied |
-| Approved contract PR / exact revision | PENDING | No PR approval claimed |
+| Approved contract PR / exact revision | PENDING | [PR #1](https://github.com/vesta-12/Linqo/pull/1) is open; no approval claimed |
 | Instructor access and registration/checkpoint clarification | PENDING | Not yet verified |
 | Part B explicit authorization | PENDING | Not granted by Part A request |
