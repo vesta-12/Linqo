@@ -1,5 +1,7 @@
 # URL shortening, retrieval and confirmed click publication
 
+> B.2 scope record. Additional B.3 business endpoints are now documented in [Analytics and reports API](analytics_reports_api.md).
+
 Owner: **Sofiya Serbina / vesta-12 (Student A)**. Implementation date: **December 10, 2026**, using the course calendar in Asia/Almaty. Codex assisted implementation, dependency resolution, tests, Docker verification and documentation. This record credits no work, approval or review to Students B/C.
 
 ## Authorization and exact contract reference
