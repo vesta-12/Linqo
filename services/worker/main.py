@@ -49,17 +49,17 @@ async def handle(message, store, dead):
     await message.ack()
     log('quarantined',event_id,reason=reason,attempt=attempts)
 
-async def consume(store, stop):
+async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, logger=log):
     delay = 1
     while not stop.is_set():
         connection = None
         try:
             connection = await aio_pika.connect(os.environ['RABBITMQ_URL'],timeout=10)
             channel = await connection.channel(publisher_confirms=True,on_return_raises=True)
-            await channel.set_qos(prefetch_count=10)
-            queue = await channel.get_queue(QUEUE,ensure=True)
+            await channel.set_qos(prefetch_count=prefetch)
+            queue = await channel.get_queue(queue_name,ensure=True)
             dead = await channel.get_exchange(DEAD,ensure=True)
-            log('connected')
+            logger('connected')
             delay = 1
             async with queue.iterator() as iterator:
                 while not stop.is_set():
@@ -74,9 +74,9 @@ async def consume(store, stop):
                             incoming.result()  # unacked delivery is returned on close
                         break
                     message = incoming.result()
-                    await handle(message,store,dead)
+                    await handler(message,store,dead)
         except Exception as exc:
-            log('connection_or_delivery_failure',error_type=type(exc).__name__)
+            logger('connection_or_delivery_failure',error_type=type(exc).__name__)
         finally:
             if connection is not None:
                 try:
@@ -96,7 +96,15 @@ async def main():
     for sig in (signal.SIGTERM,signal.SIGINT):
         loop.add_signal_handler(sig,stop.set)
     with MongoClient(os.environ['MONGODB_WORKER_URI'],timeoutMS=15000) as client:
-        await consume(ClickStore(client,os.environ.get('MONGODB_DATABASE','linqo')),stop)
+        database = os.environ.get('MONGODB_DATABASE','linqo')
+        clicks = ClickStore(client,database)
+        if not os.environ.get('REPORT_FUNCTION_URL'):
+            await consume(clicks,stop)
+        else:
+            from .report_store import ReportStore
+            from .report_consumer import handle_report, reconcile, log as report_log, QUEUE as report_queue
+            reports = ReportStore(client,database)
+            await asyncio.gather(consume(clicks,stop), consume(reports,stop,report_queue,1,handle_report,report_log), reconcile(reports,stop))
 
 if __name__ == '__main__':
     asyncio.run(main())
