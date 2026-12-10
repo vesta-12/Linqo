@@ -1,0 +1,41 @@
+# Test-only snapshot-capable MongoDB and seeded MinIO; no Worker/function deployment.
+services:
+  mongodb-test:
+    entrypoint: [bash, /test/start_mongo.sh]
+    command: []
+    environment:
+      TEST_MONGO_REPLICA_KEY: ${TEST_MONGO_REPLICA_KEY:?Generated test key required}
+    volumes:
+      - ./tests/integration/fixtures/start_mongo.sh:/test/start_mongo.sh:ro
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+  minio-test:
+    image: ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z@sha256:a4938f37f1be1841b8e7b627ad0207b265345fd0d063e42d7410c78af0e63e68
+    command: [server, /data, --console-address, ':9001']
+    environment:
+      MINIO_ROOT_USER: ${TEST_S3_ACCESS_KEY:?Generated test key required}
+      MINIO_ROOT_PASSWORD: ${TEST_S3_SECRET_KEY:?Generated test secret required}
+      MINIO_BROWSER: 'off'
+    networks: [linqo_internal, local_access]
+    ports:
+      - {target: 9000, published: '0', host_ip: 127.0.0.1}
+    volumes:
+      - minio_test_data:/data
+      - ./tests/integration/fixtures/minio_health.sh:/test/health.sh:ro
+    healthcheck:
+      test: [CMD, bash, /test/health.sh]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    mem_limit: 512m
+    cpus: 1
+    labels: {linqo.test-only: 'true'}
+    restart: 'no'
+  api-1:
+    depends_on:
+      minio-test: {condition: service_healthy}
+  api-2:
+    depends_on:
+      minio-test: {condition: service_healthy}
+
+volumes:
+  minio_test_data:
