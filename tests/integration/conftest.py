@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class Stack:
     def __init__(self):
-        self.project = 'linqo-b3-' + secrets.token_hex(5)
+        self.project = 'linqo-b4-' + secrets.token_hex(5)
         self.directory = tempfile.TemporaryDirectory(prefix=self.project)
         self.env_file = Path(self.directory.name) / '.env'
         with socket.socket() as listener:
@@ -52,6 +52,8 @@ class Stack:
             'TEST_MONGO_USER': self.mongo_user,
             'TEST_MONGO_PASS': self.mongo_password,
             'RABBITMQ_URL': f'amqp://{self.user}:{self.password}@rabbitmq:5672/linqo',
+            'MONGODB_DATABASE': 'linqo',
+            'MONGODB_LINKS_COLLECTION': 'links',
             'MONGODB_URI': f'mongodb://{self.mongo_user}:{self.mongo_password}@mongodb-test:27017/linqo?authSource=admin&directConnection=true',
         }
         # O_EXCL and mode 0600 apply before credentials are written.
@@ -65,7 +67,7 @@ class Stack:
                         '-f', 'docker-compose.yml', '-f', 'docker-compose.api.yml',
                         '-f', 'docker-compose.integration.yml', '-f', 'docker-compose.reports-test.yml']
         self.client = httpx.Client(base_url=self.base_url, follow_redirects=False, timeout=8, trust_env=False)
-        self.evidence = {'phase': 'B.3', 'project': self.project,
+        self.evidence = {'phase': 'B.4 backend quality audit', 'project': self.project,
                          'started_at': datetime.now(timezone.utc).isoformat(),
                          'scope': 'Two real API instances, isolated one-member test replica set and seeded MinIO, real RabbitMQ and nginx; not F6 or the final replica set',
                          'commands': [], 'requests': [], 'observations': {}, 'tests': []}
@@ -183,7 +185,11 @@ class Stack:
     def finish(self):
         try:
             for service in ['api-1','api-2','nginx']:
-                self.evidence['observations'][service + '_logs'] = self.dc('logs','--no-color','--no-log-prefix',service)
+                try:
+                    self.evidence['observations'][service + '_logs'] = self.dc('logs','--no-color','--no-log-prefix',service)
+                except Exception as error:
+                    # Evidence capture must never prevent disposal of this isolated test project.
+                    self.evidence.setdefault('log_capture_errors', {})[service] = self.sanitize(str(error))
             self.dc('down','--volumes','--remove-orphans', timeout=90)
             assert not self.dc('ps','--all','--quiet'), 'Test containers remain'
             self.evidence['cleanup'] = 'PASS: isolated containers, networks and volumes removed'
@@ -217,3 +223,9 @@ def pytest_runtest_makereport(item, call):
     report = outcome.get_result()
     if 'stack' in item.funcargs and report.when == 'call':
         item.funcargs['stack'].evidence['tests'].append({'test': item.name, 'outcome': report.outcome, 'seconds': round(report.duration, 3)})
+
+
+@pytest.fixture
+def stack_factory():
+    """Construct runner state without starting Docker for isolation/cleanup regressions."""
+    return Stack

@@ -25,7 +25,7 @@ def main():
     run_id = uuid.uuid4().hex[:10]
     names = []
     marker = "request-canary-" + run_id
-    result = {"phase": "Part B.3 process isolation", "status": "FAIL", "image": args.image,
+    result = {"phase": "API process isolation", "status": "FAIL", "image": args.image,
               "started_at": datetime.now(timezone.utc).isoformat(), "checks": [], "commands": []}
     started = time.perf_counter()
 

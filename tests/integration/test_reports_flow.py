@@ -213,3 +213,17 @@ def test_real_download_missing_object_and_storage_recovery(stack):
     finally:
         stack.recover('minio-test')
     assert stack.request('GET',f'/api/v1/reports/{key}/download').content == expected
+
+
+def test_json_contract_errors_through_real_nginx(stack):
+    code = create(stack)['code']
+    for path,field in [('/api/v1/links','original_url'),(f'/api/v1/links/{code}/reports','format')]:
+        for body,media,status,error in [(b'\xff','application/json',400,'MALFORMED_JSON'),
+            (('{"'+field+'":NaN}').encode(),'application/json',400,'MALFORMED_JSON'),
+            (b'{}','application/vnd.example+json',422,'INVALID_REQUEST')]:
+            response = stack.request('POST',path,content=body,
+                headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+            assert response.status_code == status
+            validate('error',response.json())
+            assert response.json()['error']['code'] == error
+            assert response.headers['x-served-by'] == response.json()['served_by']
