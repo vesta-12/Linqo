@@ -1,0 +1,3 @@
+# B-4 increment 1 — local event-driven CSV generator
+
+Private `report-generator` service, no MongoDB or broker credentials, no durable local state, contract 1.0 POST /invoke. This is local FaaS emulation, not cloud deployment. It validates the immutable invocation/hash, writes deterministic UTF-8 CSV to the private bucket and returns metadata. The next increment wires the report consumer, renewable lease, reconciliation, independent object verification and ACK logic. The test uses a synthetic snapshot, not a real API job, and leaves one uniquely named test object for persistence verification (no delete credential). Run only in the isolated development project. No live results claimed until the test is executed.
