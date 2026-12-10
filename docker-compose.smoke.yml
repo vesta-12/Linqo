@@ -1,0 +1,67 @@
+# Test-only overlay. Never start this file as the production API stack.
+x-fixture: &fixture
+  image: python:3.12.16-alpine3.24@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+  user: "65534:65534"
+  command: [python, -B, /fixture/fixture.py]
+  volumes:
+    - ./tests/infrastructure/fixture.py:/fixture/fixture.py:ro
+  networks:
+    - linqo_internal
+  read_only: true
+  tmpfs:
+    - /tmp:size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  labels:
+    linqo.test-only: "true"
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/fixture', timeout=1).read()"]
+    interval: 3s
+    timeout: 2s
+    retries: 10
+  restart: "no"
+
+services:
+  rabbitmq:
+    restart: "no"
+    ports: !override
+      - {target: 5672, published: "0", host_ip: 127.0.0.1}
+      - {target: 15672, published: "0", host_ip: 127.0.0.1}
+    labels:
+      linqo.test-only: "true"
+  api-1:
+    <<: *fixture
+    environment:
+      FIXTURE_ID: api-1
+  api-2:
+    <<: *fixture
+    environment:
+      FIXTURE_ID: api-2
+  nginx:
+    image: nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5
+    user: nginx
+    entrypoint: [nginx]
+    command: [-g, "daemon off;"]
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - {target: 8080, published: "0", host_ip: 127.0.0.1}
+    networks:
+      - linqo_internal
+      - local_access
+    depends_on:
+      api-1: {condition: service_healthy}
+      api-2: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/nginx-healthz]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    labels:
+      linqo.test-only: "true"
+    restart: "no"
