@@ -30,13 +30,13 @@ Directory ownership is responsibility, not permission to impersonate another aut
 
 ## Contract-first workflow and implementation gate
 
-1. Prepare the foundation PR on `docs/foundation-contract`, targeting `main` once a real base exists. No direct commits/merges into main in Part A.
+1. Review the foundation PR from `docs/foundation-contract-pr` into `main`. Part A.1 explicitly authorized an empty initial main baseline and default-branch setup. The original `docs/foundation-contract` and its published commits remain unchanged; the review branch replays them with provenance. No contract or runtime files have been merged into main.
 2. Confirm the actual roster, roles, topic, instructor repository access, local variant, public API/message/function/probe contracts and version policy.
 3. The PR author records explicit acceptance of the final contract revision. Both other students review substantively and approve from their own accounts. GitHub does not allow an author to self-approve; author acceptance plus the two other approvals records all three students' agreement.
 4. Resolve discussions and record the exact approved revision/PR. A draft PR or AI-generated review is not agreement.
 5. Merge only through the team's authorized process. Part A does not perform this merge. Begin dependent Part B work only after the team gate and explicit user approval.
 
-An empty remote with no main cannot support the requested PR target. Report that blocker; do not create a main baseline, fabricate an approval or bypass the gate without a separate explicit decision.
+The original missing-main blocker was resolved by the explicit Part A.1 authorization: main contains only an empty initialization commit and shares ancestry with the new review branch. This authorization does not approve the contracts, authorize merging the PR, permit implementation or supply another student's agreement. The historical failure and resolution are preserved in foundation_validation.md.
 
 Contract changes require their own PR before affected implementation, version impact, examples/errors/timeouts, compatibility/migration notes, all three members' agreement and an integration-test plan. Announce accepted changes to producers/consumers and record resulting integration work.
 

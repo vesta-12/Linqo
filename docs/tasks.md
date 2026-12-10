@@ -9,8 +9,8 @@ December 10: foundation/agreement. December 11: parallel owned implementation. D
 | ID | Task | Owner | Expected result | Priority | Dependencies | Target deadline | Status | Issue / PR / evidence link |
 |---|---|---|---|---|---|---|---|---|
 | A00 | Audit existing repository and tools | A | Correct root/origin, preserved user changes, factual tool report | P0 | None | 2026-12-10 | Performed; main.py/index preserved | [Foundation commit](https://github.com/vesta-12/Linqo/commit/60a51f5734af4b19f0f4e64d4ba4c26eedc90f37) |
-| A01 | Prepare foundation and contract PR | A | Versioned API/message/function proposals, roles and architecture | P0 | A00 | 2026-12-10 | Draft prepared; PR blocked by missing main | [Foundation commit](https://github.com/vesta-12/Linqo/commit/60a51f5734af4b19f0f4e64d4ba4c26eedc90f37); PR not created |
-| A02 | Confirm roster and contract agreement | A | Real B/C identities, three-person acceptance, instructor access and contract PR evidence | P0 | A01; B01; C01; main baseline decision | 2026-12-10 | Pending | Pending — not created/linked |
+| A01 | Prepare foundation and contract PR | A | Versioned API/message/function proposals, roles and architecture | P0 | A00 | 2026-12-10 | Review branch prepared; team agreement pending | [Foundation commit](https://github.com/vesta-12/Linqo/commit/60a51f5734af4b19f0f4e64d4ba4c26eedc90f37); review branch: docs/foundation-contract-pr |
+| A02 | Confirm roster and contract agreement | A | Real B/C identities, three-person acceptance, instructor access and contract PR evidence | P0 | A01; B01; C01 | 2026-12-10 | Pending | Pending — not created/linked |
 | A03 | Resolve and pin API dependencies | A | Python 3.12 compatible lock/pins and verified API image | P0 | GATE | 2026-12-11 | Planned | Pending — not created/linked |
 | A04 | Implement links API and validation | A | 201/create and 200/lookup with unique codes, URL/ID/error rules | P0 | GATE; A03; B02 | 2026-12-11 | Planned | Pending — not created/linked |
 | A05 | Implement broker topology and producers | A | Durable queues, routing, mandatory publication and confirms | P0 | GATE; A03 | 2026-12-11 | Planned | Pending — not created/linked |
@@ -60,3 +60,5 @@ A13/A14, B09/B10 and C09/C10 are two separate substantive foreign-PR review task
 December 10, 2026: Sofiya supplied the approved T3 topic, repository, preliminary role split and Part A-only scope to Codex. Codex-assisted foundation drafting occurred; B/C identity confirmation, discussions and agreement have not occurred in this record. This is not a team meeting or contract approval. No earlier communication is reconstructed.
 
 Append future records with actual date/time/timezone, participants, decision/blocker, affected task IDs and real issue/PR evidence. At least weekly communication is required; daily short coordination is proposed during December 10–16 but not recorded as performed.
+
+December 10, 2026, Part A.1: Sofiya explicitly authorized the empty main baseline, default-branch correction and a new review branch. Codex performed that foundation maintenance in a separate worktree, replayed the two original commits with provenance and checked the environment. No B/C review, team meeting, runtime implementation or contract agreement is credited. Publication evidence is recorded in foundation_validation.md; real PR evidence is added after creation.

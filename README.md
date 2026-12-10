@@ -10,6 +10,12 @@ Linqo — Distributed URL Shortener & Analytics Service is a three-student final
 
 December 2 (registration), December 4 (contract) and December 8 (skeleton) checkpoints have passed. Evidence of prior registration/checkpoints has not been supplied; recover the work with actual dates and clarify the status with the instructor. Topic changes are not authorized by this phase. Submission: **December 16, 2026**; defense: **December 18, 2026**.
 
+## Part A.1 foundation publication
+
+The originally empty repository now has an explicitly authorized **empty main baseline**, commit `103001ff5cc94f7392b773fd1fa4b9af697ac643`, and GitHub default branch main. Contract review uses **docs/foundation-contract-pr**, based on that baseline. The original docs/foundation-contract branch and its two published commits remain unchanged. The new branch replays those commits with cherry-pick provenance; no published history was rewritten. Team agreement is still pending and the contract PR must not be merged automatically. See [validation and provenance](docs/foundation_validation.md).
+
+Environment check: Docker Compose is available, but `docker info` could not connect because the configured Docker Engine socket does not exist. No engine was started, image pulled or Docker setting changed. Python 3.12.14 is available through the bundled validation runtime; a python3.12 executable is not on PATH. This does not verify a project runtime.
+
 ## Planned functionality
 
 1. Create a short URL and return its mapping and `served_by` instance ID.
