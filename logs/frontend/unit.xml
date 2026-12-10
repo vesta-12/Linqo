@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="0.076530666">
+    <testsuite name="tests/unit/polling.test.tsx" timestamp="2026-12-10T18:56:30.314Z" hostname="Mac" tests="2" failures="0" errors="0" skipped="0" time="0.012040833">
+        <testcase classname="tests/unit/polling.test.tsx" name="backs off, stops terminal jobs, and cancels on unmount" time="0.00930325">
+        </testcase>
+        <testcase classname="tests/unit/polling.test.tsx" name="pauses in hidden documents and ends bounded pending observation honestly" time="0.002213958">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/requests.test.tsx" timestamp="2026-12-10T18:56:30.314Z" hostname="Mac" tests="4" failures="0" errors="0" skipped="0" time="0.064489833">
+        <testcase classname="tests/unit/requests.test.tsx" name="network and durable report intent &gt; sanitizes non-JSON gateway errors and never retries creation" time="0.005096667">
+        </testcase>
+        <testcase classname="tests/unit/requests.test.tsx" name="network and durable report intent &gt; retains contract error status and code" time="0.000383916">
+        </testcase>
+        <testcase classname="tests/unit/requests.test.tsx" name="network and durable report intent &gt; reuses one key after an uncertain submission, without automatic duplicates" time="0.050661">
+        </testcase>
+        <testcase classname="tests/unit/requests.test.tsx" name="network and durable report intent &gt; restores an unresolved intent across dialog reopening" time="0.007674708">
+        </testcase>
+    </testsuite>
+</testsuites>

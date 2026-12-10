@@ -1,12 +1,12 @@
-# Team integration handoff — B.4
+# Team integration handoff — B.5
 
-Prepared December 10, 2026 by Student A (Sofiya / vesta-12), with Codex assistance. This is a technical handoff, not a meeting/review record or completed B/C task. Canonical API/message/function revision: **5a995db64a124a10cfd1d22b7c571d5d1908ae12**. User-confirmed agreement permits implementation; formal reviews/merges remain separate.
+Prepared December 10, 2026 by Student A (Sofiya / vesta-12), with Codex assistance. This is a technical handoff, not a meeting/review record or completed B/C task. Original API/message/function source revision (current additive API 1.1.0 is tracked separately): **5a995db64a124a10cfd1d22b7c571d5d1908ae12**. User-confirmed agreement permits implementation; formal reviews/merges remain separate.
 
 ## Actual component boundary
 
 | Component / interface | Actual state / owner |
 |---|---|
-| api-1:8000, api-2:8000 | Real stateless API, Student A; seven business paths |
+| api-1:8000, api-2:8000 | Real stateless API, Student A; 10 public paths / 11 operations including lists/probes |
 | nginx:8080 | Real shared entry, round robin/private upstreams, A |
 | rabbitmq:5672 / management:15672 | Real broker; contract topology initializer rabbitmq-topology, A |
 | linqo_internal | Existing project-scoped private Compose network, shared by supplied overlays |
@@ -36,9 +36,9 @@ Required B integration tests: duplicate/concurrent click equality/conflict and c
 
 ## Student C — health, monitoring and CI
 
-Current API Compose checks are **TCP process connectivity only**. nginx /nginx-healthz is proxy liveness only. Public /healthz and /readyz are **not implemented**; do not count a framework 404 as readiness. A owns future API handlers, coordinated with C; C owns the independent monitor, its checks/schema/tests/docs and integration.
+B.5 implements A-owned /healthz and /readyz. Container TCP checks remain process-only; nginx /nginx-healthz is proxy-process liveness. Read [frontend_readiness.md](frontend_readiness.md) for the exact bounded majority-write/ephemeral-broker probes and required privileges. C owns independent per-instance/system monitoring, schema, tests and documentation.
 
-Canonical public probe contract: /healthz => 200 `{status: alive, served_by}` independent of dependencies. /readyz => 200 ready or 503 not_ready, dependencies exactly mongodb/rabbitmq, each with status up/down/unknown and UTC checked_at; unknown is not ready. Include served_by/X-Served-By. Make bounded real MongoDB primary/snapshot-capability and RabbitMQ connectivity/topology/publication checks; never consume business queues for readiness. Agree probe correlation/isolation using the declared linqo.probes.v1 topology.
+Canonical public probe contract: /healthz => 200 `{status: alive, served_by}` independent of dependencies. /readyz => 200 ready or 503 not_ready, dependencies exactly mongodb/rabbitmq, each with status up/down/unknown and UTC checked_at; unknown is not ready. Include served_by/X-Served-By. Make bounded real MongoDB primary/majority-write and RabbitMQ connectivity/topology/publication checks; never consume business queues for readiness. B.5 uses a private exclusive auto-delete probe queue per request, never business queues or C’s shared probe queue; coordinate privileges and any future change explicitly.
 
 The existing readiness schema forbids extra fields and names only MongoDB/RabbitMQ. Storage/download readiness and monitor-specific payloads need explicit coordination/extension or a separate C-owned observation contract; do not silently append S3 fields or claim that core readiness proves completed-object availability. System UI must use actual monitor data once integrated.
 
@@ -82,3 +82,13 @@ C's future workflow must run checks on every push, fail required checks on failu
 For current production-intended API integration after B supplies storage, use the documented [B.3 startup commands](analytics_reports_api.md#configuration-and-production-intended-startup) with base + API + B/C supplied overlays in one project. `docker compose up` on the base alone still starts only RabbitMQ. Full final-system one-command startup/clean-clone rehearsal remains pending.
 
 B/C supply their own substantive code/tests/docs/issue/PR links. Every student still needs at least two substantive foreign-PR reviews; no review is manufactured by this handoff. Shared interface changes need coordination and versioned contracts; formal merge organization remains separate from this technical work.
+
+## B.5 addition — frontend and index integration
+
+A supplies the real React frontend and docker-compose.frontend.yml; browser code uses same-origin APIs and no credentials. The public frontend nginx config is separate from the unchanged B.0/B.4 nginx fixture config. Combine overlays in one project/network. Canonical OpenAPI is explicitly extended to 1.1.0; original message/function schemas and revision provenance remain unchanged, formal extension review pending.
+
+A's one-shot api-indexes adds only the three list query indexes, simple collation. B must coordinate deployment/rights and collection names; optionally supply MONGODB_INDEX_URI for separate migration rights. Core readiness needs api_probes read/majority-write and isolated ephemeral Rabbit queue rights. It does not execute a snapshot transaction or prove S3 readiness. B's replica/Worker/data-processing ownership is unchanged.
+
+Current System UI receives only actual core probe data. The unconfigured MonitoringAdapter has no hardcoded endpoint; C supplies an agreed observation interface before connection. Browser tests seed analytics/completed CSV explicitly and preserve their origin; new accepted reports stay pending without B's Worker. Neither the browser outage checks nor earlier smoke tests satisfy C's final F6 experiments.
+
+For future CI, additionally run npm ci/typecheck/build/test in frontend and scripts/verify_frontend.py with installed Playwright Chromium. Do not implement release packaging before applicable jobs pass. Actual results are in logs/frontend/validation.md. No CI workflow or merge protection is introduced by A.

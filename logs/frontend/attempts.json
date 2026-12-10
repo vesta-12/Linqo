@@ -1,0 +1,56 @@
+{
+  "scope": "Actual B.5 failures and refinements; no failures reclassified as passes",
+  "items": [
+    {
+      "issue": "Static nginx startup failed on read-only /var/cache/nginx/proxy_temp",
+      "evidence": "../api/linqo-b5-32a9325714-integration.json",
+      "resolution": "All nginx temporary paths redirected to /tmp tmpfs; subsequent real startup and nginx -t passed"
+    },
+    {
+      "issue": "Wrong working directory prevented first repair from applying; cached faulty image failed again",
+      "evidence": "../api/linqo-b5-3c7f96092f-integration.json",
+      "resolution": "Repair applied using an absolute repository path"
+    },
+    {
+      "issue": "Browser empty-stage regex also selected healthy-database negative test",
+      "evidence": "../api/linqo-b5-38e1606e51-integration.json",
+      "resolution": "Use unique empty-workspace title"
+    },
+    {
+      "issue": "Anchored grep matched no Playwright full titles",
+      "evidence": "../api/linqo-b5-3fa99d2ead-integration.json",
+      "resolution": "Select unique unanchored titles"
+    },
+    {
+      "issue": "Copy selector matched background list buttons and dialog button",
+      "evidence": "../api/linqo-b5-e3fdc001c6-integration.json",
+      "resolution": "Scope selector to the actual modal"
+    },
+    {
+      "issue": "Nested report form generated React warnings",
+      "resolution": "Report dialog uses independent link-lookup form and an explicit generate action; final journey asserts no console errors"
+    },
+    {
+      "issue": "Pytest module names collided during full collection",
+      "resolution": "Integration module renamed test_pagination_probe_integration.py"
+    },
+    {
+      "issue": "Added all-variant history fixture used nonexistent REPORT_GENERATION_FAILED enum",
+      "evidence": "../api/pytest-b5-all-first.xml",
+      "resolution": "Use canonical REPORT_PROCESSING_FAILED; repeated full suite 163 passed"
+    },
+    {
+      "issue": "Mobile same-page navigation did not close sidebar",
+      "evidence": "failures/mobile-current-route-before-fix.json",
+      "resolution": "Explicit nav click close; hidden sidebar no longer receives keyboard focus; repeated responsive test passed"
+    },
+    {
+      "issue": "Rendered mobile identities shrank to one character; chart axes shrank with desktop SVG viewBox",
+      "resolution": "Two-line row grid, dedicated lookup row, stronger secondary contrast and compact SVG viewBox; actual final screenshots inspected"
+    },
+    {
+      "issue": "Restricted network lookup returned npm ENOTFOUND",
+      "resolution": "Permitted network invocation succeeded; pinned tooling used without global install"
+    }
+  ]
+}
