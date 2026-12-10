@@ -24,6 +24,10 @@ Open http://127.0.0.1:8080. The helper builds the real API/frontend images and s
 
 For supplied production dependencies, combine `docker-compose.yml`, `docker-compose.api.yml`, and `docker-compose.frontend.yml` with an ignored configured env file as described in [frontend.md](docs/frontend.md). No backend host ports are published by that combination.
 
+## Optional populated visual preview
+
+The running isolated preview can be filled explicitly with owned demo records using [demo_preview.md](docs/demo_preview.md). The standard startup remains empty; seeding is opt-in. Aggregates/completed CSVs are manual fixtures, not Worker/function output, and safe cleanup preserves user records.
+
 ## Ownership
 
 | Student | Independent area |

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api, validCode, destination } from "../lib/api";
 import type { LinkRecord } from "../types/api";
 import { Button, ErrorState } from "./ui";
+import Select from "./Select";
 export default function LinkPicker({
   value,
   onChange,
@@ -47,23 +48,23 @@ export default function LinkPicker({
   }
   return (
     <div className="link-picker">
-      <label htmlFor="link-select">Link</label>
       <div className="picker-controls">
-        <select
-          id="link-select"
+        <Select
+          label="Link"
           value={value}
-          onChange={(e) => onChange(e.target.value)}
-        >
-          <option value="">Select a link</option>
-          {value && !links.some((l) => l.code === value) && (
-            <option value={value}>{value}</option>
-          )}
-          {links.map((l) => (
-            <option key={l.code} value={l.code}>
-              {l.code} — {destination(l.original_url)}
-            </option>
-          ))}
-        </select>
+          onChange={onChange}
+          options={[
+            { value: "", label: "Select a link" },
+            ...(value && !links.some((link) => link.code === value)
+              ? [{ value, label: value }]
+              : []),
+            ...links.map((link) => ({
+              value: link.code,
+              label: link.code,
+              description: destination(link.original_url),
+            })),
+          ]}
+        />
         {cursor && (
           <Button
             secondary

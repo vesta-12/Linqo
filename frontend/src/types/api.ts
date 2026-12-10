@@ -26,6 +26,7 @@ export type Report = {
   requested_at: string;
   updated_at: string;
   completed_at?: string;
+  snapshot_at?: string;
   error?: { code: string; message: string };
   served_by: string;
 };

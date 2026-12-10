@@ -99,3 +99,7 @@ Curated screenshots and machine-readable evidence are in `logs/frontend/`. `vali
 ## Remaining boundaries
 
 No account/authentication/tenant model, editing/deletion/custom aliases, geographic/device/referrer analytics, date-filter API, independent monitor, Worker, function, CI or final F6 experiment is claimed. Without B's Worker, new reports remain genuinely pending and redirect events wait in RabbitMQ. MinIO fixture download proves API/storage/browser behavior, not actual report generation. Student B supplies three-node MongoDB and production storage/function; C supplies monitoring/CI/required checks/failure evidence. Formal additive OpenAPI review remains pending. Node/Docker tooling is pinned; macOS ARM64 was executed, AMD64 was manifest-checked only.
+
+## B.6 populated visual preview
+
+The targeted custom link dropdown, compact rows and actual selected-report metadata are described in [demo_preview.md](demo_preview.md). The optional seeder and live-browser suite do not alter backend/message contracts or normal startup. B.6 screenshots/local manifests stay outside Git to preserve user data privacy.

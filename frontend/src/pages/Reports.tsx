@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Plus, Download, RefreshCw, FileText } from "lucide-react";
-import { api, date, download, validCode } from "../lib/api";
+import { api, date, download, timestamp, validCode } from "../lib/api";
 import { useData } from "../hooks/useData";
 import type { Report } from "../types/api";
 import {
@@ -86,6 +86,31 @@ export default function Reports() {
             <span className="eyebrow">Selected report</span>
             <strong className="mono">{params.get("job")}</strong>
             <small>{polling.state || "Latest status received"}</small>
+            {selected && (
+              <dl className="report-metadata">
+                <div>
+                  <dt>Link</dt>
+                  <dd>{selected.code} · CSV</dd>
+                </div>
+                <div>
+                  <dt>Requested</dt>
+                  <dd>{timestamp(selected.requested_at)}</dd>
+                </div>
+                {selected.snapshot_at && (
+                  <div>
+                    <dt>Snapshot</dt>
+                    <dd>{timestamp(selected.snapshot_at)}</dd>
+                  </div>
+                )}
+                {selected.completed_at && (
+                  <div>
+                    <dt>Completed</dt>
+                    <dd>{timestamp(selected.completed_at)}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
+            {selected?.error && <small>{selected.error.message}</small>}
           </div>
           <div className="row-actions">
             {selected && <Status state={selected.status} />}

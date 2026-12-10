@@ -83,7 +83,8 @@ test("journey real create, list, copy, details, analytics, reports, CSV and syst
   await page
     .getByRole("button", { name: "Generate report", exact: true })
     .click();
-  await page.getByLabel("Link", { exact: true }).selectOption(fixture.code);
+  await page.getByRole("combobox", { name: "Link", exact: true }).click();
+  await page.getByRole("option").filter({ hasText: fixture.code }).click();
   const receipt = page.waitForResponse(
     (r) => r.url().endsWith("/reports") && r.request().method() === "POST",
   );
