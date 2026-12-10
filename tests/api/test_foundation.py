@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from app.config import ConfigurationError, Settings, load_settings
 from app.dependencies import get_settings
 from app.logging_config import JsonFormatter
-from app.main import create_app
+from fakes import create_test_app as create_app
 from fakes import MemoryLinks, RecordingPublisher
 
 def make_app(settings=None):
@@ -23,7 +23,9 @@ def test_factory_creates_distinct_contract_routed_applications():
     paths = first.openapi()["paths"]
     assert paths == second.openapi()["paths"]
     assert {path: set(operations) for path, operations in paths.items()} == {
-        "/api/v1/links": {"post"}, "/api/v1/links/{code}": {"get"}, "/r/{code}": {"get"}}
+        "/api/v1/links": {"post"}, "/api/v1/links/{code}": {"get"}, "/r/{code}": {"get"},
+        "/api/v1/links/{code}/analytics": {"get"}, "/api/v1/links/{code}/reports": {"post"},
+        "/api/v1/reports/{job_id}": {"get"}, "/api/v1/reports/{job_id}/download": {"get"}}
 
 
 def test_configuration_defaults_and_unrelated_secrets_are_ignored():

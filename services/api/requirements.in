@@ -6,3 +6,4 @@ pymongo==4.20.2
 aio-pika==10.2.3
 pamqp==6.0.0
 rfc3986-validator==0.1.1
+aiobotocore==3.10.0

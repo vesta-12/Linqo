@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "total_clicks",
+    "daily_clicks",
+    "as_of",
+    "last_processed_at",
+    "served_by"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{8}$",
+      "minLength": 8,
+      "maxLength": 8,
+      "example": "Ab3dE9xZ"
+    },
+    "total_clicks": {
+      "type": "integer",
+      "format": "int64",
+      "minimum": 0
+    },
+    "daily_clicks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "clicks"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "clicks": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "example": {
+          "date": "2026-12-10",
+          "clicks": 2
+        }
+      },
+      "maxItems": 10000,
+      "description": "UTC dates, unique and ascending. Sum of daily clicks equals total_clicks at one snapshot."
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+      "example": "2026-12-10T12:00:00Z"
+    },
+    "last_processed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC processing time of the latest committed event, or null before the first event."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "served_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "example": "api-1",
+      "description": "Configured API instance identifier; never a secret or container credential."
+    }
+  },
+  "description": "Eventually consistent with accepted click events, internally consistent within this database snapshot. No bounded freshness SLA is claimed.",
+  "example": {
+    "code": "Ab3dE9xZ",
+    "total_clicks": 2,
+    "daily_clicks": [
+      {
+        "date": "2026-12-10",
+        "clicks": 2
+      }
+    ],
+    "as_of": "2026-12-10T12:00:00Z",
+    "last_processed_at": "2026-12-10T12:00:00Z",
+    "served_by": "api-2"
+  }
+}

@@ -7,6 +7,7 @@ import aio_pika
 from pamqp.commands import Basic
 
 from .schemas import ClickEvent
+from .report_schemas import ReportRequested
 
 EVENT_EXCHANGE = "linqo.events.v1"
 CLICK_QUEUE = "linqo.clicks.v1"
@@ -17,6 +18,7 @@ class PublicationUnavailable(Exception):
 
 class ClickPublisher(Protocol):
     async def publish(self, event: ClickEvent) -> None: ...
+    async def publish_report(self, event: ReportRequested) -> None: ...
 
 async def declare_topology(url: str, timeout: float = 2):
     connection = None
@@ -49,6 +51,12 @@ class RabbitClickPublisher:
         self.timeout = settings.publisher_timeout
 
     async def publish(self, event: ClickEvent):
+        await self._publish(event, CLICK_KEY)
+
+    async def publish_report(self, event: ReportRequested):
+        await self._publish(event, "report.requested")
+
+    async def _publish(self, event, routing_key):
         connection = None
         try:
             async with asyncio.timeout(self.timeout):
@@ -58,7 +66,7 @@ class RabbitClickPublisher:
                 message = aio_pika.Message(json.dumps(event.model_dump(),separators=(",",":")).encode(),
                     content_type="application/json", delivery_mode=aio_pika.DeliveryMode.PERSISTENT,
                     message_id=event.event_id, correlation_id=event.correlation_id)
-                confirmation = await exchange.publish(message, routing_key=CLICK_KEY, mandatory=True, timeout=self.timeout)
+                confirmation = await exchange.publish(message, routing_key=routing_key, mandatory=True, timeout=self.timeout)
                 if not isinstance(confirmation, Basic.Ack):
                     raise PublicationUnavailable()
         except Exception:
