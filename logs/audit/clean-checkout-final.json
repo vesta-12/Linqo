@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-10T18:04:26.263788+00:00",
+  "commit": "ce0a7fe7dbbc5f6fd65d8e004ab847f2dbd722da",
+  "initial_git_status": "",
+  "python": "3.12.14",
+  "test_requirements_sha256": "6109aeb08e34b4ed6df6a8c1dff70b0ca2cca2212e4879caad35fe35465f91f0",
+  "environment": "Fresh hash-installed venv from preceding clean run; unchanged dependency lock",
+  "exported_database_canary": "foreign_database_canary",
+  "exported_collection_canary": "foreign_collection_canary"
+}

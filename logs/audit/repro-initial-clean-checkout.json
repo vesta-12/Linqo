@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-10T18:01:33.944334+00:00",
+  "commit": "07b4076bb6216974132fc133cc01f85b2e728dc8",
+  "initial_git_status": "",
+  "python": "3.12.14",
+  "test_requirements_sha256": "6109aeb08e34b4ed6df6a8c1dff70b0ca2cca2212e4879caad35fe35465f91f0",
+  "installed_with": "pip install --require-hashes -r tests/api/requirements.txt",
+  "environment_poison_test": {
+    "MONGODB_DATABASE": "foreign_database_canary",
+    "MONGODB_LINKS_COLLECTION": "foreign_collection_canary"
+  }
+}
