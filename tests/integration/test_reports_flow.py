@@ -119,7 +119,7 @@ def test_report_api_demonstration_with_explicit_seeded_data(stack):
     assert download.status_code == 200 and download.content == expected
     assert download.headers['content-type'].startswith('text/csv')
     assert download.headers['content-disposition'] == f'attachment; filename="linqo-report-{key}.csv"'
-    identities = {stack.request('GET',path).json()['served_by'] for _ in range(10)}
+    identities = stack.wait_distribution(path)
     assert identities == {'api-1','api-2'}
     stack.evidence['observations']['report_demo'] = {'job_id':key,'code':code,
         'download_sha256':hashlib.sha256(download.content).hexdigest(),'identities':sorted(identities)}
@@ -213,3 +213,17 @@ def test_real_download_missing_object_and_storage_recovery(stack):
     finally:
         stack.recover('minio-test')
     assert stack.request('GET',f'/api/v1/reports/{key}/download').content == expected
+
+
+def test_json_contract_errors_through_real_nginx(stack):
+    code = create(stack)['code']
+    for path,field in [('/api/v1/links','original_url'),(f'/api/v1/links/{code}/reports','format')]:
+        for body,media,status,error in [(b'\xff','application/json',400,'MALFORMED_JSON'),
+            (('{"'+field+'":NaN}').encode(),'application/json',400,'MALFORMED_JSON'),
+            (b'{}','application/vnd.example+json',422,'INVALID_REQUEST')]:
+            response = stack.request('POST',path,content=body,
+                headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+            assert response.status_code == status
+            validate('error',response.json())
+            assert response.json()['error']['code'] == error
+            assert response.headers['x-served-by'] == response.json()['served_by']

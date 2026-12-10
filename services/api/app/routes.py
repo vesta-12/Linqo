@@ -7,7 +7,9 @@ from .dependencies import get_service, get_report_service
 from .report_schemas import Analytics, ReportRequest, ReportAccepted, ReportJob
 from .schemas import UUID4
 
-router = APIRouter()
+from .json_route import ContractJSONRoute
+
+router = APIRouter(route_class=ContractJSONRoute)
 CodePath = Annotated[str, Path(pattern=r"^[A-Za-z0-9]{8}$", min_length=8, max_length=8)]
 
 @router.post("/api/v1/links", status_code=201, response_model=LinkResponse)
