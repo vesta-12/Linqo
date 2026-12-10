@@ -9,6 +9,13 @@ class MemoryLinks:
         self.fail = False
         self.delay = 0
         self.inserts = 0
+    async def ready(self):
+        if self.delay: await asyncio.sleep(self.delay)
+        return not self.fail
+    async def list(self, limit, position):
+        if self.fail: raise RepositoryUnavailable()
+        values=sorted(self.items.values(),key=lambda x:(x.created_at,x.code),reverse=True)
+        return [x for x in values if position is None or (x.created_at,x.code)<(position.timestamp,position.identifier)][:limit+1]
     async def insert(self, link):
         self.inserts += 1
         if self.delay: await asyncio.sleep(self.delay)
@@ -27,6 +34,9 @@ class RecordingPublisher:
         self.delay=0
         self.report_events=[]
         self.on_report=None
+    async def ready(self):
+        if self.delay: await asyncio.sleep(self.delay)
+        return not self.fail
     async def publish_report(self,event):
         if self.delay: await asyncio.sleep(self.delay)
         if self.fail: raise PublicationUnavailable()
@@ -46,6 +56,11 @@ class MemoryBusiness:
         self.fail = False
         self.fail_acceptance = False
 
+    async def list_jobs(self, limit, position, code):
+        from copy import deepcopy
+        if self.fail: raise RepositoryUnavailable()
+        values=sorted(self.jobs.values(),key=lambda x:(x['requested_at'],x['_id']),reverse=True)
+        return deepcopy([x for x in values if (code is None or x['code']==code) and (position is None or (x['requested_at'],x['_id'])<(position.timestamp,position.identifier))][:limit+1])
     async def analytics(self, code):
         if self.fail:
             raise RepositoryUnavailable()

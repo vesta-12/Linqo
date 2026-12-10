@@ -39,5 +39,9 @@ services:
     depends_on:
       mongodb-test: {condition: service_healthy}
 
+  api-indexes:
+    depends_on:
+      mongodb-test: {condition: service_healthy}
+
 volumes:
   mongodb_test_data:

@@ -47,6 +47,21 @@ class LinkService:
             raise ApiError(404,"LINK_NOT_FOUND","The short link does not exist.")
         return link
 
+    async def list(self, limit, cursor):
+        from .pagination import decode_cursor, encode_cursor, Position
+        from .schemas import LinkResponse
+        from pydantic import ValidationError
+        position = decode_cursor(cursor,'links')
+        try:
+            async with asyncio.timeout(self.settings.database_timeout):
+                rows = await self.repository.list(limit,position)
+            items = [LinkResponse.model_validate(self.response(row)) for row in rows[:limit]]
+            more = len(rows)>limit
+            next_cursor = encode_cursor(Position(rows[limit-1].created_at,rows[limit-1].code),'links') if more else None
+            return {'items':items,'has_more':more,'next_cursor':next_cursor,'served_by':self.settings.instance_id}
+        except (RepositoryUnavailable,TimeoutError,ValidationError,TypeError,ValueError,AttributeError):
+            raise ApiError(503,'DEPENDENCY_UNAVAILABLE','Link listing is temporarily unavailable.') from None
+
     async def redirect(self, code):
         try:
             async with asyncio.timeout(self.settings.request_timeout):

@@ -87,11 +87,11 @@ def main():
                     time.sleep(0.2)
             request(port, private=True)
             value = json.loads(run(["docker", "exec", name, "python", "-c", probe]))
-            require(value["uid"] == 10001 and value["routes"] == 7 and value["no_env_file"], "Unexpected runtime privileges/routes/files")
+            require(value["uid"] == 10001 and value["routes"] == 10 and value["no_env_file"], "Unexpected runtime privileges/routes/files")
             require(value["instance_id"] == f"api-{number}", "Instance configuration is not independent")
             observed.append(value)
         return {"image_id": image["Id"], "architecture": image["Architecture"], "instances": observed,
-                "readonly_rootfs": True, "public_business_routes": 7}
+                "readonly_rootfs": True, "public_paths": 10}
 
     def log_privacy():
         observations = []

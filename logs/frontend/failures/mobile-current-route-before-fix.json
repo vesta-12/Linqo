@@ -1,0 +1,366 @@
+{
+  "config": {
+    "argv": [
+      "/Users/sofiyaserbina/.nvm/versions/node/v24.21.0/bin/node",
+      "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/node_modules/.bin/playwright",
+      "test",
+      "--grep",
+      "journey|responsive"
+    ],
+    "configFile": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/playwright.config.ts",
+    "rootDir": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser",
+        "snapshotDir": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:60655",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "browserName": "chromium",
+          "permissions": [
+            "clipboard-read",
+            "clipboard-write"
+          ],
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../logs/frontend/browser-journey-responsive.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "product.spec.ts",
+      "file": "product.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "journey real create, list, copy, details, analytics, reports, CSV and system",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:54:00.424Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-dd00af510aa0656abbd7",
+          "file": "product.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "responsive 1920x1080",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2915,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:54:06.809Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-9a07b55a6fba6dd03cdc",
+          "file": "product.spec.ts",
+          "line": 136,
+          "column": 3
+        },
+        {
+          "title": "responsive 1440x900",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:54:09.732Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-86060b63edbb1afeee90",
+          "file": "product.spec.ts",
+          "line": 136,
+          "column": 3
+        },
+        {
+          "title": "responsive 1280x800",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2859,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:54:12.592Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-63470075b46ac50e7abd",
+          "file": "product.spec.ts",
+          "line": 136,
+          "column": 3
+        },
+        {
+          "title": "responsive 1024x768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2780,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:54:15.457Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-633c4fe319d3f7630a31",
+          "file": "product.spec.ts",
+          "line": 136,
+          "column": 3
+        },
+        {
+          "title": "responsive 390x844",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8195,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.sidebar')\nExpected pattern: not \u001b[32m/is-open/\u001b[39m\nReceived string: \u001b[31m\"sidebar \u001b[7mis-open\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveClass\" locator('.sidebar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.sidebar')\u001b[22m\n\u001b[2m    14 × locator resolved to <aside class=\"sidebar is-open\">…</aside>\u001b[22m\n\u001b[2m       - unexpected value \"sidebar is-open\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.sidebar')\nExpected pattern: not \u001b[32m/is-open/\u001b[39m\nReceived string: \u001b[31m\"sidebar \u001b[7mis-open\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveClass\" locator('.sidebar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.sidebar')\u001b[22m\n\u001b[2m    14 × locator resolved to <aside class=\"sidebar is-open\">…</aside>\u001b[22m\n\u001b[2m       - unexpected value \"sidebar is-open\"\u001b[22m\n\n    at /Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser/product.spec.ts:167:50",
+                    "location": {
+                      "file": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser/product.spec.ts",
+                      "column": 50,
+                      "line": 167
+                    },
+                    "snippet": " \u001b[90m 165 |\u001b[39m         \u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 166 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"link\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Links\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 167 |\u001b[39m       \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\".sidebar\"\u001b[39m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoHaveClass(\u001b[35m/is-open/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 168 |\u001b[39m       \u001b[36mawait\u001b[39m page\n \u001b[90m 169 |\u001b[39m         \u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Create link\"\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\n \u001b[90m 170 |\u001b[39m         \u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser/product.spec.ts",
+                        "column": 50,
+                        "line": 167
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.sidebar')\nExpected pattern: not \u001b[32m/is-open/\u001b[39m\nReceived string: \u001b[31m\"sidebar \u001b[7mis-open\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveClass\" locator('.sidebar') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.sidebar')\u001b[22m\n\u001b[2m    14 × locator resolved to <aside class=\"sidebar is-open\">…</aside>\u001b[22m\n\u001b[2m       - unexpected value \"sidebar is-open\"\u001b[22m\n\n\n  165 |         .click();\n  166 |       await page.getByRole(\"link\", { name: \"Links\", exact: true }).click();\n> 167 |       await expect(page.locator(\".sidebar\")).not.toHaveClass(/is-open/);\n      |                                                  ^\n  168 |       await page\n  169 |         .getByRole(\"button\", { name: \"Create link\", exact: true })\n  170 |         .click();\n    at /Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser/product.spec.ts:167:50"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:54:18.245Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/test-results/product-responsive-390x844/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/test-results/product-responsive-390x844/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/test-results/product-responsive-390x844/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/frontend/tests/browser/product.spec.ts",
+                    "column": 50,
+                    "line": 167
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-f20890631a056f1219db",
+          "file": "product.spec.ts",
+          "line": 136,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T18:54:00.220Z",
+    "duration": 26336.054,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "served_by"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "alive"
+      ]
+    },
+    "served_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "example": "api-1",
+      "description": "Configured API instance identifier; never a secret or container credential."
+    }
+  },
+  "example": {
+    "status": "alive",
+    "served_by": "api-1"
+  }
+}

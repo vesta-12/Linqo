@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-10T18:59:34.435254+00:00",
+  "backend": {
+    "total": 163,
+    "docker_free": 147,
+    "docker_integration": 16,
+    "failures": 0
+  },
+  "frontend_unit": 6,
+  "browser": {
+    "total": 9,
+    "stages": {
+      "empty": {
+        "startTime": "2026-12-10T18:56:52.745Z",
+        "duration": 3274.047,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "journey-responsive": {
+        "startTime": "2026-12-10T18:56:57.774Z",
+        "duration": 24233.789,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "broker-down": {
+        "startTime": "2026-12-10T18:57:23.090Z",
+        "duration": 1042.594,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "database-down": {
+        "startTime": "2026-12-10T18:57:31.567Z",
+        "duration": 2566.683,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "critical_console_errors_in_main_journey": 0
+  },
+  "infrastructure_script_checks": 18,
+  "container_script_checks": 5,
+  "contract_snapshots": 11,
+  "npm_vulnerabilities_reported": 0,
+  "runtime": {
+    "frontend_uid": 101,
+    "nginx_configuration": "PASS public and static",
+    "clean_browser_teardown": true
+  },
+  "screenshots": 31,
+  "formal_extension_review": "pending",
+  "boundaries": "No Worker, function, three-node production database, independent monitor, CI or final F6 implemented"
+}

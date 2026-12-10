@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class Stack:
-    def __init__(self):
-        self.project = 'linqo-b4-' + secrets.token_hex(5)
+    def __init__(self, frontend=False, port=None):
+        self.project = ('linqo-b5-' if frontend else 'linqo-b4-') + secrets.token_hex(5)
         self.directory = tempfile.TemporaryDirectory(prefix=self.project)
         self.env_file = Path(self.directory.name) / '.env'
         with socket.socket() as listener:
             listener.bind(('127.0.0.1', 0))
-            port = listener.getsockname()[1]
+            port = port or listener.getsockname()[1]
         self.base_url = f'http://127.0.0.1:{port}'
         self.user = 'test_' + secrets.token_hex(4)
         self.password = secrets.token_urlsafe(24)
@@ -32,10 +32,12 @@ class Stack:
         self.s3_user = 's3_' + secrets.token_hex(6)
         self.s3_password = secrets.token_urlsafe(24)
         self.replica_key = secrets.token_hex(48)
+        self.frontend = frontend
         self.image = self.project + ':test'
         values = {
             'COMPOSE_PROJECT_NAME': self.project,
             'LINQO_API_IMAGE': self.image,
+            'LINQO_FRONTEND_IMAGE': self.project + '-frontend:test',
             'LINQO_HTTP_PORT': str(port),
             'PUBLIC_BASE_URL': self.base_url,
             'RABBITMQ_DEFAULT_USER': self.user,
@@ -56,6 +58,7 @@ class Stack:
             'MONGODB_LINKS_COLLECTION': 'links',
             'MONGODB_URI': f'mongodb://{self.mongo_user}:{self.mongo_password}@mongodb-test:27017/linqo?authSource=admin&directConnection=true',
         }
+        values['MONGODB_INDEX_URI'] = values['MONGODB_URI']
         # O_EXCL and mode 0600 apply before credentials are written.
         descriptor = os.open(self.env_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(descriptor, 'w') as output:
@@ -66,8 +69,10 @@ class Stack:
         self.compose = ['docker', 'compose', '--env-file', str(self.env_file), '-p', self.project,
                         '-f', 'docker-compose.yml', '-f', 'docker-compose.api.yml',
                         '-f', 'docker-compose.integration.yml', '-f', 'docker-compose.reports-test.yml']
+        if frontend:
+            self.compose += ['-f', 'docker-compose.frontend.yml']
         self.client = httpx.Client(base_url=self.base_url, follow_redirects=False, timeout=8, trust_env=False)
-        self.evidence = {'phase': 'B.4 backend quality audit', 'project': self.project,
+        self.evidence = {'phase': 'B.5 product frontend' if frontend else 'B.4 backend quality audit', 'project': self.project,
                          'started_at': datetime.now(timezone.utc).isoformat(),
                          'scope': 'Two real API instances, isolated one-member test replica set and seeded MinIO, real RabbitMQ and nginx; not F6 or the final replica set',
                          'commands': [], 'requests': [], 'observations': {}, 'tests': []}
@@ -91,6 +96,8 @@ class Stack:
 
     def start(self):
         self.run(['docker', 'build', '-t', self.image, 'services/api'], timeout=240)
+        if self.frontend:
+            self.run(['docker', 'build', '-t', self.project+'-frontend:test', 'frontend'],timeout=300)
         self.dc('config', '--quiet')
         self.dc('up', '-d', '--no-build', 'mongodb-test', 'minio-test', 'rabbitmq')
         self.init_replica()
@@ -98,6 +105,9 @@ class Stack:
         self.evidence['observations']['minio_version'] = self.dc('exec', '-T', 'minio-test', 'minio', '--version')
         self.evidence['observations']['initial_ps'] = [json.loads(line) for line in self.dc('ps', '--all', '--format', 'json').splitlines() if line.strip()]
         self.evidence['observations']['nginx_validation'] = self.dc('exec', '-T', 'nginx', 'nginx', '-t') or 'nginx -t exited 0'
+        if self.frontend:
+            self.evidence['observations']['frontend_uid'] = self.dc('exec','-T','frontend','id','-u')
+            self.evidence['observations']['frontend_nginx_validation'] = self.dc('exec','-T','frontend','nginx','-t') or 'nginx -t exited 0'
         self.wait_api()
 
     def init_replica(self):
@@ -203,7 +213,7 @@ class Stack:
 
     def finish(self):
         try:
-            for service in ['api-1','api-2','nginx']:
+            for service in (['api-1','api-2','nginx','frontend'] if self.frontend else ['api-1','api-2','nginx']):
                 try:
                     self.evidence['observations'][service + '_logs'] = self.dc('logs','--no-color','--no-log-prefix',service)
                 except Exception as error:
