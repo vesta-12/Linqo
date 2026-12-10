@@ -13,7 +13,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from pamqp.commands import Basic
 
 from app.config import Settings, ConfigurationError
-from app.main import create_app
+from fakes import create_test_app as create_app
 from app.links import generate_code
 from app.messaging import RabbitClickPublisher, PublicationUnavailable
 from app.repository import Link

@@ -7,3 +7,7 @@ def get_settings(request: Request) -> Settings:
 
 def get_service(request: Request):
     return request.app.state.service
+
+
+def get_report_service(request: Request):
+    return request.app.state.reports

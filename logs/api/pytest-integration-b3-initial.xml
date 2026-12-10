@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="12" failures="0" skipped="0" tests="12" time="89.090" timestamp="2026-12-10T22:32:01.011822+05:00" hostname="Mac"><testcase classname="tests.integration.test_reports_flow" name="test_report_api_demonstration_with_explicit_seeded_data" time="88.607"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_reports_flow" name="test_atomic_idempotency_across_both_real_api_instances" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_reports_flow" name="test_real_failed_publication_recovers_original_report_job" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_reports_flow" name="test_real_report_broker_unavailable_and_accepted_replay" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_reports_flow" name="test_real_download_missing_object_and_storage_recovery" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_url_flow" name="test_real_end_to_end_persistence_and_load_balancing" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_url_flow" name="test_real_repository_atomic_uniqueness_and_case_sensitivity" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_url_flow" name="test_real_unroutable_publication_returns_503_without_redirect" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_url_flow" name="test_real_broker_failure_and_connection_recovery" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_url_flow" name="test_real_database_failure_and_recovery" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_url_flow" name="test_durable_topology_and_confirmed_event_survive_broker_restart" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase><testcase classname="tests.integration.test_url_flow" name="test_real_request_log_privacy" time="0.000"><error message="failed on setup with &quot;RuntimeError&quot;">@pytest.fixture(scope='session')
+    def stack():
+        value = Stack()
+        try:
+&gt;           value.start()
+
+tests/integration/conftest.py:208:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/integration/conftest.py:94: in start
+    self.init_replica()
+tests/integration/conftest.py:110: in init_replica
+    self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+tests/integration/conftest.py:88: in dc
+    return self.run(self.compose + list(arguments), timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;conftest.Stack object at 0x10cefacc0&gt;
+arguments = ['docker', 'compose', '--env-file', '/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-b3-fd43f4a90enfwec2zs/.env', '-p', 'linqo-b3-fd43f4a90e', ...]
+timeout = 10
+
+    def run(self, arguments, timeout=60):
+        command = list(arguments)
+        self.evidence['commands'].append(self.sanitize(' '.join(command)))
+        process = subprocess.run(command, cwd=ROOT, env=self.environment, text=True,
+                                 capture_output=True, timeout=timeout)
+        if process.returncode:
+&gt;           raise RuntimeError(self.sanitize((process.stdout + process.stderr)[-6000:]))
+E           RuntimeError
+
+tests/integration/conftest.py:84: RuntimeError</error></testcase></testsuite></testsuites>

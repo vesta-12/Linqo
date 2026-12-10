@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class Stack:
     def __init__(self):
-        self.project = 'linqo-b2-' + secrets.token_hex(5)
+        self.project = 'linqo-b3-' + secrets.token_hex(5)
         self.directory = tempfile.TemporaryDirectory(prefix=self.project)
         self.env_file = Path(self.directory.name) / '.env'
         with socket.socket() as listener:
@@ -29,6 +29,9 @@ class Stack:
         self.password = secrets.token_urlsafe(24)
         self.mongo_user = 'mongo_' + secrets.token_hex(4)
         self.mongo_password = secrets.token_urlsafe(24)
+        self.s3_user = 's3_' + secrets.token_hex(6)
+        self.s3_password = secrets.token_urlsafe(24)
+        self.replica_key = secrets.token_hex(48)
         self.image = self.project + ':test'
         values = {
             'COMPOSE_PROJECT_NAME': self.project,
@@ -38,6 +41,14 @@ class Stack:
             'RABBITMQ_DEFAULT_USER': self.user,
             'RABBITMQ_DEFAULT_PASS': self.password,
             'RABBITMQ_DEFAULT_VHOST': 'linqo',
+            'TEST_MONGO_REPLICA_KEY': self.replica_key,
+            'TEST_S3_ACCESS_KEY': self.s3_user,
+            'TEST_S3_SECRET_KEY': self.s3_password,
+            'S3_ENDPOINT': 'http://minio-test:9000',
+            'S3_ACCESS_KEY_ID': self.s3_user,
+            'S3_SECRET_ACCESS_KEY': self.s3_password,
+            'REPORT_BUCKET': 'linqo-reports',
+            'S3_REGION': 'us-east-1',
             'TEST_MONGO_USER': self.mongo_user,
             'TEST_MONGO_PASS': self.mongo_password,
             'RABBITMQ_URL': f'amqp://{self.user}:{self.password}@rabbitmq:5672/linqo',
@@ -52,15 +63,15 @@ class Stack:
             self.environment.pop(key, None)
         self.compose = ['docker', 'compose', '--env-file', str(self.env_file), '-p', self.project,
                         '-f', 'docker-compose.yml', '-f', 'docker-compose.api.yml',
-                        '-f', 'docker-compose.integration.yml']
+                        '-f', 'docker-compose.integration.yml', '-f', 'docker-compose.reports-test.yml']
         self.client = httpx.Client(base_url=self.base_url, follow_redirects=False, timeout=8, trust_env=False)
-        self.evidence = {'phase': 'B.1 completion and B.2', 'project': self.project,
+        self.evidence = {'phase': 'B.3', 'project': self.project,
                          'started_at': datetime.now(timezone.utc).isoformat(),
-                         'scope': 'Two real API instances, isolated standalone MongoDB, real RabbitMQ and nginx; not F6 or the final replica set',
+                         'scope': 'Two real API instances, isolated one-member test replica set and seeded MinIO, real RabbitMQ and nginx; not F6 or the final replica set',
                          'commands': [], 'requests': [], 'observations': {}, 'tests': []}
 
     def sanitize(self, value):
-        for private in [self.password, self.mongo_password, self.user, self.mongo_user, str(self.env_file)]:
+        for private in [self.password, self.mongo_password, self.user, self.mongo_user, self.s3_user, self.s3_password, self.replica_key, str(self.env_file)]:
             value = value.replace(private, '[REDACTED]')
         return value
 
@@ -79,10 +90,29 @@ class Stack:
     def start(self):
         self.run(['docker', 'build', '-t', self.image, 'services/api'], timeout=240)
         self.dc('config', '--quiet')
+        self.dc('up', '-d', '--no-build', 'mongodb-test', 'minio-test', 'rabbitmq')
+        self.init_replica()
         self.dc('up', '-d', '--no-build', '--wait', '--wait-timeout', '150', timeout=180)
+        self.evidence['observations']['minio_version'] = self.dc('exec', '-T', 'minio-test', 'minio', '--version')
         self.evidence['observations']['initial_ps'] = [json.loads(line) for line in self.dc('ps', '--all', '--format', 'json').splitlines() if line.strip()]
         self.evidence['observations']['nginx_validation'] = self.dc('exec', '-T', 'nginx', 'nginx', '-t') or 'nginx -t exited 0'
         self.wait_api()
+
+    def init_replica(self):
+        script = """const a=db.getSiblingDB('admin');
+        a.auth(process.env.MONGO_INITDB_ROOT_USERNAME,process.env.MONGO_INITDB_ROOT_PASSWORD);
+        if(a.runCommand({getCmdLineOpts:1}).parsed.replication?.replSet !== 'linqo-test') quit(2);
+        try { rs.status(); } catch(e) { if(e.code===94) rs.initiate({_id:'linqo-test',members:[{_id:0,host:'mongodb-test:27017'}]}); else throw e; }
+        if(!db.hello().isWritablePrimary) quit(3); print('PASS test-only replica primary');"""
+        deadline = time.monotonic() + 60
+        while True:
+            try:
+                self.dc('exec', '-T', 'mongodb-test', 'mongosh', '--quiet', '--eval', script, timeout=10)
+                return
+            except RuntimeError:
+                if time.monotonic() > deadline:
+                    raise
+                time.sleep(.5)
 
     def host_port(self, service, port):
         return int(self.dc('port', service, str(port)).rsplit(':', 1)[1])
@@ -123,6 +153,32 @@ class Stack:
         self.dc('start', service)
         self.dc('up', '-d', '--no-build', '--wait', '--wait-timeout', '90', service, timeout=120)
         self.wait_api()
+
+    async def with_database(self, action):
+        from pymongo import AsyncMongoClient
+        client = AsyncMongoClient(self.mongo_uri(), tz_aware=True, serverSelectionTimeoutMS=2000)
+        try:
+            return await action(client.linqo)
+        finally:
+            await client.close()
+
+    def database(self, action):
+        import asyncio
+        return asyncio.run(self.with_database(action))
+
+    async def with_s3(self, action):
+        from aiobotocore.session import get_session
+        from botocore.config import Config
+        endpoint = 'http://127.0.0.1:' + str(self.host_port('minio-test',9000))
+        async with get_session().create_client('s3',endpoint_url=endpoint,region_name='us-east-1',
+                aws_access_key_id=self.s3_user,aws_secret_access_key=self.s3_password,
+                config=Config(connect_timeout=2,read_timeout=2,retries={'total_max_attempts':1},
+                              s3={'addressing_style':'path'},proxies={})) as client:
+            return await action(client)
+
+    def s3(self, action):
+        import asyncio
+        return asyncio.run(self.with_s3(action))
 
     def finish(self):
         try:

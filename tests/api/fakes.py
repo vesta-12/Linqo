@@ -25,7 +25,69 @@ class RecordingPublisher:
         self.events=[]
         self.fail=False
         self.delay=0
+        self.report_events=[]
+        self.on_report=None
+    async def publish_report(self,event):
+        if self.delay: await asyncio.sleep(self.delay)
+        if self.fail: raise PublicationUnavailable()
+        self.report_events.append(event)
+        if self.on_report: self.on_report(event)
     async def publish(self,event):
         if self.delay: await asyncio.sleep(self.delay)
         if self.fail: raise PublicationUnavailable()
         self.events.append(event)
+
+
+class MemoryBusiness:
+    """Explicit unit fixtures; database atomicity is verified separately against MongoDB."""
+    def __init__(self):
+        self.jobs = {}
+        self.analytics_data = {}
+        self.fail = False
+        self.fail_acceptance = False
+
+    async def analytics(self, code):
+        if self.fail:
+            raise RepositoryUnavailable()
+        return self.analytics_data.get(code, {"total_clicks": 0, "daily_clicks": [], "last_processed_at": None})
+
+    async def get_job(self, job_id):
+        from copy import deepcopy
+        if self.fail:
+            raise RepositoryUnavailable()
+        return deepcopy(self.jobs.get(job_id))
+
+    async def reserve(self, document):
+        from copy import deepcopy
+        if self.fail:
+            raise RepositoryUnavailable()
+        self.jobs.setdefault(document["_id"], deepcopy(document))
+        return deepcopy(self.jobs[document["_id"]])
+
+    async def mark_accepted(self, job_id, timestamp):
+        if self.fail or self.fail_acceptance:
+            raise RepositoryUnavailable()
+        if self.jobs[job_id]["accepted_at"] is None:
+            self.jobs[job_id]["accepted_at"] = timestamp
+
+
+class MemoryStorage:
+    def __init__(self):
+        self.objects = {}
+        self.fail = False
+
+    async def read(self, job):
+        import hashlib
+        from app.object_storage import StorageUnavailable, validate_object
+        validate_object(job)
+        body = self.objects.get(job["object_key"])
+        if self.fail or body is None or len(body) != job["size_bytes"] or hashlib.sha256(body).hexdigest() != job["sha256"]:
+            raise StorageUnavailable()
+        return body
+
+
+def create_test_app(settings=None, **kwargs):
+    from app.main import create_app
+    kwargs.setdefault("report_repository", MemoryBusiness())
+    kwargs.setdefault("storage", MemoryStorage())
+    return create_app(settings, **kwargs)

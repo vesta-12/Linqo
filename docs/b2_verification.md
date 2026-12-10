@@ -1,5 +1,7 @@
 # B.1 completion and B.2 — actual verification
 
+> Historical B.2 record. The publication blocker was resolved during B.3 on December 10: [PR #4](https://github.com/vesta-12/Linqo/pull/4) was created with one new attempt. Current implementation/results are in [B.3 documentation](analytics_reports_api.md). No review/merge is implied.
+
 Executed on December 10, 2026 by Sofiya with Codex assistance. Native macOS ARM64 host; Docker Engine 29.9.2/Linux aarch64, Compose 5.6.1; host virtual environment Python 3.12.14, image Python 3.12.16. This is local verification, not GitHub Actions, a final failure experiment, or other students' contribution.
 
 ## Final results
