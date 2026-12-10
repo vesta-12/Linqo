@@ -1,0 +1,5 @@
+Job ID: c9e4aad1-ad2f-4ff7-b4d7-0c5a5d3e4062
+Status: pending
+Accepted at: None
+Original event: {'schema_version': '1.0', 'event_type': 'report.requested', 'event_id': 'c9e4aad1-ad2f-4ff7-b4d7-0c5a5d3e4062', 'occurred_at': '2026-12-10T22:43:08.694000Z', 'correlation_id': '0544abeb-041b-438a-809e-053a12dfb09f', 'payload': {'job_id': 'c9e4aad1-ad2f-4ff7-b4d7-0c5a5d3e4062', 'code': 'LWTh2Sdx', 'format': 'csv', 'requested_at': '2026-12-10T22:43:08.694000Z'}}
+PASS: Job persisted despite publication failure

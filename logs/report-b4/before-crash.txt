@@ -1,0 +1,4 @@
+Status: processing
+Snapshot hash: ac6321f93218aac57d1608d4b6f79777fe1a97ee9119d1743f345fb1c7ca0c39
+Snapshot: {'code': 'LWTh2Sdx', 'snapshot_at': '2026-12-10T22:38:59.308Z', 'total_clicks': 11, 'daily_clicks': [{'date': '2026-12-10', 'clicks': 11}]}
+Claim count: 1
