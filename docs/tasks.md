@@ -8,8 +8,8 @@ December 10: foundation/agreement. December 11: parallel owned implementation. D
 
 | ID | Task | Owner | Expected result | Priority | Dependencies | Target deadline | Status | Issue / PR / evidence link |
 |---|---|---|---|---|---|---|---|---|
-| A00 | Audit existing repository and tools | A | Correct root/origin, preserved user changes, factual tool report | P0 | None | 2026-12-10 | Performed; publication checks pending | Pending — not created/linked |
-| A01 | Prepare foundation and contract PR | A | Versioned API/message/function proposals, roles and architecture | P0 | A00 | 2026-12-10 | Draft prepared; agreement pending | Pending — not created/linked |
+| A00 | Audit existing repository and tools | A | Correct root/origin, preserved user changes, factual tool report | P0 | None | 2026-12-10 | Performed; main.py/index preserved | [Foundation commit](https://github.com/vesta-12/Linqo/commit/60a51f5734af4b19f0f4e64d4ba4c26eedc90f37) |
+| A01 | Prepare foundation and contract PR | A | Versioned API/message/function proposals, roles and architecture | P0 | A00 | 2026-12-10 | Draft prepared; PR blocked by missing main | [Foundation commit](https://github.com/vesta-12/Linqo/commit/60a51f5734af4b19f0f4e64d4ba4c26eedc90f37); PR not created |
 | A02 | Confirm roster and contract agreement | A | Real B/C identities, three-person acceptance, instructor access and contract PR evidence | P0 | A01; B01; C01; main baseline decision | 2026-12-10 | Pending | Pending — not created/linked |
 | A03 | Resolve and pin API dependencies | A | Python 3.12 compatible lock/pins and verified API image | P0 | GATE | 2026-12-11 | Planned | Pending — not created/linked |
 | A04 | Implement links API and validation | A | 201/create and 200/lookup with unique codes, URL/ID/error rules | P0 | GATE; A03; B02 | 2026-12-11 | Planned | Pending — not created/linked |

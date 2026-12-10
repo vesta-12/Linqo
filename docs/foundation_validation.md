@@ -61,6 +61,20 @@ An initial drafting check found a documentation link before its target was prepa
 
 Final working-copy checks passed: the OpenAPI CLI returned OK for `/Users/sofiyaserbina/PycharmProjects/Linqo/api/openapi.yaml`; the static helper passed against that repository; `git diff --check` and `git diff --cached --check` returned no whitespace errors. The staged documentation diff was inspected. `git commit --dry-run --only -- <the ten Part A paths>` listed only those files for commit and excluded main.py. Its first restricted attempt could not create index.lock; the permitted retry succeeded. SHA-256 of user main.py and its originally staged blob were unchanged. `git check-ignore --no-index` confirmed local .env/IDE/virtualenv/key protection and that .env.example, future failure logs and presentation.pdf remain trackable. Publication outcomes and the final commit identity are reported separately so this document does not invent a self-referential commit hash.
 
+## Actual publication outcome
+
+The foundation commit `60a51f5734af4b19f0f4e64d4ba4c26eedc90f37` was created on docs/foundation-contract with exactly ten Part A files; main.py was excluded and its working bytes/staged blob were preserved. `git push -u origin docs/foundation-contract` succeeded. The local/remote branch hashes matched.
+
+`gh pr create --repo vesta-12/Linqo --draft --base main --head docs/foundation-contract --title 'docs: define Linqo foundation and versioned contracts' --body-file docs/foundation_pr.md` failed with:
+
+```text
+pull request create failed: GraphQL: Head sha can't be blank, Base sha can't be blank, No commits between main and docs/foundation-contract, Base ref must be a branch (createPullRequest)
+```
+
+A subsequent `gh pr list --repo vesta-12/Linqo --state all --head docs/foundation-contract --json number,url,state,isDraft,baseRefName,headRefName` returned `[]`. No PR URL or approval exists. The remote was initially empty; after the first feature push GitHub automatically designated docs/foundation-contract as its default branch. No main branch was created, no default-branch settings were manually changed and nothing was merged. A separately authorized empty main baseline and correct ancestry are needed before a contract PR can be opened; pointing main at the contract commit would not provide a contract diff for review.
+
+A subsequent documentation-only record commit may capture these actual publication outcomes. It does not claim additional implementation or another student's work. The final hash/status are reported to the user after publication.
+
 ## Limitations and agreement
 
 No running application, eight-test CI suite, merge protection, failure evidence, measured election time, clean-clone startup, instructor access or three-person agreement has been verified. B/C identities remain TBD. The contract is proposed. Part B is explicitly out of scope. Pattern-based secret review cannot guarantee detection of every possible credential.
