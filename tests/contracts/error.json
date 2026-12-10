@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "error",
+    "served_by"
+  ],
+  "properties": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "MALFORMED_JSON",
+            "INVALID_REQUEST",
+            "LINK_NOT_FOUND",
+            "REPORT_NOT_FOUND",
+            "IDEMPOTENCY_CONFLICT",
+            "REPORT_NOT_READY",
+            "REPORT_FAILED",
+            "DEPENDENCY_UNAVAILABLE",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "example": {
+        "code": "INVALID_REQUEST",
+        "message": "The request does not match the contract."
+      }
+    },
+    "served_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "example": "api-1",
+      "description": "Configured API instance identifier; never a secret or container credential."
+    }
+  },
+  "example": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "A required dependency is unavailable."
+    },
+    "served_by": "api-1"
+  }
+}

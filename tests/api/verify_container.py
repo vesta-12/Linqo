@@ -1,4 +1,4 @@
-"""Verify a built API foundation image without adding public test endpoints."""
+"""Verify a built API image without adding public test endpoints."""
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse
@@ -20,12 +20,12 @@ def require(condition, message):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--image", default="linqo-api:b1")
+    parser.add_argument("--image", default="linqo-api:b2")
     args = parser.parse_args()
     run_id = uuid.uuid4().hex[:10]
     names = []
     marker = "request-canary-" + run_id
-    result = {"phase": "Part B.1 foundation", "status": "FAIL", "image": args.image,
+    result = {"phase": "Part B.1 completion and B.2 process isolation", "status": "FAIL", "image": args.image,
               "started_at": datetime.now(timezone.utc).isoformat(), "checks": [], "commands": []}
     started = time.perf_counter()
 
@@ -54,9 +54,9 @@ def main():
         try:
             HTTP.open(req, timeout=2)
         except urllib.error.HTTPError as error:
-            require(error.code == 404 and json.load(error) == {"detail": "Not Found"}, "Expected genuine unconfigured FastAPI 404")
+            require(error.code == 404 and json.load(error)["error"]["code"] == "INVALID_REQUEST", "Expected sanitized contract-shaped route 404")
             return
-        raise RuntimeError("Foundation unexpectedly exposed a successful public endpoint")
+        raise RuntimeError("Unknown route unexpectedly returned success")
 
     def startup():
         image = json.loads(run(["docker", "image", "inspect", args.image, "--format", "{{json .}} "]))
@@ -65,16 +65,17 @@ def main():
         observed = []
         probe = ("import os,json,platform,importlib.metadata as m; from pathlib import Path; "
                  "from app.main import create_app; a=create_app(); "
-                 "print(json.dumps({'uid':os.getuid(),'instance_id':a.state.settings.instance_id,'routes':len(a.routes),"
+                 "print(json.dumps({'uid':os.getuid(),'instance_id':a.state.settings.instance_id,'routes':len(a.openapi()['paths']),"
                  "'python':platform.python_version(),'no_env_file':not Path('/app/.env').exists(),"
                  "'versions':{n:m.version(n) for n in ['fastapi','uvicorn','pydantic','starlette']}}))")
         for number in [1, 2]:
-            name = "linqo-api-b1-" + run_id + "-" + str(number)
+            name = "linqo-api-b2-" + run_id + "-" + str(number)
             names.append(name)
             run(["docker", "run", "-d", "--name", name, "--read-only", "--tmpfs", "/tmp:size=16m,mode=1777",
                  "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--memory", "256m", "--cpus", "1",
                  "--publish", "127.0.0.1::8000", "--env", f"LINQO_INSTANCE_ID=api-{number}",
-                 "--env", "LINQO_ENVIRONMENT=test", args.image])
+                 "--env", "LINQO_ENVIRONMENT=test", "--env", "MONGODB_URI=mongodb://127.0.0.1:9/linqo",
+                 "--env", "RABBITMQ_URL=amqp://127.0.0.1:9/", args.image])
             port = int(run(["docker", "port", name, "8000/tcp"]).rsplit(":", 1)[1])
             deadline = time.monotonic() + 20
             while True:
@@ -86,11 +87,11 @@ def main():
                     time.sleep(0.2)
             request(port, private=True)
             value = json.loads(run(["docker", "exec", name, "python", "-c", probe]))
-            require(value["uid"] == 10001 and value["routes"] == 0 and value["no_env_file"], "Unexpected runtime privileges/routes/files")
+            require(value["uid"] == 10001 and value["routes"] == 3 and value["no_env_file"], "Unexpected runtime privileges/routes/files")
             require(value["instance_id"] == f"api-{number}", "Instance configuration is not independent")
             observed.append(value)
         return {"image_id": image["Id"], "architecture": image["Architecture"], "instances": observed,
-                "readonly_rootfs": True, "public_business_routes": 0}
+                "readonly_rootfs": True, "public_business_routes": 3}
 
     def log_privacy():
         observations = []
@@ -116,7 +117,7 @@ def main():
         return observed
 
     def invalid_configuration():
-        name = "linqo-api-b1-" + run_id + "-invalid"
+        name = "linqo-api-b2-" + run_id + "-invalid"
         names.append(name)
         run(["docker", "run", "-d", "--name", name, "--network", "none", "--env", "LINQO_INSTANCE_ID=bad/" + marker, args.image])
         code = int(run(["docker", "wait", name], timeout=20))
@@ -129,7 +130,7 @@ def main():
     def cleanup():
         for name in names:
             run(["docker", "rm", "-f", name])
-        remaining = run(["docker", "ps", "-a", "--filter", "name=linqo-api-b1-" + run_id, "--format", "{{.Names}} "])
+        remaining = run(["docker", "ps", "-a", "--filter", "name=linqo-api-b2-" + run_id, "--format", "{{.Names}} "])
         require(not remaining, "Temporary API verification containers remain")
         return "Only this run's uniquely named containers removed"
 

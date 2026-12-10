@@ -1,0 +1,76 @@
+# Production-intended API integration; MongoDB is supplied by Student B externally.
+x-api: &api
+  image: ${LINQO_API_IMAGE:-linqo-api:local}
+  build:
+    context: ./services/api
+  environment: &api-env
+    LINQO_ENVIRONMENT: production
+    PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+    MONGODB_URI: ${MONGODB_URI:?Supply Student B MongoDB URI in an ignored env file}
+    MONGODB_DATABASE: ${MONGODB_DATABASE:-linqo}
+    MONGODB_LINKS_COLLECTION: ${MONGODB_LINKS_COLLECTION:-links}
+    RABBITMQ_URL: ${RABBITMQ_URL:?Supply encoded broker URI in an ignored env file}
+  networks: [linqo_internal]
+  read_only: true
+  tmpfs: ["/tmp:size=16m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  mem_limit: 256m
+  restart: unless-stopped
+  healthcheck:
+    # Process connectivity, not dependency readiness or Student C monitoring.
+    test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8000),timeout=1).close()"]
+    interval: 3s
+    timeout: 2s
+    retries: 15
+
+services:
+  rabbitmq-topology:
+    image: ${LINQO_API_IMAGE:-linqo-api:local}
+    build: {context: ./services/api}
+    command: [python, -m, app.topology]
+    environment:
+      RABBITMQ_URL: ${RABBITMQ_URL:?Supply broker URI}
+    networks: [linqo_internal]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+  api-1:
+    <<: *api
+    environment:
+      <<: *api-env
+      LINQO_INSTANCE_ID: api-1
+    depends_on:
+      rabbitmq-topology: {condition: service_completed_successfully}
+  api-2:
+    <<: *api
+    environment:
+      <<: *api-env
+      LINQO_INSTANCE_ID: api-2
+    depends_on:
+      rabbitmq-topology: {condition: service_completed_successfully}
+  nginx:
+    image: nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5
+    user: nginx
+    entrypoint: [nginx]
+    command: [-g, "daemon off;"]
+    volumes: [./nginx/nginx.conf:/etc/nginx/nginx.conf:ro]
+    networks: [linqo_internal, local_access]
+    ports:
+      - {target: 8080, published: "${LINQO_HTTP_PORT:-8080}", host_ip: 127.0.0.1}
+    depends_on:
+      api-1: {condition: service_healthy}
+      api-2: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/nginx-healthz]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
