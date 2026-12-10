@@ -11,12 +11,19 @@ from app.config import ConfigurationError, Settings, load_settings
 from app.dependencies import get_settings
 from app.logging_config import JsonFormatter
 from app.main import create_app
+from fakes import MemoryLinks, RecordingPublisher
+
+def make_app(settings=None):
+    return create_app(settings,repository=MemoryLinks(),publisher=RecordingPublisher())
 
 
-def test_factory_creates_distinct_empty_applications():
-    first, second = create_app(Settings()), create_app(Settings())
+def test_factory_creates_distinct_contract_routed_applications():
+    first, second = make_app(Settings()), make_app(Settings())
     assert first is not second
-    assert first.routes == second.routes == []
+    paths = first.openapi()["paths"]
+    assert paths == second.openapi()["paths"]
+    assert {path: set(operations) for path, operations in paths.items()} == {
+        "/api/v1/links": {"post"}, "/api/v1/links/{code}": {"get"}, "/r/{code}": {"get"}}
 
 
 def test_configuration_defaults_and_unrelated_secrets_are_ignored():
@@ -25,10 +32,10 @@ def test_configuration_defaults_and_unrelated_secrets_are_ignored():
 
 def test_environment_is_loaded_per_factory_without_global_cache(monkeypatch):
     monkeypatch.setenv("LINQO_INSTANCE_ID", "api-one")
-    first = create_app()
+    first = make_app()
     monkeypatch.setenv("LINQO_INSTANCE_ID", "api-two")
     monkeypatch.setenv("LINQO_ENVIRONMENT", "production")
-    second = create_app()
+    second = make_app()
     assert first.state.settings == Settings(instance_id="api-one")
     assert second.state.settings == Settings(instance_id="api-two", environment="production")
 
@@ -69,8 +76,8 @@ def test_lifecycle_runs_start_and_stop_with_instance_context(app, caplog):
 
 
 def test_dependency_override_is_local_to_one_application():
-    first = create_app(Settings(instance_id="api-one"))
-    second = create_app(Settings(instance_id="api-two"))
+    first = make_app(Settings(instance_id="api-one"))
+    second = make_app(Settings(instance_id="api-two"))
 
     def test_configuration(settings: Settings = Depends(get_settings)):
         return {"test_instance": settings.instance_id}
@@ -85,10 +92,10 @@ def test_dependency_override_is_local_to_one_application():
 
 
 @pytest.mark.parametrize("path", ["/", "/docs", "/openapi.json"])
-def test_foundation_exposes_no_public_contract_or_documentation(client, path):
+def test_unregistered_paths_and_documentation_use_consistent_errors(client, path):
     response = client.get(path)
     assert response.status_code == 404
-    assert response.json() == {"detail": "Not Found"}
+    assert response.json() == {"error":{"code":"INVALID_REQUEST","message":"The route or method is unavailable."},"served_by":"api-test"}
 
 
 def test_request_logs_omit_url_query_headers_and_body(client, caplog):
