@@ -1,0 +1,1525 @@
+openapi: 3.0.3
+info:
+  title: Linqo — Distributed URL Shortener & Analytics Service
+  version: 1.0.0
+  description: PROPOSED CONTRACT — team agreement pending. Part A only; no runtime implementation. Error handling
+    overrides framework defaults to maintain this response envelope.
+servers:
+- url: '{public_base_url}'
+  variables:
+    public_base_url:
+      default: http://localhost:8080
+      description: Development default only. Deployment must render this value and response URLs from PUBLIC_BASE_URL,
+        without a trailing slash.
+tags:
+- name: Links
+- name: Reports
+- name: Probes
+paths:
+  /api/v1/links:
+    post:
+      operationId: createLink
+      summary: Create a short URL
+      tags:
+      - Links
+      responses:
+        '201':
+          description: Create a short URL.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Location:
+              schema:
+                type: string
+                format: uri
+              description: Absolute link resource URL under PUBLIC_BASE_URL.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Link'
+              example:
+                code: Ab3dE9xZ
+                original_url: https://example.org/docs
+                short_url: http://localhost:8080/r/Ab3dE9xZ
+                created_at: '2026-12-10T12:00:00Z'
+                served_by: api-1
+        '400':
+          description: 'Malformed JSON: MALFORMED_JSON.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: MALFORMED_JSON
+                  message: 'Malformed JSON: MALFORMED_JSON.'
+                served_by: api-1
+        '422':
+          description: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+            unsupported media type or URL: INVALID_REQUEST. An oversized application request is also INVALID_REQUEST;
+            the reverse proxy may reject it with 413 before reaching the API.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+                    unsupported media type or URL: INVALID_REQUEST.'
+                served_by: api-1
+        '503':
+          description: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.
+            Retry report creation with the same Idempotency-Key; click publication can be ambiguous.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+                example: 2
+              description: Suggested delay in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: DEPENDENCY_UNAVAILABLE
+                  message: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.'
+                served_by: api-1
+        '500':
+          description: 'Unexpected application error: INTERNAL_ERROR. No implementation details are disclosed.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: 'Unexpected application error: INTERNAL_ERROR.'
+                served_by: api-1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateLinkRequest'
+            example: &id003
+              original_url: https://example.org/docs
+      description: Generate a cryptographically random eight-character code, insert with a unique index and majority
+        write concern, and retry collisions without overwriting an existing mapping. The same destination may receive
+        different codes. No destination fetch is performed. Short URL uses PUBLIC_BASE_URL.
+  /api/v1/links/{code}:
+    get:
+      operationId: getLink
+      summary: Retrieve link information
+      tags:
+      - Links
+      responses:
+        '200':
+          description: Retrieve link information.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Link'
+              example:
+                code: Ab3dE9xZ
+                original_url: https://example.org/docs
+                short_url: http://localhost:8080/r/Ab3dE9xZ
+                created_at: '2026-12-10T12:00:00Z'
+                served_by: api-1
+        '422':
+          description: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+            unsupported media type or URL: INVALID_REQUEST. An oversized application request is also INVALID_REQUEST;
+            the reverse proxy may reject it with 413 before reaching the API.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+                    unsupported media type or URL: INVALID_REQUEST.'
+                served_by: api-1
+        '404':
+          description: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: LINK_NOT_FOUND
+                  message: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+                served_by: api-1
+        '503':
+          description: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.
+            Retry report creation with the same Idempotency-Key; click publication can be ambiguous.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+                example: 2
+              description: Suggested delay in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: DEPENDENCY_UNAVAILABLE
+                  message: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.'
+                served_by: api-1
+        '500':
+          description: 'Unexpected application error: INTERNAL_ERROR. No implementation details are disclosed.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: 'Unexpected application error: INTERNAL_ERROR.'
+                served_by: api-1
+      parameters:
+      - $ref: '#/components/parameters/Code'
+  /r/{code}:
+    get:
+      operationId: redirectLink
+      summary: Publish a click and redirect
+      tags:
+      - Links
+      responses:
+        '302':
+          description: Publish a click and redirect.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Location:
+              schema: &id002
+                type: string
+                format: uri
+                minLength: 1
+                maxLength: 2048
+                pattern: ^https?://[^\s]+$
+                example: https://example.org/docs
+                description: Absolute HTTP(S) URL with a nonempty valid host and port (if present). Reject userinfo,
+                  whitespace, control characters and malformed percent escapes. Scheme is normalized to lowercase
+                  before validation; hostname may use IDNA. Preserve path, query and fragment semantics. Do not
+                  fetch the destination.
+              description: Original destination; omitted for errors.
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                - no-store
+        '422':
+          description: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+            unsupported media type or URL: INVALID_REQUEST. An oversized application request is also INVALID_REQUEST;
+            the reverse proxy may reject it with 413 before reaching the API.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+                    unsupported media type or URL: INVALID_REQUEST.'
+                served_by: api-1
+        '404':
+          description: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: LINK_NOT_FOUND
+                  message: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+                served_by: api-1
+        '503':
+          description: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.
+            Retry report creation with the same Idempotency-Key; click publication can be ambiguous.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+                example: 2
+              description: Suggested delay in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: DEPENDENCY_UNAVAILABLE
+                  message: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.'
+                served_by: api-1
+        '500':
+          description: 'Unexpected application error: INTERNAL_ERROR. No implementation details are disclosed.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: 'Unexpected application error: INTERNAL_ERROR.'
+                served_by: api-1
+      parameters:
+      - $ref: '#/components/parameters/Code'
+      description: 'Read mapping, generate one event_id per HTTP request, publish persistently with mandatory routing
+        and publisher confirmation, then return 302. No analytics worker wait. If publication fails or is uncertain
+        return 503 without Location. A confirmed event may still be counted if the HTTP response is lost; a browser
+        retry is a new click. Cache-Control: no-store prevents caching from bypassing analytics.'
+  /api/v1/links/{code}/analytics:
+    get:
+      operationId: getLinkAnalytics
+      summary: Retrieve processed analytics
+      tags:
+      - Links
+      responses:
+        '200':
+          description: Retrieve processed analytics.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analytics'
+              example:
+                code: Ab3dE9xZ
+                total_clicks: 2
+                daily_clicks:
+                - date: '2026-12-10'
+                  clicks: 2
+                as_of: '2026-12-10T12:00:00Z'
+                last_processed_at: '2026-12-10T12:00:00Z'
+                served_by: api-2
+        '422':
+          description: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+            unsupported media type or URL: INVALID_REQUEST. An oversized application request is also INVALID_REQUEST;
+            the reverse proxy may reject it with 413 before reaching the API.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+                    unsupported media type or URL: INVALID_REQUEST.'
+                served_by: api-1
+        '404':
+          description: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: LINK_NOT_FOUND
+                  message: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+                served_by: api-1
+        '503':
+          description: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.
+            Retry report creation with the same Idempotency-Key; click publication can be ambiguous.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+                example: 2
+              description: Suggested delay in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: DEPENDENCY_UNAVAILABLE
+                  message: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.'
+                served_by: api-1
+        '500':
+          description: 'Unexpected application error: INTERNAL_ERROR. No implementation details are disclosed.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: 'Unexpected application error: INTERNAL_ERROR.'
+                served_by: api-1
+      parameters:
+      - $ref: '#/components/parameters/Code'
+  /api/v1/links/{code}/reports:
+    post:
+      operationId: requestReport
+      summary: Accept an asynchronous CSV report
+      tags:
+      - Reports
+      responses:
+        '202':
+          description: Accept an asynchronous CSV report.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Location:
+              schema:
+                type: string
+                format: uri
+              description: Same report status URL as the response body.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportAccepted'
+              example:
+                job_id: 8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+                code: Ab3dE9xZ
+                status_url: http://localhost:8080/api/v1/reports/8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+                served_by: api-1
+        '400':
+          description: 'Malformed JSON: MALFORMED_JSON.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: MALFORMED_JSON
+                  message: 'Malformed JSON: MALFORMED_JSON.'
+                served_by: api-1
+        '422':
+          description: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+            unsupported media type or URL: INVALID_REQUEST. An oversized application request is also INVALID_REQUEST;
+            the reverse proxy may reject it with 413 before reaching the API.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+                    unsupported media type or URL: INVALID_REQUEST.'
+                served_by: api-1
+        '404':
+          description: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: LINK_NOT_FOUND
+                  message: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+                served_by: api-1
+        '409':
+          description: IDEMPOTENCY_CONFLICT for key reuse with another canonical request; REPORT_NOT_READY for pending/processing
+            downloads; REPORT_FAILED for failed downloads.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: IDEMPOTENCY_CONFLICT
+                  message: IDEMPOTENCY_CONFLICT for key reuse with another canonical request; REPORT_NOT_READY for
+                    pending/processing downloads; REPORT_FAILED for failed downloads.
+                served_by: api-1
+        '503':
+          description: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.
+            Retry report creation with the same Idempotency-Key; click publication can be ambiguous.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+                example: 2
+              description: Suggested delay in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: DEPENDENCY_UNAVAILABLE
+                  message: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.'
+                served_by: api-1
+        '500':
+          description: 'Unexpected application error: INTERNAL_ERROR. No implementation details are disclosed.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: 'Unexpected application error: INTERNAL_ERROR.'
+                served_by: api-1
+      parameters:
+      - $ref: '#/components/parameters/Code'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportRequest'
+            example: &id007
+              format: csv
+      description: Persist a stable job and original message in MongoDB before publication. Return 202 only after
+        successful mandatory routing, publisher confirmation and durable acceptance recording. A 503 may leave a
+        recoverable job or an already-published message. Reconciliation republishes the same job/event identifier.
+        No cross-system atomicity is claimed. Same-key replay after acceptance returns 202 for the same job even
+        when it is terminal; GET status is authoritative.
+  /api/v1/reports/{job_id}:
+    get:
+      operationId: getReport
+      summary: Retrieve report status
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Retrieve report status.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportJob'
+        '422':
+          description: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+            unsupported media type or URL: INVALID_REQUEST. An oversized application request is also INVALID_REQUEST;
+            the reverse proxy may reject it with 413 before reaching the API.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+                    unsupported media type or URL: INVALID_REQUEST.'
+                served_by: api-1
+        '404':
+          description: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: REPORT_NOT_FOUND
+                  message: The report job does not exist.
+                served_by: api-1
+        '503':
+          description: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.
+            Retry report creation with the same Idempotency-Key; click publication can be ambiguous.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+                example: 2
+              description: Suggested delay in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: DEPENDENCY_UNAVAILABLE
+                  message: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.'
+                served_by: api-1
+        '500':
+          description: 'Unexpected application error: INTERNAL_ERROR. No implementation details are disclosed.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: 'Unexpected application error: INTERNAL_ERROR.'
+                served_by: api-1
+      parameters:
+      - $ref: '#/components/parameters/JobId'
+  /api/v1/reports/{job_id}/download:
+    get:
+      operationId: downloadReport
+      summary: Download a completed CSV report
+      tags:
+      - Reports
+      responses:
+        '200':
+          description: Download a completed CSV report.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Content-Disposition:
+              schema:
+                type: string
+              example: attachment; filename="linqo-report-8f17dbf1-3290-4dea-8a11-c93e8c62fc41.csv"
+              description: Generated from a validated job_id only.
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+        '422':
+          description: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+            unsupported media type or URL: INVALID_REQUEST. An oversized application request is also INVALID_REQUEST;
+            the reverse proxy may reject it with 413 before reaching the API.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INVALID_REQUEST
+                  message: 'Valid JSON or request syntax, but invalid fields, identifiers, missing required headers,
+                    unsupported media type or URL: INVALID_REQUEST.'
+                served_by: api-1
+        '404':
+          description: 'A syntactically valid code or job identifier does not exist: LINK_NOT_FOUND or REPORT_NOT_FOUND.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: REPORT_NOT_FOUND
+                  message: The report job does not exist.
+                served_by: api-1
+        '409':
+          description: IDEMPOTENCY_CONFLICT for key reuse with another canonical request; REPORT_NOT_READY for pending/processing
+            downloads; REPORT_FAILED for failed downloads.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: REPORT_NOT_READY
+                  message: The report is still being processed.
+                served_by: api-1
+        '503':
+          description: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.
+            Retry report creation with the same Idempotency-Key; click publication can be ambiguous.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+                example: 2
+              description: Suggested delay in seconds.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: DEPENDENCY_UNAVAILABLE
+                  message: 'A required dependency is unavailable or its outcome is uncertain: DEPENDENCY_UNAVAILABLE.'
+                served_by: api-1
+        '500':
+          description: 'Unexpected application error: INTERNAL_ERROR. No implementation details are disclosed.'
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  code: INTERNAL_ERROR
+                  message: 'Unexpected application error: INTERNAL_ERROR.'
+                served_by: api-1
+      parameters:
+      - $ref: '#/components/parameters/JobId'
+      description: Require completed state, resolve the stored deterministic key and stream the object through the
+        API. Do not expose MinIO credentials or accept client-provided bucket/object paths. Pending/processing and
+        failed jobs return distinct 409 error codes.
+  /healthz:
+    get:
+      operationId: getLiveness
+      summary: API process liveness
+      tags:
+      - Probes
+      description: No external dependency calls. A responding live process returns 200 even when dependencies are
+        unavailable.
+      responses:
+        '200':
+          description: API process is alive.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Liveness'
+              example:
+                status: alive
+                served_by: api-1
+  /readyz:
+    get:
+      operationId: getReadiness
+      summary: API core readiness
+      tags:
+      - Probes
+      description: Bounded real MongoDB majority-write and RabbitMQ confirmed-routing checks; cache observations
+        for at most two seconds. MongoDB/RabbitMQ are required for the core redirect/acceptance path. MinIO is checked
+        on downloads and by monitoring. ready=200 only when both checks are up; unknown/down yields not_ready=503.
+        Probe queue is isolated from business queues.
+      responses:
+        '200':
+          description: Core dependencies ready; status must be ready.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+              example:
+                status: ready
+                dependencies:
+                  mongodb:
+                    status: up
+                    checked_at: '2026-12-10T12:00:00Z'
+                  rabbitmq:
+                    status: up
+                    checked_at: '2026-12-10T12:00:00Z'
+                served_by: api-1
+        '503':
+          description: At least one dependency is down/unknown; status must be not_ready.
+          headers:
+            X-Served-By:
+              description: API instance that produced this response.
+              schema:
+                type: string
+                minLength: 1
+                maxLength: 64
+                example: api-1
+                description: Configured API instance identifier; never a secret or container credential.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+              example:
+                status: not_ready
+                dependencies:
+                  mongodb:
+                    status: down
+                    checked_at: '2026-12-10T12:00:00Z'
+                  rabbitmq:
+                    status: up
+                    checked_at: '2026-12-10T12:00:00Z'
+                served_by: api-1
+components:
+  parameters:
+    Code:
+      name: code
+      in: path
+      required: true
+      description: Exactly eight case-sensitive ASCII letters or digits after URL decoding.
+      schema:
+        $ref: '#/components/schemas/ShortCode'
+    JobId:
+      name: job_id
+      in: path
+      required: true
+      description: Canonical lowercase UUIDv4.
+      schema:
+        $ref: '#/components/schemas/JobId'
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated canonical lowercase UUIDv4, scoped globally to report creation. Same key and
+        canonical (code, format) replays the same job; another code produces 409. Retained for the lifetime of the
+        job. A transport retry must reuse this key.
+      schema: &id001
+        type: string
+        format: uuid
+        pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
+        example: 8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+  schemas:
+    ShortCode:
+      type: string
+      pattern: ^[A-Za-z0-9]{8}$
+      minLength: 8
+      maxLength: 8
+      example: Ab3dE9xZ
+    JobId: *id001
+    UtcTimestamp:
+      type: string
+      format: date-time
+      pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$
+      example: '2026-12-10T12:00:00Z'
+    CreateLinkRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - original_url
+      properties:
+        original_url: *id002
+      example: *id003
+    Link:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - original_url
+      - short_url
+      - created_at
+      - served_by
+      properties:
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        original_url: *id002
+        short_url:
+          type: string
+          format: uri
+          description: PUBLIC_BASE_URL + /r/{code}.
+        created_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        served_by: &id005
+          type: string
+          minLength: 1
+          maxLength: 64
+          example: api-1
+          description: Configured API instance identifier; never a secret or container credential.
+      example:
+        code: Ab3dE9xZ
+        original_url: https://example.org/docs
+        short_url: http://localhost:8080/r/Ab3dE9xZ
+        created_at: '2026-12-10T12:00:00Z'
+        served_by: api-1
+    DailyCount:
+      type: object
+      additionalProperties: false
+      required:
+      - date
+      - clicks
+      properties:
+        date:
+          type: string
+          format: date
+        clicks: &id004
+          type: integer
+          format: int64
+          minimum: 0
+      example: &id006
+        date: '2026-12-10'
+        clicks: 2
+    Analytics:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - total_clicks
+      - daily_clicks
+      - as_of
+      - last_processed_at
+      - served_by
+      properties:
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        total_clicks: *id004
+        daily_clicks:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailyCount'
+          maxItems: 10000
+          description: UTC dates, unique and ascending. Sum of daily clicks equals total_clicks at one snapshot.
+        as_of:
+          $ref: '#/components/schemas/UtcTimestamp'
+        last_processed_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: UTC processing time of the latest committed event, or null before the first event.
+        served_by: *id005
+      description: Eventually consistent with accepted click events, internally consistent within this database
+        snapshot. No bounded freshness SLA is claimed.
+      example:
+        code: Ab3dE9xZ
+        total_clicks: 2
+        daily_clicks:
+        - *id006
+        as_of: '2026-12-10T12:00:00Z'
+        last_processed_at: '2026-12-10T12:00:00Z'
+        served_by: api-2
+    ReportRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - format
+      properties:
+        format:
+          type: string
+          enum:
+          - csv
+          default: csv
+      example: *id007
+    ReportAccepted:
+      type: object
+      additionalProperties: false
+      required:
+      - job_id
+      - code
+      - status_url
+      - served_by
+      properties:
+        job_id:
+          $ref: '#/components/schemas/JobId'
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        status_url:
+          type: string
+          format: uri
+        served_by: *id005
+      description: Acceptance receipt, not a statement that the report has completed. Replays return the same job_id
+        and status URL, with the current serving instance.
+      example:
+        job_id: 8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+        code: Ab3dE9xZ
+        status_url: http://localhost:8080/api/v1/reports/8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+        served_by: api-1
+    ReportFailure:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          enum:
+          - REPORT_PROCESSING_FAILED
+          - REPORT_RETRY_EXHAUSTED
+        message:
+          type: string
+          minLength: 1
+          maxLength: 256
+    ErrorDetail:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          enum:
+          - MALFORMED_JSON
+          - INVALID_REQUEST
+          - LINK_NOT_FOUND
+          - REPORT_NOT_FOUND
+          - IDEMPOTENCY_CONFLICT
+          - REPORT_NOT_READY
+          - REPORT_FAILED
+          - DEPENDENCY_UNAVAILABLE
+          - INTERNAL_ERROR
+        message:
+          type: string
+          minLength: 1
+          maxLength: 256
+      example:
+        code: INVALID_REQUEST
+        message: The request does not match the contract.
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - error
+      - served_by
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorDetail'
+        served_by: *id005
+      example:
+        error:
+          code: DEPENDENCY_UNAVAILABLE
+          message: A required dependency is unavailable.
+        served_by: api-1
+    Liveness:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - served_by
+      properties:
+        status:
+          type: string
+          enum:
+          - alive
+        served_by: *id005
+      example:
+        status: alive
+        served_by: api-1
+    DependencyStatus:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - checked_at
+      properties:
+        status:
+          type: string
+          enum:
+          - up
+          - down
+          - unknown
+        checked_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+      description: A real bounded dependency observation. Unknown is not ready; no credentials or raw connection
+        strings are returned.
+    Readiness:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      - dependencies
+      - served_by
+      properties:
+        status:
+          type: string
+          enum:
+          - ready
+          - not_ready
+        dependencies:
+          type: object
+          additionalProperties: false
+          required:
+          - mongodb
+          - rabbitmq
+          properties:
+            mongodb:
+              $ref: '#/components/schemas/DependencyStatus'
+            rabbitmq:
+              $ref: '#/components/schemas/DependencyStatus'
+        served_by: *id005
+      example:
+        status: ready
+        dependencies:
+          mongodb:
+            status: up
+            checked_at: '2026-12-10T12:00:00Z'
+          rabbitmq:
+            status: up
+            checked_at: '2026-12-10T12:00:00Z'
+        served_by: api-1
+    ReportPending:
+      type: object
+      additionalProperties: false
+      required:
+      - job_id
+      - code
+      - status
+      - requested_at
+      - updated_at
+      - served_by
+      properties:
+        job_id:
+          $ref: '#/components/schemas/JobId'
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        status:
+          type: string
+          enum:
+          - pending
+        requested_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        updated_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        served_by: *id005
+      example:
+        job_id: 8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+        code: Ab3dE9xZ
+        status: pending
+        requested_at: '2026-12-10T12:00:00Z'
+        updated_at: '2026-12-10T12:00:00Z'
+        served_by: api-2
+    ReportProcessing:
+      type: object
+      additionalProperties: false
+      required:
+      - job_id
+      - code
+      - status
+      - requested_at
+      - updated_at
+      - served_by
+      - started_at
+      properties:
+        job_id:
+          $ref: '#/components/schemas/JobId'
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        status:
+          type: string
+          enum:
+          - processing
+        requested_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        updated_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        served_by: *id005
+        started_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+      example:
+        job_id: 8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+        code: Ab3dE9xZ
+        status: processing
+        requested_at: '2026-12-10T12:00:00Z'
+        updated_at: '2026-12-10T12:00:00Z'
+        served_by: api-2
+        started_at: '2026-12-10T12:00:00Z'
+    ReportCompleted:
+      type: object
+      additionalProperties: false
+      required:
+      - job_id
+      - code
+      - status
+      - requested_at
+      - updated_at
+      - served_by
+      - completed_at
+      - snapshot_at
+      - object_key
+      - download_url
+      properties:
+        job_id:
+          $ref: '#/components/schemas/JobId'
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        status:
+          type: string
+          enum:
+          - completed
+        requested_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        updated_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        served_by: *id005
+        completed_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        snapshot_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        object_key:
+          type: string
+          pattern: ^reports/[0-9a-f-]{36}\.csv$
+        download_url:
+          type: string
+          format: uri
+      example:
+        job_id: 8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+        code: Ab3dE9xZ
+        status: completed
+        requested_at: '2026-12-10T12:00:00Z'
+        updated_at: '2026-12-10T12:00:00Z'
+        served_by: api-2
+        completed_at: '2026-12-10T12:00:00Z'
+        snapshot_at: '2026-12-10T12:00:00Z'
+        object_key: reports/8f17dbf1-3290-4dea-8a11-c93e8c62fc41.csv
+        download_url: http://localhost:8080/api/v1/reports/8f17dbf1-3290-4dea-8a11-c93e8c62fc41/download
+    ReportFailed:
+      type: object
+      additionalProperties: false
+      required:
+      - job_id
+      - code
+      - status
+      - requested_at
+      - updated_at
+      - served_by
+      - failed_at
+      - error
+      properties:
+        job_id:
+          $ref: '#/components/schemas/JobId'
+        code:
+          $ref: '#/components/schemas/ShortCode'
+        status:
+          type: string
+          enum:
+          - failed
+        requested_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        updated_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        served_by: *id005
+        failed_at:
+          $ref: '#/components/schemas/UtcTimestamp'
+        error:
+          $ref: '#/components/schemas/ReportFailure'
+      example:
+        job_id: 8f17dbf1-3290-4dea-8a11-c93e8c62fc41
+        code: Ab3dE9xZ
+        status: failed
+        requested_at: '2026-12-10T12:00:00Z'
+        updated_at: '2026-12-10T12:00:00Z'
+        served_by: api-2
+        failed_at: '2026-12-10T12:00:00Z'
+        error:
+          code: REPORT_RETRY_EXHAUSTED
+          message: Report processing failed after bounded retries.
+    ReportJob:
+      oneOf:
+      - $ref: '#/components/schemas/ReportPending'
+      - $ref: '#/components/schemas/ReportProcessing'
+      - $ref: '#/components/schemas/ReportCompleted'
+      - $ref: '#/components/schemas/ReportFailed'
+      discriminator:
+        propertyName: status
+        mapping:
+          pending: '#/components/schemas/ReportPending'
+          processing: '#/components/schemas/ReportProcessing'
+          completed: '#/components/schemas/ReportCompleted'
+          failed: '#/components/schemas/ReportFailed'
+x-contract-status: proposed-pending-three-person-review
+x-owner: Student A — Sofiya Serbina (vesta-12)
+x-transport-policy:
+  application_request_body_limit_bytes: 8192
+  application_request_deadline_seconds: 5
+  publisher_confirmation_timeout_seconds: 2
+  dependency_operation_timeout_seconds: 1
+  readiness_cache_max_age_seconds: 2
