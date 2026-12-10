@@ -1,0 +1,7 @@
+Timeout: 60.0 seconds ...
+Listing queues for vhost linqo ...
+name	messages_ready	messages_unacknowledged	consumers
+linqo.probes.v1	0	0	0
+linqo.reports.v1	0	0	0
+linqo.clicks.v1	0	0	1
+linqo.dead.v1	0	0	0

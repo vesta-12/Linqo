@@ -1,0 +1,36 @@
+# Student B click worker; append to the base/API/storage overlays.
+services:
+  worker:
+    image: linqo-worker:local
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+    environment:
+      MONGODB_WORKER_URI: ${MONGODB_WORKER_URI:?Generate .env.storage}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-linqo}
+      RABBITMQ_URL: ${RABBITMQ_URL:?Generate .env.storage}
+    networks: [linqo_internal]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 192m
+    restart: unless-stopped
+    stop_grace_period: 60s
+    depends_on:
+      mongo-init: {condition: service_completed_successfully}
+      rabbitmq-topology: {condition: service_completed_successfully}
+  worker-check:
+    profiles: [worker-check]
+    image: linqo-worker:local
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+    entrypoint: [python, /checks/check_clicks.py]
+    environment:
+      PYTHONPATH: /app
+      MONGODB_WORKER_URI: ${MONGODB_WORKER_URI:?Generate .env.storage}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-linqo}
+    networks: [linqo_internal]
+    volumes: ['./tests/worker:/checks:ro']
+    mem_limit: 192m

@@ -1,0 +1,16 @@
+ Container linqo-b1-worker-check-run-4f22b29fea9a Creating 
+ Container linqo-b1-worker-check-run-4f22b29fea9a Created 
+test_extra (__main__.ContractTests.test_extra) ... ok
+test_invalid_calendar (__main__.ContractTests.test_invalid_calendar) ... ok
+test_mismatch (__main__.ContractTests.test_mismatch) ... ok
+test_valid (__main__.ContractTests.test_valid) ... ok
+test_version (__main__.ContractTests.test_version) ... ok
+test_concurrent_duplicate (__main__.MongoTests.test_concurrent_duplicate) ... ok
+test_conflict (__main__.MongoTests.test_conflict) ... ok
+test_missing_link (__main__.MongoTests.test_missing_link) ... ok
+test_sequential_and_utc (__main__.MongoTests.test_sequential_and_utc) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.564s
+
+OK

@@ -1,0 +1,1 @@
+"""Independent Linqo analytics consumer."""
