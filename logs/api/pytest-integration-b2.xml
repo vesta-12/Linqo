@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="42.997" timestamp="2026-12-10T22:02:10.182103+05:00" hostname="Mac"><testcase classname="tests.integration.test_url_flow" name="test_real_end_to_end_persistence_and_load_balancing" time="18.421"><failure message="AssertionError: assert {'code': 'msK...2:26.287000Z'} == {'code': 'msK...2:26.287702Z'}&#10;  &#10;  Omitting 3 identical items, use -vv to show&#10;  Differing items:&#10;  {'created_at': '2026-12-10T17:02:26.287000Z'} != {'created_at': '2026-12-10T17:02:26.287702Z'}&#10;  Use -v to get more diff">stack = &lt;conftest.Stack object at 0x107f8f050&gt;
+
+    def test_real_end_to_end_persistence_and_load_balancing(stack):
+        link = create(stack)
+        code = link['code']
+        response = stack.request('GET', '/api/v1/links/' + code)
+        assert response.status_code == 200 and response.json()['original_url'] == link['original_url']
+        assert response.headers['x-served-by'] == response.json()['served_by']
+        response = stack.request('GET', '/r/' + code)
+        assert response.status_code == 302
+        assert response.headers['location'] == link['original_url']
+        assert response.headers['cache-control'] == 'no-store'
+        assert response.headers['x-served-by'] in {'api-1','api-2'}
+        assert consume_click(stack)['payload']['code'] == code
+        identities = {stack.request('GET','/api/v1/links/' + code).json()['served_by'] for _ in range(12)}
+        assert identities == {'api-1','api-2'}
+        # Each real API reads the same persistent record before and after both processes restart.
+        stack.dc('restart','api-1','api-2',timeout=60)
+        stack.wait_api()
+        values = []
+        for service in ['api-1','api-2']:
+            port = stack.host_port(service,8000)
+            with httpx.Client(trust_env=False) as direct:
+                response = direct.get(f'http://127.0.0.1:{port}/api/v1/links/{code}')
+            assert response.status_code == 200
+            assert response.json()['served_by'] == service
+&gt;           assert {k:v for k,v in response.json().items() if k != 'served_by'} == {k:v for k,v in link.items() if k != 'served_by'}
+E           AssertionError: assert {'code': 'msK...2:26.287000Z'} == {'code': 'msK...2:26.287702Z'}
+E
+E             Omitting 3 identical items, use -vv to show
+E             Differing items:
+E             {'created_at': '2026-12-10T17:02:26.287000Z'} != {'created_at': '2026-12-10T17:02:26.287702Z'}
+E             Use -v to get more diff
+
+tests/integration/test_url_flow.py:77: AssertionError</failure></testcase><testcase classname="tests.integration.test_url_flow" name="test_real_repository_atomic_uniqueness_and_case_sensitivity" time="0.101" /><testcase classname="tests.integration.test_url_flow" name="test_real_unroutable_publication_returns_503_without_redirect" time="0.160" /><testcase classname="tests.integration.test_url_flow" name="test_real_broker_failure_and_connection_recovery" time="6.989" /><testcase classname="tests.integration.test_url_flow" name="test_real_database_failure_and_recovery" time="8.687" /><testcase classname="tests.integration.test_url_flow" name="test_durable_topology_and_confirmed_event_survive_broker_restart" time="6.849" /><testcase classname="tests.integration.test_url_flow" name="test_real_request_log_privacy" time="1.664" /></testsuite></testsuites>
