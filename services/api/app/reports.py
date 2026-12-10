@@ -98,8 +98,13 @@ class ReportService:
             raise self.unavailable() from None
 
     async def status(self, job_id):
-        job = await self.get(job_id)
+        return self.serialize_status(await self.get(job_id))
+
+    def serialize_status(self, job):
         try:
+            job_id = job['job_id']
+            if job['_id'] != job_id:
+                raise ValueError('Inconsistent report identity')
             body = {"job_id": job_id, "code": job["code"], "status": job["status"],
                 "requested_at": utc(job["requested_at"]), "updated_at": utc(job["updated_at"]),
                 "served_by": self.settings.instance_id}
@@ -113,7 +118,20 @@ class ReportService:
                 body["failed_at"] = utc(job["failed_at"])
                 body["error"] = {"code": job["error"]["code"], "message": "Report processing failed."}
             return JOB_ADAPTER.validate_python(body)
-        except (ValidationError, KeyError, TypeError, AttributeError, StorageUnavailable):
+        except (ValidationError, KeyError, TypeError, AttributeError, StorageUnavailable, ValueError):
+            raise self.unavailable() from None
+
+    async def list(self, limit, cursor, code):
+        from .pagination import decode_cursor, encode_cursor, Position
+        position = decode_cursor(cursor,'reports',code)
+        try:
+            async with asyncio.timeout(self.settings.database_timeout):
+                rows = await self.repository.list_jobs(limit,position,code)
+            items = [self.serialize_status(row) for row in rows[:limit]]
+            more = len(rows)>limit
+            next_cursor = encode_cursor(Position(rows[limit-1]['requested_at'],rows[limit-1]['job_id']),'reports',code) if more else None
+            return {'items':items,'has_more':more,'next_cursor':next_cursor,'served_by':self.settings.instance_id}
+        except (RepositoryUnavailable,TimeoutError,KeyError,TypeError,ValueError):
             raise self.unavailable() from None
 
     async def download(self, job_id):

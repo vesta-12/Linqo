@@ -300,3 +300,19 @@ def test_partial_storage_configuration_fails_without_echoing_credentials():
         load_settings({'S3_ENDPOINT':'http://storage:9000','S3_ACCESS_KEY_ID':private})
     assert private not in str(error.value)
     assert load_settings({'S3_ENDPOINT':'','S3_ACCESS_KEY_ID':'','S3_SECRET_ACCESS_KEY':''}) == Settings()
+
+
+def test_paginated_report_history_preserves_all_variants_without_storage_reads(reports):
+    client,data,_,storage,_=reports
+    ids=[submit(client).json()['job_id'] for _ in range(4)]
+    data.jobs[ids[1]].update(status='processing',started_at=now_ms())
+    complete(data,storage,ids[2])
+    data.jobs[ids[3]].update(status='failed',failed_at=now_ms(),error={'code':'REPORT_PROCESSING_FAILED','message':'private function error'})
+    storage.fail=True
+    response=client.get('/api/v1/reports')
+    assert response.status_code==200
+    validate('report_page',response.json())
+    assert {item['status'] for item in response.json()['items']}=={'pending','processing','completed','failed'}
+    assert 'private function error' not in response.text and 'request_fingerprint' not in response.text
+    del data.jobs[ids[2]]['completed_at']
+    assert client.get('/api/v1/reports').status_code==503

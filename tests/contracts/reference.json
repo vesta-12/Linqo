@@ -1,8 +1,10 @@
 {
   "revision": "5a995db64a124a10cfd1d22b7c571d5d1908ae12",
-  "openapi_version": "1.0.0",
+  "openapi_version": "1.1.0",
   "messages_version": "1.0",
-  "openapi_sha256": "bc803aef270f2a6ede5239280b7b69eaed3791b9742769c52cda5fc92e9950ad",
+  "openapi_sha256": "bca96f047bb65609f2b058e678cec83c2aea2f985a6bdffaa94bd37d0f7e0bce",
   "messages_sha256": "2084af41088428534af187242298f9983a6560a9cd0a532995feb1122044ded6",
-  "note": "Resolved schema test snapshots only; original contracts are unchanged."
+  "note": "Original revision is immutable provenance. Current canonical OpenAPI 1.1.0 is tracked in api/openapi.yaml; queue/function contract unchanged. Formal additive-extension review pending.",
+  "original_openapi_sha256": "bc803aef270f2a6ede5239280b7b69eaed3791b9742769c52cda5fc92e9950ad",
+  "source_mode": "tracked"
 }

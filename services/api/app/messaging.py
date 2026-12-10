@@ -50,6 +50,34 @@ class RabbitClickPublisher:
         self.url = settings.rabbitmq_url.get_secret_value()
         self.timeout = settings.publisher_timeout
 
+    async def ready(self):
+        connection = None
+        try:
+            async with asyncio.timeout(self.timeout):
+                connection = await aio_pika.connect(self.url,timeout=self.timeout)
+                channel = await connection.channel(publisher_confirms=True,on_return_raises=True)
+                await channel.get_exchange(EVENT_EXCHANGE,ensure=True)
+                for name in [CLICK_QUEUE,'linqo.reports.v1']:
+                    await channel.get_queue(name,ensure=True)
+                # A private ephemeral round trip, isolated from business and C's shared probe queue.
+                queue = await channel.declare_queue('',exclusive=True,auto_delete=True)
+                confirmation = await channel.default_exchange.publish(aio_pika.Message(b'api-readiness',delivery_mode=2),
+                    routing_key=queue.name,mandatory=True,timeout=self.timeout)
+                if not isinstance(confirmation,Basic.Ack):
+                    return False
+                message = await queue.get(timeout=self.timeout)
+                if message is None:
+                    return False
+                await message.ack()
+                return message.body == b'api-readiness'
+        finally:
+            if connection is not None:
+                try:
+                    async with asyncio.timeout(.2):
+                        await connection.close()
+                except Exception:
+                    pass
+
     async def publish(self, event: ClickEvent):
         await self._publish(event, CLICK_KEY)
 

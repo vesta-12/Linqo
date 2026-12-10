@@ -43,6 +43,19 @@ services:
     restart: "no"
     depends_on:
       rabbitmq: {condition: service_healthy}
+  api-indexes:
+    image: ${LINQO_API_IMAGE:-linqo-api:local}
+    build: {context: ./services/api}
+    command: [python, -m, app.indexes]
+    environment:
+      MONGODB_URI: ${MONGODB_INDEX_URI:-${MONGODB_URI:?Supply database URI}}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-linqo}
+      MONGODB_LINKS_COLLECTION: ${MONGODB_LINKS_COLLECTION:-links}
+    networks: [linqo_internal]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: 'no'
   api-1:
     <<: *api
     environment:
@@ -50,6 +63,7 @@ services:
       LINQO_INSTANCE_ID: api-1
     depends_on:
       rabbitmq-topology: {condition: service_completed_successfully}
+      api-indexes: {condition: service_completed_successfully}
   api-2:
     <<: *api
     environment:
@@ -57,6 +71,7 @@ services:
       LINQO_INSTANCE_ID: api-2
     depends_on:
       rabbitmq-topology: {condition: service_completed_successfully}
+      api-indexes: {condition: service_completed_successfully}
   nginx:
     image: nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5
     user: nginx

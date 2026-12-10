@@ -12,6 +12,7 @@ from .repository import RepositoryUnavailable
 
 class BusinessRepository(Protocol):
     async def analytics(self, code: str) -> dict: ...
+    async def list_jobs(self, limit: int, position, code: str | None) -> list[dict]: ...
     async def get_job(self, job_id: str) -> dict | None: ...
     async def reserve(self, document: dict) -> dict: ...
     async def mark_accepted(self, job_id: str, timestamp) -> None: ...
@@ -39,6 +40,14 @@ class MongoBusinessRepository:
                                 "daily_clicks": [{"date": row["date"], "clicks": row["clicks"]} for row in days],
                                 "last_processed_at": total.get("last_processed_at") if total else None}
         except (PyMongoError, TimeoutError, KeyError, TypeError):
+            raise RepositoryUnavailable() from None
+
+    async def list_jobs(self, limit, position, code):
+        from .pagination import after_query
+        try:
+            async with asyncio.timeout(self.timeout):
+                return await self.jobs.find(after_query('requested_at',position,code),collation={'locale':'simple'}).sort([('requested_at',-1),('_id',-1)]).to_list(limit+1)
+        except (PyMongoError, TimeoutError):
             raise RepositoryUnavailable() from None
 
     async def get_job(self, job_id):

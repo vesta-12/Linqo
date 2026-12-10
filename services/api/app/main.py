@@ -15,6 +15,7 @@ from .routes import router
 from .business_repository import MongoBusinessRepository
 from .object_storage import S3ReportStorage
 from .reports import ReportService
+from .probes import ProbeService
 
 def create_app(settings: Settings | None = None, *, repository=None, publisher=None, code_generator=generate_code, report_repository=None, storage=None) -> FastAPI:
     configured = load_settings() if settings is None else settings
@@ -54,6 +55,7 @@ def create_app(settings: Settings | None = None, *, repository=None, publisher=N
     application.state.lifecycle = "created"
     application.state.service = LinkService(configured,repository,publisher,code_generator)
     application.state.reports = ReportService(configured, application.state.service, report_repository, publisher, storage)
+    application.state.probes = ProbeService(configured,repository,publisher)
     application.include_router(router)
 
     @application.exception_handler(ApiError)

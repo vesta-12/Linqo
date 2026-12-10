@@ -22,8 +22,17 @@ def main():
         if hashlib.sha256(data).hexdigest() != digest:
             raise SystemExit('Canonical source checksum mismatch: '+path)
         return data.decode()
-    api = yaml.safe_load(source('api/openapi.yaml',reference['openapi_sha256']))
+    if reference.get('source_mode') == 'tracked':
+        source('api/openapi.yaml',reference['original_openapi_sha256'])
+        data = (ROOT/'api/openapi.yaml').read_bytes()
+        if hashlib.sha256(data).hexdigest() != reference['openapi_sha256']:
+            raise SystemExit('Tracked canonical OpenAPI checksum mismatch')
+        api = yaml.safe_load(data)
+    else:
+        api = yaml.safe_load(source('api/openapi.yaml',reference['openapi_sha256']))
     messages = source('api/messages.md',reference['messages_sha256'])
+    if reference.get('source_mode') == 'tracked' and (ROOT/'api/messages.md').read_text() != messages:
+        raise SystemExit('Tracked queue contract differs from original canonical contract')
     def resolve(obj):
         if isinstance(obj,list): return [resolve(value) for value in obj]
         if not isinstance(obj,dict): return obj
@@ -35,7 +44,7 @@ def main():
         return {'anyOf':[result,{'type':'null'}]} if obj.get('nullable') else result
     checked = []
     for schema,filename in [('Link','link'),('Error','error'),('Analytics','analytics'),
-                            ('ReportJob','report_job'),('ReportAccepted','report_accepted')]:
+                            ('ReportJob','report_job'),('ReportAccepted','report_accepted'),('LinkPage','link_page'),('ReportPage','report_page'),('Liveness','liveness'),('Readiness','readiness')]:
         actual = json.loads((ROOT/'tests/contracts'/f'{filename}.json').read_text())
         if actual != resolve(api['components']['schemas'][schema]):
             raise SystemExit('FAIL snapshot drift: '+filename)
