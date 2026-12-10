@@ -23,6 +23,33 @@ def failure(job, code, retryable, status):
     return JSONResponse({'schema_version':'1.0','job_id':job,'status':'failed','error':{'code':code,'message':'Report generation failed.','retryable':retryable}},status_code=status)
 
 
+async def put_immutable(s3, bucket, data, result):
+    """Atomic create-only write; verify an existing object on a replay."""
+    key = result['object_key']
+    metadata = {'sha256': result['sha256'], 'snapshot_hash': result['snapshot_hash']}
+    try:
+        await s3.put_object(Bucket=bucket, Key=key, Body=data,
+                            ContentType='text/csv', Metadata=metadata, IfNoneMatch='*')
+        return
+    except ClientError as exc:
+        # 409 is an ambiguous concurrent operation: retry the invocation.
+        # Never fall back to an unconditional PUT.
+        if exc.response.get('ResponseMetadata', {}).get('HTTPStatusCode') != 412:
+            raise
+    obj = await s3.get_object(Bucket=bucket, Key=key)
+    async with obj['Body'] as stream:
+        if (obj.get('ContentLength') != len(data) or obj.get('ContentType') != 'text/csv'
+                or any(obj.get('Metadata', {}).get(k) != v for k, v in metadata.items())):
+            raise InvalidEvent('existing object conflicts with invocation')
+        offset = 0
+        while chunk := await stream.read(65536):
+            if chunk != data[offset:offset + len(chunk)]:
+                raise InvalidEvent('existing object bytes conflict')
+            offset += len(chunk)
+        if offset != len(data):
+            raise InvalidEvent('existing object size conflict')
+
+
 @app.get('/healthz')
 async def health():
     return {'status':'alive'}
@@ -61,7 +88,9 @@ async def invoke(request: Request):
         return failure(job,'INVALID_EVENT',False,422)
     try:
         async with asyncio.timeout(12), storage() as s3:
-            await s3.put_object(Bucket=os.environ['REPORT_BUCKET'],Key=result['object_key'],Body=data,ContentType='text/csv',Metadata={'sha256':result['sha256'],'snapshot_hash':result['snapshot_hash']})
+            await put_immutable(s3, os.environ['REPORT_BUCKET'], data, result)
+    except InvalidEvent:
+        return failure(job,'INVALID_EVENT',False,422)
     except (BotoCoreError,ClientError,TimeoutError):
         return failure(job,'OBJECT_STORE_UNAVAILABLE',True,503)
     except Exception:

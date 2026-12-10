@@ -8,6 +8,7 @@ import unittest
 import urllib.request
 import urllib.error
 from uuid import uuid4
+from concurrent.futures import ThreadPoolExecutor
 from aiobotocore.session import get_session
 from botocore.config import Config
 from worker.events import digest
@@ -56,6 +57,41 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(metadata['snapshot_hash'],e['payload']['snapshot_hash'])
         self.assertEqual(invoke(e),(200,result)); self.assertEqual(asyncio.run(read(result['object_key']))[0],data)
         print('Persisted test object:',result['object_key'])
+
+
+    def test_live_conflicting_snapshot(self):
+        e=event(); status,result=invoke(e)
+        self.assertEqual(status,200)
+        original=asyncio.run(read(result['object_key']))
+        conflict=copy.deepcopy(e)
+        snapshot=conflict['payload']['snapshot']
+        snapshot['total_clicks']=12
+        snapshot['daily_clicks'][0]['clicks']=12
+        conflict['payload']['snapshot_hash']=digest(snapshot)
+        status,failed=invoke(conflict)
+        self.assertEqual(status,422)
+        self.assertFalse(failed['error']['retryable'])
+        self.assertEqual(asyncio.run(read(result['object_key'])),original)
+        self.assertEqual(invoke(e),(200,result))
+
+    def test_live_concurrent_conflict(self):
+        e=event(); other=copy.deepcopy(e)
+        snapshot=other['payload']['snapshot']
+        snapshot['total_clicks']=12
+        snapshot['daily_clicks'][0]['clicks']=12
+        other['payload']['snapshot_hash']=digest(snapshot)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results=list(pool.map(invoke,[e,other]))
+        # A concurrent conditional PUT can return 409 (mapped to 503); retry
+        # the exact same invocation to establish its final outcome.
+        results=[invoke(candidate) if result[0]==503 else result
+                 for candidate,result in zip([e,other],results)]
+        self.assertEqual(sorted(r[0] for r in results),[200,422])
+        winner=[r[1] for r in results if r[0]==200][0]
+        data,_,metadata=asyncio.run(read(winner['object_key']))
+        self.assertEqual(hashlib.sha256(data).hexdigest(),winner['sha256'])
+        self.assertEqual(metadata['snapshot_hash'],winner['snapshot_hash'])
+        self.assertEqual(len(data),winner['size_bytes'])
 
 
 if __name__=='__main__': unittest.main(verbosity=2)
