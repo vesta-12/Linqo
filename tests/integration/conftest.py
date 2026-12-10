@@ -151,6 +151,25 @@ class Stack:
             time.sleep(.3)
         raise RuntimeError('API and MongoDB did not become available within 25 seconds')
 
+    def wait_distribution(self, path, timeout=10):
+        """Wait for both identities after the documented passive upstream exclusion window."""
+        observed = set()
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            remaining = deadline - time.monotonic()
+            try:
+                response = self.request('GET', path, timeout=min(2, max(.1, remaining)))
+                if response.status_code == 200:
+                    observed.add(response.json()['served_by'])
+                elif response.status_code not in {502, 504}:
+                    raise AssertionError('Unexpected response during nginx recovery: ' + str(response.status_code))
+            except (httpx.HTTPError, OSError):
+                pass
+            if observed == {'api-1','api-2'}:
+                return observed
+            time.sleep(min(.2, max(0, deadline-time.monotonic())))
+        raise AssertionError('Both real API identities were not observed within recovery budget: ' + str(sorted(observed)))
+
     def recover(self, service):
         self.dc('start', service)
         self.dc('up', '-d', '--no-build', '--wait', '--wait-timeout', '90', service, timeout=120)

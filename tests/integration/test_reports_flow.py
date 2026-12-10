@@ -119,7 +119,7 @@ def test_report_api_demonstration_with_explicit_seeded_data(stack):
     assert download.status_code == 200 and download.content == expected
     assert download.headers['content-type'].startswith('text/csv')
     assert download.headers['content-disposition'] == f'attachment; filename="linqo-report-{key}.csv"'
-    identities = {stack.request('GET',path).json()['served_by'] for _ in range(10)}
+    identities = stack.wait_distribution(path)
     assert identities == {'api-1','api-2'}
     stack.evidence['observations']['report_demo'] = {'job_id':key,'code':code,
         'download_sha256':hashlib.sha256(download.content).hexdigest(),'identities':sorted(identities)}
