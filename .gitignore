@@ -31,3 +31,8 @@ dist/
 tmp/
 artifacts/tmp/
 # Do not add blanket logs/, *.log or *.pdf rules: failure evidence and slides are required.
+# Frontend build/tool caches; curated evidence stays versioned.
+node_modules/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.vite/
