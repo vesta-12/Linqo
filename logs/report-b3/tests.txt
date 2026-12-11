@@ -1,5 +1,5 @@
- Container linqo-b1-worker-check-run-176e28d9dfe1 Creating 
- Container linqo-b1-worker-check-run-176e28d9dfe1 Created 
+ Container linqo-b1-worker-check-run-176e28d9dfe1 Creating
+ Container linqo-b1-worker-check-run-176e28d9dfe1 Created
 test_identity (__main__.ContractTests.test_identity) ... ok
 test_snapshot_duplicate_dates (__main__.ContractTests.test_snapshot_duplicate_dates) ... ok
 test_snapshot_sum (__main__.ContractTests.test_snapshot_sum) ... ok

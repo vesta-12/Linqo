@@ -1,5 +1,5 @@
- Container linqo-b1-worker-check-run-70a3f6c7f842 Creating 
- Container linqo-b1-worker-check-run-70a3f6c7f842 Created 
+ Container linqo-b1-worker-check-run-70a3f6c7f842 Creating
+ Container linqo-b1-worker-check-run-70a3f6c7f842 Created
 test_extra (__main__.ContractTests.test_extra) ... ok
 test_invalid_calendar (__main__.ContractTests.test_invalid_calendar) ... ok
 test_mismatch (__main__.ContractTests.test_mismatch) ... ok
