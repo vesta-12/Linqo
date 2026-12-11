@@ -1,0 +1,16 @@
+ Container linqo-b1-worker-check-run-1a000077fae1 Creating
+ Container linqo-b1-worker-check-run-1a000077fae1 Created
+test_identity (__main__.ContractTests.test_identity) ... ok
+test_snapshot_duplicate_dates (__main__.ContractTests.test_snapshot_duplicate_dates) ... ok
+test_snapshot_sum (__main__.ContractTests.test_snapshot_sum) ... ok
+test_concurrent_claim (__main__.MongoTests.test_concurrent_claim) ... ok
+test_conflict (__main__.MongoTests.test_conflict) ... ok
+test_frozen_recovery (__main__.MongoTests.test_frozen_recovery) ... ok
+test_reconcile_original (__main__.MongoTests.test_reconcile_original) ... ok
+test_renew (__main__.MongoTests.test_renew) ... ok
+test_terminal_noop (__main__.MongoTests.test_terminal_noop) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.652s
+
+OK

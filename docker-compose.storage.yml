@@ -1,0 +1,119 @@
+# Student B storage overlay. Use with docker-compose.yml and docker-compose.api.yml.
+x-mongo: &mongo
+  image: mongo:8.0.40-noble@sha256:0383db8ebb6859be8b9e6bcfebb36b1e312cdcc12253fe2f66113d150d7dee00
+  entrypoint: [bash, /storage/start.sh]
+  command: []
+  environment: &mongo-env
+    MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?Generate .env.storage}
+    MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Generate .env.storage}
+    MONGO_REPLICA_KEY: ${MONGO_REPLICA_KEY:?Generate .env.storage}
+  networks: [linqo_internal]
+  restart: unless-stopped
+  mem_limit: 768m
+  tmpfs:
+    - "/tmp:size=32m,mode=1777"
+  healthcheck:
+    test: [ CMD, mongosh, --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)' ]
+    interval: 20s
+    timeout: 30s
+    retries: 10
+    start_period: 60s
+services:
+  mongo1:
+    <<: *mongo
+    volumes: [mongo1_data:/data/db, './infrastructure/mongodb/start.sh:/storage/start.sh:ro']
+  mongo2:
+    <<: *mongo
+    volumes: [mongo2_data:/data/db, './infrastructure/mongodb/start.sh:/storage/start.sh:ro']
+  mongo3:
+    <<: *mongo
+    volumes: [mongo3_data:/data/db, './infrastructure/mongodb/start.sh:/storage/start.sh:ro']
+  mongo-init:
+    image: mongo:8.0.40-noble@sha256:0383db8ebb6859be8b9e6bcfebb36b1e312cdcc12253fe2f66113d150d7dee00
+    entrypoint: [bash, /storage/init.sh]
+    environment:
+      <<: *mongo-env
+      MONGO_API_PASSWORD: ${MONGO_API_PASSWORD:?Generate .env.storage}
+      MONGO_WORKER_PASSWORD: ${MONGO_WORKER_PASSWORD:?Generate .env.storage}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-linqo}
+    volumes: ['./infrastructure/mongodb:/storage:ro']
+    networks: [linqo_internal]
+    mem_limit: 256m
+    restart: 'no'
+    depends_on:
+      mongo1: {condition: service_healthy}
+      mongo2: {condition: service_healthy}
+      mongo3: {condition: service_healthy}
+  minio:
+    image: ${LINQO_MINIO_IMAGE:-ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z@sha256:a4938f37f1be1841b8e7b627ad0207b265345fd0d063e42d7410c78af0e63e68}
+    command: [server, /data, --console-address, ':9001']
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Generate .env.storage}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Generate .env.storage}
+      MINIO_BROWSER: 'off'
+    networks: [linqo_internal]
+    volumes: [minio_data:/data]
+    mem_limit: 384m
+    restart: unless-stopped
+    healthcheck:
+      test: [ CMD-SHELL, "bash -c 'echo > /dev/tcp/127.0.0.1/9000'" ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+  minio-init:
+    image: ${LINQO_MINIO_IMAGE:-ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z@sha256:a4938f37f1be1841b8e7b627ad0207b265345fd0d063e42d7410c78af0e63e68}
+    entrypoint: [bash, /storage/init.sh]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Generate .env.storage}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Generate .env.storage}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Generate .env.storage}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Generate .env.storage}
+      S3_WRITER_ACCESS_KEY: ${S3_WRITER_ACCESS_KEY:?Generate .env.storage}
+      S3_WRITER_SECRET_KEY: ${S3_WRITER_SECRET_KEY:?Generate .env.storage}
+      REPORT_BUCKET: ${REPORT_BUCKET:-linqo-reports}
+    networks: [linqo_internal]
+    volumes: ['./infrastructure/minio:/storage:ro']
+    mem_limit: 128m
+    restart: 'no'
+    depends_on:
+      minio: {condition: service_healthy}
+  api-indexes:
+    depends_on:
+      mongo-init: {condition: service_completed_successfully}
+  api-1:
+    depends_on:
+      mongo-init: {condition: service_completed_successfully}
+      minio-init: {condition: service_completed_successfully}
+  api-2:
+    depends_on:
+      mongo-init: {condition: service_completed_successfully}
+      minio-init: {condition: service_completed_successfully}
+  storage-check:
+    profiles: [storage-check]
+    image: ${LINQO_API_IMAGE:-linqo-api:local}
+    build: {context: ./services/api}
+    entrypoint: [python, /checks/smoke.py]
+    networks: [linqo_internal]
+    volumes: ['./tests/storage:/checks:ro']
+    environment:
+      MONGODB_URI: ${MONGODB_URI:?Generate .env.storage}
+      MONGODB_ADMIN_URI: ${MONGODB_ADMIN_URI:?Generate .env.storage}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-linqo}
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Generate .env.storage}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Generate .env.storage}
+      S3_WRITER_ACCESS_KEY: ${S3_WRITER_ACCESS_KEY:?Generate .env.storage}
+      S3_WRITER_SECRET_KEY: ${S3_WRITER_SECRET_KEY:?Generate .env.storage}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Generate .env.storage}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Generate .env.storage}
+      REPORT_BUCKET: ${REPORT_BUCKET:-linqo-reports}
+    depends_on:
+      mongo-init: {condition: service_completed_successfully}
+      minio-init: {condition: service_completed_successfully}
+    mem_limit: 256m
+volumes:
+  mongo1_data:
+  mongo2_data:
+  mongo3_data:
+  minio_data:

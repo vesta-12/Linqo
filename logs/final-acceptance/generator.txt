@@ -1,0 +1,11 @@
+ Container linqo-b1-generator-check-run-cc7def83c58f Creating
+ Container linqo-b1-generator-check-run-cc7def83c58f Created
+test_live_invalid_hash (__main__.GeneratorTests.test_live_invalid_hash) ... ok
+test_live_repeat_and_checksum (__main__.GeneratorTests.test_live_repeat_and_checksum) ... ok
+test_render_zero (__main__.GeneratorTests.test_render_zero) ... Persisted test object: reports/82385a90-4299-4b47-9465-fe66887c6d75.csv
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.214s
+
+OK

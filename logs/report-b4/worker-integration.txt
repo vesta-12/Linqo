@@ -1,0 +1,4 @@
+worker-1  | {"component": "analytics-worker", "outcome": "connected", "event_id": null}
+worker-1  | {"component": "report-worker", "outcome": "connected", "event_id": null}
+worker-1  | {"component": "report-worker", "outcome": "claimed", "event_id": "1d02a14c-44de-4304-b02c-b1103188858d"}
+worker-1  | {"component": "report-worker", "outcome": "completed", "event_id": "1d02a14c-44de-4304-b02c-b1103188858d", "attempt": 1}

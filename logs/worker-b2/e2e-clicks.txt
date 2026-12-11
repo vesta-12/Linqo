@@ -1,0 +1,26 @@
+Created link: LWTh2Sdx
+Click 1: HTTP 302
+Click 2: HTTP 302
+Click 3: HTTP 302
+Click 4: HTTP 302
+Click 5: HTTP 302
+Click 6: HTTP 302
+Click 7: HTTP 302
+Click 8: HTTP 302
+Click 9: HTTP 302
+Click 10: HTTP 302
+{
+  "code": "LWTh2Sdx",
+  "total_clicks": 10,
+  "daily_clicks": [
+    {
+      "date": "2026-12-10",
+      "clicks": 10
+    }
+  ],
+  "as_of": "2026-12-10T21:56:35.486862Z",
+  "last_processed_at": "2026-12-10T21:56:34.701000Z",
+  "served_by": "api-2"
+}
+Polling latency: 1.111 s
+PASS: All 10 clicks processed

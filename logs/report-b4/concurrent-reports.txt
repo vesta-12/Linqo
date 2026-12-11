@@ -1,0 +1,25 @@
+Request 1: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 2: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 3: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 4: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 5: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 6: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 7: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 8: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 9: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+Request 10: (202, 'd6ca3096-ecc9-457d-99cf-ffa219365ff3')
+PASS: All requests returned the same job
+Job ID: d6ca3096-ecc9-457d-99cf-ffa219365ff3
+{
+  "job_id": "d6ca3096-ecc9-457d-99cf-ffa219365ff3",
+  "code": "LWTh2Sdx",
+  "status": "completed",
+  "requested_at": "2026-12-10T22:37:18.039000Z",
+  "updated_at": "2026-12-10T22:37:22.578000Z",
+  "served_by": "api-1",
+  "completed_at": "2026-12-10T22:37:22.578000Z",
+  "snapshot_at": "2026-12-10T22:37:18.673000Z",
+  "object_key": "reports/d6ca3096-ecc9-457d-99cf-ffa219365ff3.csv",
+  "download_url": "http://localhost:8080/api/v1/reports/d6ca3096-ecc9-457d-99cf-ffa219365ff3/download"
+}
+PASS: Concurrent report completed

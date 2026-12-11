@@ -1,0 +1,6 @@
+worker-1  | {"component": "report-worker", "outcome": "claimed", "event_id": "a121a290-cfac-4037-86c1-5d4d4082206f"}
+worker-1  | {"component": "report-worker", "outcome": "retry", "event_id": "a121a290-cfac-4037-86c1-5d4d4082206f", "attempt": 1, "error_type": "RuntimeError"}
+worker-1  | {"component": "report-worker", "outcome": "retry", "event_id": "a121a290-cfac-4037-86c1-5d4d4082206f", "attempt": 2, "error_type": "RuntimeError"}
+worker-1  | {"component": "report-worker", "outcome": "lease_renewed", "event_id": "a121a290-cfac-4037-86c1-5d4d4082206f"}
+worker-1  | {"component": "report-worker", "outcome": "retry", "event_id": "a121a290-cfac-4037-86c1-5d4d4082206f", "attempt": 3, "error_type": "RuntimeError"}
+worker-1  | {"component": "report-worker", "outcome": "quarantined", "event_id": "a121a290-cfac-4037-86c1-5d4d4082206f", "reason": "retry_exhausted", "attempt": 3}
