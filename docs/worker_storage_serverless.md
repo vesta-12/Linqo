@@ -10,7 +10,7 @@ Base: `d3808fd1aaea55a5bc64d9785492a464ccbcfd06` (Student A frontend). Delivery 
 - MinIO: private `linqo-reports` bucket, named volume, scoped reader/writer accounts, no public port. Pinned community image from A's test configuration; runtime compatibility established, independent upstream security/support certification not established. Override `LINQO_MINIO_IMAGE` only with a reviewed compatible digest. TCP health is liveness; initializer and actual S3 operations verify readiness.
 - Click queue `linqo.clicks.v1`, prefetch 10; one transaction inserts `processed_clicks` (`_id=event_id`) and updates `link_totals` (`_id=code`) and `daily_counts` (unique code/date). UTC calendar days; duplicates compare immutable canonical content; conflicts are quarantined. Driver retries transaction conflicts; no external effect inside transaction. ACK after majority durability or confirmed DLQ transfer. Three attempts per delivery, 1/2-second delays; unconfirmed DLQ transfer leaves delivery unacknowledged. At-least-once delivery, not exactly-once transport.
 - Report queue `linqo.reports.v1`, prefetch 1. Job `_id=job_id=Idempotency-Key`, original event preserved. `pending -> processing -> completed|failed`. 60s lease, renew every 20s, unique fencing token and expiry predicate on writes. Fields: `lease_token`, `lease_expires_at`, `claim_count`, `processing_attempts`, `lease_recoveries`, snapshot/hash and timestamps. Expired leases reset to pending without replacing snapshot. Reconciler runs at startup/every 10s, scans up to 100 pending jobs older than 30s and republishes original events. Does not update `accepted_at` (A owns acceptance). Duplicate publishes expected, terminal state protected. Scan fairness/index optimization remains possible.
-- Generator receives `report.generate` at private `POST /invoke`; no database/broker credentials. Deterministic CSV LF, UTF-8, key `reports/{job_id}.csv`, snapshot SHA-256. Proposed quality change: conditional create-only PUT (`If-None-Match: *`), existing object verified on 412; conflict returns 422, ambiguous storage errors retryable. Live compatibility test required on the selected image. Worker independently reconstructs expected bytes, checks response, reads and compares S3 bytes, size and SHA-256 before fenced majority completion. No cross-store transaction. Function is local event-driven emulation, not managed FaaS; no autoscaling/cold-start claim.
+- Generator receives `report.generate` at private `POST /invoke`; no database/broker credentials. Deterministic CSV LF, UTF-8, key `reports/{job_id}.csv`, snapshot SHA-256. Verified quality improvement: conditional create-only PUT (`If-None-Match: *`), existing object verified on 412; conflict returns 422, ambiguous storage errors retryable. Live compatibility confirmed by five generator tests. Worker independently reconstructs expected bytes, checks response, reads and compares S3 bytes, size and SHA-256 before fenced majority completion. No cross-store transaction. Function is local event-driven emulation, not managed FaaS; no autoscaling/cold-start claim.
 
 ## Startup and integration instructions for C
 
@@ -23,7 +23,7 @@ bash scripts/report_compose.sh -p linqo-b1 ps -a
 curl -fsS http://localhost:8080/readyz
 ```
 
-The script combines base, API, storage, worker and report overlays, in that order. For the existing frontend append `-f docker-compose.frontend.yml` to the wrapper arguments before `up`, e.g. `bash scripts/report_compose.sh -p linqo-b1 -f docker-compose.frontend.yml up -d --build nginx`. Do not use the disposable frontend preview or seeded fixtures as B evidence. C should include all overlays in the final one-command stack and add C's own monitor/CI. Keep health checks and dependencies; do not expose private backend services. `down` without `-v` preserves named volumes. Final clean-clone startup and UI integration not yet confirmed by B.
+The script combines base, API, storage, worker and report overlays, in that order. For the existing frontend append `-f docker-compose.frontend.yml` to the wrapper arguments before `up`, e.g. `bash scripts/report_compose.sh -p linqo-b1 -f docker-compose.frontend.yml up -d --build nginx`. Do not use the disposable frontend preview or seeded fixtures as B evidence. C should include all overlays in the final one-command stack and add C's own monitor/CI. Keep health checks and dependencies; do not expose private backend services. `down` without `-v` preserves named volumes. Real frontend integration verified by B. Final team clean-clone acceptance remains C's responsibility.
 
 ## Reproducible checks (run sequentially)
 
@@ -55,8 +55,36 @@ Actual commits: [storage](https://github.com/vesta-12/Linqo/commit/630c58855785e
 
 ## Task record
 
-Canonical IDs: [foundation tasks](https://github.com/vesta-12/Linqo/blob/docs/foundation-contract-pr/docs/tasks.md). Owner for B items: Darya Ivaikina. B02/B03/B04/B05/B06/B07/B08 local evidence above; B06/B08 quality additions need live tests. B01 formal contract approval pending evidence. B09 review A's report API PR #5 pending actual submission. B10 review C CI/integration PR pending availability. B11 local failure smoke passed; final joint experiment pending C. B12 this handoff drafted; defense rehearsal and final evidence pending. Deadlines: B02/B03/B06 Dec 11; B04/B05/B07 Dec 12; B08/B09 Dec 13; B10/B11 Dec 14; B12 Dec 15. Own PR/issue URLs pending creation; do not invent links. PR should target verified A technical base if still unmerged, without performing merge. C handles team integration.
+Canonical IDs: [foundation tasks](https://github.com/vesta-12/Linqo/blob/docs/foundation-contract-pr/docs/tasks.md). Owner for B items: Darya Ivaikina. B02/B03/B04/B05/B06/B07/B08 local evidence above; B06/B08 quality additions passed live tests. B01 formal contract approval pending evidence. B09 review A's report API PR #5 pending actual submission. B10 review C CI/integration PR pending availability. B11 local failure smoke passed; final joint experiment pending C. B12 technical handoff finalized; defense rehearsal pending. Deadlines: B02/B03/B06 Dec 11; B04/B05/B07 Dec 12; B08/B09 Dec 13; B10/B11 Dec 14; B12 Dec 15. Own PR/issue URLs pending creation; do not invent links. PR should target verified A technical base if still unmerged, without performing merge. C handles team integration.
 
 ## Limits and security
 
-F2/F4/F7 locally demonstrated; F3 overlay works but C full stack pending; F6 local smoke, joint experiment pending; F8 B tests passed before patch, CI pending C; F9 validation/private services/ignored secrets implemented, staged/history secret review and new conflict test pending; F10 phase docs/evidence published, final team README and reviews pending. Single-host replica set cannot tolerate host failure; single RabbitMQ classic broker and single MinIO are not HA. MongoDB majority favors consistency over writes without quorum. No user authentication/tenant isolation, no public deployment. No claim of exactly-once delivery; immutable idempotent results are the goal. Deduplication records retained indefinitely; 10,000-day and 4 MiB report limits. Scaling: partition workloads carefully, index reconciler queries, horizontally scale consumers with fencing, review broker/object-store HA, rotate credentials and enforce narrower permissions. Never expose credentials or use seeded frontend fixtures as real B proof.
+F2/F4/F7 locally demonstrated; F3 overlay works but C full stack pending; F6 local smoke, joint experiment pending; F8 23 B tests and 152 API regression tests passed; CI pending C; F9 validation/private services/ignored secrets implemented, basic secret-pattern scan and live conflict tests passed; F10 phase docs/evidence published, final team README and reviews pending. Single-host replica set cannot tolerate host failure; single RabbitMQ classic broker and single MinIO are not HA. MongoDB majority favors consistency over writes without quorum. No user authentication/tenant isolation, no public deployment. No claim of exactly-once delivery; immutable idempotent results are the goal. Deduplication records retained indefinitely; 10,000-day and 4 MiB report limits. Scaling: partition workloads carefully, index reconciler queries, horizontally scale consumers with fencing, review broker/object-store HA, rotate credentials and enforce narrower permissions. Never expose credentials or use seeded frontend fixtures as real B proof.
+
+
+## Final local acceptance — December 11, 2026
+
+- Student B automated tests: 23/23 passed.
+- Student A API regression: 152/152 passed in 45.20 seconds.
+- Combined test count: 175 passed, zero failures.
+- Conditional S3 writes: conflicting and concurrent snapshots tested.
+- Full local restart: all services restored, 11 clicks preserved.
+- Frontend E2E: real redirects, analytics, report creation and CSV download.
+- Frontend report QVjXNPff contained 14 clicks.
+- MinIO outage: HTTP 202, three attempts, lease renewal,
+  confirmed quarantine and durable REPORT_RETRY_EXHAUSTED.
+- MinIO failure duration: 21.317 seconds.
+- After recovery, the existing CSV remained downloadable.
+  A new report also downloaded successfully (manual verification).
+- Git ignored both real environment files.
+- Basic private-key, AWS-key and GitHub-token pattern scan:
+  no matches in Student B commit range.
+- Git whitespace validation passed after log cleanup.
+
+Evidence commit: c513ca6.
+Evidence directory: logs/final-acceptance/.
+
+Local Student B technical acceptance is complete.
+Full team integration, CI/CD, monitoring and final team
+failure experiments remain Student C responsibilities.
+Formal PR reviews and defense rehearsal remain separate.
