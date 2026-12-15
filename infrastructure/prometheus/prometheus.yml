@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+
+scrape_configs:
+  - job_name: monitoring
+    static_configs:
+      - targets: [monitoring:8000]
+
+  # Built into RabbitMQ. Only the project's own queues are kept.
+  - job_name: rabbitmq
+    metrics_path: /metrics/detailed
+    params:
+      vhost: [linqo]
+      family: [queue_consumer_count, channel_queue_metrics]
+    static_configs:
+      - targets: [rabbitmq:15692]
+    metric_relabel_configs:
+      - source_labels: [queue]
+        regex: linqo\.(clicks|reports)\.v1
+        action: keep

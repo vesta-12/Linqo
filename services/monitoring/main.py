@@ -5,9 +5,10 @@ from collections.abc import AsyncIterator
 from contextlib import AsyncExitStack, asynccontextmanager
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from .config import Settings
+from .metrics import CONTENT_TYPE, render_metrics
 from .monitor import Monitor
 from .probes import HttpClient, build_probes
 
@@ -79,5 +80,10 @@ def create_app(monitor: Monitor | None = None, settings: Settings | None = None)
     @app.get("/api/v1/status")
     async def status(request: Request) -> JSONResponse:
         return json_response(request.app.state.monitor.snapshot())
+
+    @app.get("/metrics")
+    async def metrics(request: Request) -> Response:
+        body = render_metrics(request.app.state.monitor.snapshot())
+        return Response(body, media_type=CONTENT_TYPE, headers={"Cache-Control": "no-store"})
 
     return app

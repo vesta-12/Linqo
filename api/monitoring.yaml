@@ -31,6 +31,18 @@ paths:
       description: Always 200 while the monitoring process runs, including during an outage.
       responses:
         "200": {description: Current snapshot, content: {application/json: {schema: {$ref: "#/components/schemas/SystemStatus"}}}}
+  /metrics:
+    get:
+      summary: Prometheus text exposition format 0.0.4 over the same snapshot as /api/v1/status.
+      description: >
+        Private network only: nginx does not publish this path. Stale components
+        export state -1 and no other facts.
+      responses:
+        "200":
+          description: Gauges for system state, component state and duration, queue sizes and MongoDB roles.
+          headers: {Cache-Control: {schema: {const: no-store}}}
+          content:
+            "text/plain; version=0.0.4; charset=utf-8": {schema: {type: string}}
 components:
   schemas:
     State:

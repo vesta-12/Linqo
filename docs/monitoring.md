@@ -35,6 +35,24 @@ docker logs linqo-monitoring-1
 
 Times have the precision of the polling interval: a change is seen up to about 5 seconds after it happens, and a failure shorter than that can be missed. History is lost when the service restarts.
 
+## Grafana
+
+Grafana is optional, and no other service depends on it. Start it on top of the running system:
+
+```sh
+bash scripts/full_compose.sh -f docker-compose.grafana.yml up -d
+```
+
+Open <http://localhost:3000>. The dashboard shows component states over time, MongoDB roles and elections, majority writes, queue lengths, messages processed by the worker and check durations.
+
+The path of the data is: monitoring service `/metrics` → Prometheus (reads every 5 seconds, keeps up to 15 days or 512 MB) → Grafana. Prometheus also reads consumer counters directly from RabbitMQ.
+
+- Grafana opens without a login, read-only, and only on this machine. All sign-in methods are off.
+- The dashboard is the file `infrastructure/grafana/dashboards/linqo.json`. Changes are made there, not in the browser.
+- `/metrics` and Prometheus are not published outside the Docker network.
+- Unlike the list on the System page, the Prometheus history survives a restart.
+- `GRAFANA_PORT` changes the port if 3000 is taken.
+
 ## Settings
 
 `POLL_INTERVAL_SECONDS` (5), `PROBE_TIMEOUT_SECONDS` (1) and `STALE_AFTER_SECONDS` (15) are read from the container environment. Required addresses and credentials are in `docker-compose.monitoring.yml`.
@@ -43,7 +61,7 @@ Times have the precision of the polling interval: a change is seen up to about 5
 
 - It runs on the same machine as everything else, so it cannot report the loss of that machine.
 - If nginx is down, the System page is unreachable. The monitoring log still records the failure.
-- It shows state and does not send alerts.
+- It shows state and does not send alerts. No alert rules are configured in Grafana.
 
 ## Tests
 
