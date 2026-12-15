@@ -1,6 +1,6 @@
 # Proposed architecture — Linqo
 
-Version 0.1, December 10, 2026. **Design only; team agreement and all runtime verification are pending.** Public contract: [OpenAPI 1.0.0](../api/openapi.yaml). Broker/function contract: [messages 1.0](../api/messages.md). The latter is authoritative for field names, retries, leases and idempotency. Local cloud-equivalent variant; no Kubernetes, Kafka, authentication platform or paid cloud service.
+Version 0.1, December 10, 2026. **This is the design written before implementation.** For what was built and checked, see the [README](../README.md), [monitoring](monitoring.md), [failure experiments](failure_experiments.md) and [review](adversarial_review.md). Public contract: [OpenAPI 1.0.0](../api/openapi.yaml). Broker/function contract: [messages 1.0](../api/messages.md). The latter is authoritative for field names, retries, leases and idempotency. Local cloud-equivalent variant; no Kubernetes, Kafka, authentication platform or paid cloud service.
 
 ## Component diagram
 
@@ -127,7 +127,7 @@ Generate short codes with cryptographic randomness and a MongoDB uniqueness cons
 
 Durable direct v1 exchanges, separate click/report queues, persistent messages, mandatory routing and publisher confirms; see the exact topology in messages.md. One RabbitMQ node is a documented single point of failure. Analytics worker uses manual ACK only after durable completion. One worker service may run separate click/report consumers; keep AMQP heartbeats responsive during slow reports. No extra microservice is needed for reconciliation.
 
-Three bounded processing attempts per delivery, then explicit confirmed dead-letter transfer; if that transfer or required report-state save fails, keep the original delivery. Reconnect/back off instead of a hot requeue loop. A crash can lead to more deliveries. Dead letters are evidence for investigation, not business success. A return to the queue after a committed click is safe because its deduplication record and counters were committed together.
+Three bounded processing attempts per delivery (six for reports), then explicit confirmed dead-letter transfer. A click is not dead-lettered while MongoDB has no writable primary: it stays in the queue; if that transfer or required report-state save fails, keep the original delivery. Reconnect/back off instead of a hot requeue loop. A crash can lead to more deliveries. Dead letters are evidence for investigation, not business success. A return to the queue after a committed click is safe because its deduplication record and counters were committed together.
 
 ## MongoDB replica set and data design
 

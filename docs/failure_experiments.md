@@ -13,7 +13,7 @@ Everything ran on one laptop under light test load, one run per final result. Th
 | Effect on users | 7 of 453 requests failed | Reads, writes and redirects returned 503 for about 10 s |
 | Longest time without a successful response | 0.2 s | 10.2 s for writes, 9.8 s for reads |
 | Recovery | api-1 answered again 2.0 s after the restart command finished | mongo1 was elected. mongo2 was seen as a secondary 2.7 s after its restart finished |
-| Data | Not affected | All 107 confirmed links readable, all 107 confirmed clicks counted once |
+| Data | Not affected | All 107 confirmed links readable, all 107 confirmed clicks counted |
 | Evidence | [timeline](../logs/experiments/20261215T153843Z_api/timeline.md), [summary](../logs/experiments/20261215T153843Z_api/summary.json) | [timeline](../logs/experiments/20261215T154010Z_mongodb/timeline.md), [summary](../logs/experiments/20261215T154010Z_mongodb/summary.json) |
 
 Each directory also has `timeline.jsonl` with every request. Time 0 is the moment just before the failure command. The MongoDB run is marked `dirty` because the result files of the API run were not committed yet. The code was the same.
@@ -43,7 +43,9 @@ A [preliminary run](../logs/experiments/20261215T144640Z_api/timeline.md) passed
 2. Monitoring sends a request through nginx every 5 seconds. With one API stopped, all of these go to the other one, so nginx sometimes reused a connection that was just being closed.
 3. That one error made nginx exclude the healthy API for 3 seconds.
 
-nginx now closes idle connections after 3 seconds, before the API does. A test that provoked this timing, with 720 requests and one API stopped, gave 81 responses with 502 before the change and none after it.
+nginx now closes idle connections after 3 seconds, before the API does. The preliminary run had 37 responses with 502. The [final run](../logs/experiments/20261215T153843Z_api/timeline.md) had one, and its longest time without an answer was 0.2 s.
+
+The old checks allowed 10 seconds without an answer, which is why this run passed. The limit is now 2 seconds, and the same record fails it. Both experiments now also require that monitoring reports the failure within 15 seconds. The final runs meet the new limits.
 
 The [first run](../logs/experiments/20261215T144523Z_api/timeline.md) is also kept. Its request times are about 2 seconds too long because the client used `localhost`, which Windows tries over IPv6 first.
 
@@ -71,7 +73,9 @@ Most of the 10 seconds is the default MongoDB election timeout (`electionTimeout
 - 107 clicks were confirmed with a redirect, and analytics shows 107. Another 18 clicks got 503 and were not counted.
 - The dead-letter queue stayed empty.
 
-Clicks did not wait in RabbitMQ during the outage. A redirect first reads the link from MongoDB, so without a primary the request ends with 503 before a message is sent.
+The check compares totals, not single click identifiers. It proves that no confirmed click is missing from the total. Protection from double counting is tested separately in `tests/worker/check_clicks.py`.
+
+Clicks did not wait in RabbitMQ during the outage. A redirect first reads the link from MongoDB, so without a primary the request ends with 503 before a message is sent. Clicks that were already in the queue when MongoDB failed are a different case, see the [review](adversarial_review.md).
 
 ## CAP
 
@@ -83,7 +87,7 @@ On the MongoDB path Linqo therefore prefers consistency to availability (CP). Th
 
 **What is different elsewhere.** Analytics are eventually consistent: clicks go through a queue, so the total can be behind for a short time. The API instances keep no state, so losing one does not raise a consistency question.
 
-**What was not tested.** A crash is not a network partition, and only one member was lost. By design, with two members lost there is no majority, and writes stay unavailable until one returns. This was not measured.
+**What was not tested.** A crash is not a network partition, and only one member was lost. With two members lost there is no majority, and reads and writes stay unavailable until one returns. This was checked once in the [review](adversarial_review.md), outside these experiments.
 
 ## Repeat the experiments
 

@@ -86,6 +86,7 @@ GitHub Actions is configured to run unit, integration, browser and full-stack te
 - [Worker, storage and report function](docs/worker_storage_serverless.md)
 - [Monitoring and Grafana](docs/monitoring.md) and the monitoring [contract](api/monitoring.yaml)
 - [Failure experiments and CAP](docs/failure_experiments.md)
+- [Adversarial review](docs/adversarial_review.md): defects found, decisions and accepted limits
 - [Continuous integration](docs/ci.md)
 - [Team contract](docs/team_contract.md), [tasks](docs/tasks.md) and [integration log](docs/integration_log.md)
 - [Test and experiment evidence](logs/)

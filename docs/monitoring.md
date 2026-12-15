@@ -6,7 +6,7 @@
 
 | Component | Check | Degraded when | Down when |
 |---|---|---|---|
-| nginx | Its own health page, then a request through it to an API | It answers but cannot reach an API | It does not answer |
+| nginx | Its own health page, then requests through it to an API and to the frontend | It answers but cannot reach an API or the frontend | It does not answer |
 | api-1, api-2 | `/healthz` and `/readyz` of each instance, not through nginx | Alive but not ready | No valid liveness answer |
 | rabbitmq | Publishes a message to the probe queue and reads it back; reads queue lengths | Queue lengths cannot be read | The round trip fails |
 | mongodb | Majority write of one document; role of each member | The write works but a member is missing | The write fails |
@@ -62,6 +62,7 @@ The path of the data is: monitoring service `/metrics` → Prometheus (reads eve
 - It runs on the same machine as everything else, so it cannot report the loss of that machine.
 - If nginx is down, the System page is unreachable. The monitoring log still records the failure.
 - It shows state and does not send alerts. No alert rules are configured in Grafana.
+- The number of dead letters is shown but does not change any status. Check it after every outage: each dead letter is a click or report that was not processed.
 
 ## Tests
 
