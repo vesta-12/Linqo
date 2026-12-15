@@ -86,4 +86,25 @@ class MongoTests(unittest.TestCase):
         self.db.report_jobs.update_one({'_id':self.key},{'$set':{'requested_at':stamp,'event':self.e}})
         self.assertIn(self.e,self.store.pending_events())
 
+    def test_republish_throttle(self):
+        stamp=now()-timedelta(seconds=31)
+        self.db.report_jobs.update_one({'_id':self.key},{'$set':{'requested_at':stamp}})
+        self.assertIn(self.e,self.store.pending_events())
+        self.store.mark_republished(self.key)
+        self.assertNotIn(self.e,self.store.pending_events())
+        self.db.report_jobs.update_one({'_id':self.key},{'$set':{'republished_at':now()-timedelta(minutes=6)}})
+        self.assertIn(self.e,self.store.pending_events())
+
+    def test_recovery_clears_republished(self):
+        self.store.mark_republished(self.key)
+        token=self.claim()
+        self.db.report_jobs.update_one({'_id':self.key},{'$set':{'lease_expires_at':now()-timedelta(seconds=1),'requested_at':now()-timedelta(seconds=31)}})
+        self.assertGreaterEqual(self.store.recover_expired(),1)
+        self.assertNotIn('republished_at',self.db.report_jobs.find_one({'_id':self.key}))
+        self.assertIn(self.e,self.store.pending_events())
+
+    def test_mark_republished_only_pending(self):
+        token=self.claim(); self.store.mark_republished(self.key)
+        self.assertNotIn('republished_at',self.db.report_jobs.find_one({'_id':self.key}))
+
 if __name__=='__main__': unittest.main(verbosity=2)

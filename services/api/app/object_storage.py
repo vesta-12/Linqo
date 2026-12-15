@@ -9,6 +9,7 @@ from aiobotocore.session import get_session
 from botocore.config import Config
 
 MAX_REPORT_BYTES = 4 * 1024 * 1024
+session = get_session()  # shared: a session per call reloads botocore models and blocks the loop
 
 
 class StorageUnavailable(Exception):
@@ -51,7 +52,7 @@ class S3ReportStorage:
             async with asyncio.timeout(settings.storage_timeout):
                 config = Config(connect_timeout=1, read_timeout=1, retries={"total_max_attempts": 1},
                                 signature_version="s3v4", s3={"addressing_style": "path"}, proxies={})
-                async with get_session().create_client("s3", endpoint_url=settings.s3_endpoint,
+                async with session.create_client("s3", endpoint_url=settings.s3_endpoint,
                         region_name=settings.s3_region, aws_access_key_id=settings.s3_access_key_id.get_secret_value(),
                         aws_secret_access_key=settings.s3_secret_access_key.get_secret_value(), config=config) as client:
                     result = await client.get_object(Bucket=settings.report_bucket, Key=expected_key(job["job_id"]))

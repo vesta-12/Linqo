@@ -10,6 +10,7 @@ from urllib.error import HTTPError
 import aio_pika
 from aiobotocore.session import get_session
 from botocore.config import Config
+from pymongo.errors import PyMongoError
 from pamqp.commands import Basic
 from .events import Conflict, InvalidEvent, UUID4, matches, canonical
 from .report_events import validate_report, validate_requested
@@ -17,6 +18,8 @@ from .report_store import LeaseLost, ReportFailure, now, utc
 
 QUEUE = 'linqo.reports.v1'
 MAX_CSV = 4 * 1024 * 1024
+RETRY_DELAYS = (1, 5, 15, 30, 60)  # seconds after each failed attempt; one more attempt than delays
+session = get_session()  # shared: a session per call reloads botocore models and blocks the loop
 
 
 def log(outcome, event_id=None, **fields):
@@ -59,7 +62,7 @@ async def invoke_verified(event,snapshot,hashed):
         result,data = await asyncio.to_thread(call_function,event,snapshot,hashed)
     async with asyncio.timeout(10):
         config = Config(connect_timeout=2,read_timeout=3,retries={'total_max_attempts':1},s3={'addressing_style':'path'},proxies={})
-        async with get_session().create_client('s3',endpoint_url=os.environ['S3_ENDPOINT'],region_name=os.environ.get('S3_REGION','us-east-1'),aws_access_key_id=os.environ['S3_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['S3_SECRET_ACCESS_KEY'],config=config) as s3:
+        async with session.create_client('s3',endpoint_url=os.environ['S3_ENDPOINT'],region_name=os.environ.get('S3_REGION','us-east-1'),aws_access_key_id=os.environ['S3_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['S3_SECRET_ACCESS_KEY'],config=config) as s3:
             obj = await s3.get_object(Bucket=os.environ['REPORT_BUCKET'],Key=result['object_key'])
             async with obj['Body'] as stream:
                 if obj['ContentLength']!=len(data) or obj.get('ContentType')!='text/csv':
@@ -85,15 +88,23 @@ async def quarantine(message,dead,reason,attempts):
 
 
 async def renew_loop(store,key,token):
+    wait = 20
     while True:
-        await asyncio.sleep(20)
-        await asyncio.to_thread(store.renew,key,token)
+        await asyncio.sleep(wait)
+        try:
+            await asyncio.to_thread(store.renew,key,token)
+        except PyMongoError as exc:
+            # A MongoDB blip must not abandon a healthy claim; LeaseLost stays fatal (the fence blocks late writes).
+            log('lease_renew_failure',key,error_type=type(exc).__name__)
+            wait = 2
+            continue
+        wait = 20
         log('lease_renewed',key)
 
 
 async def process_claim(store,event,token):
     key = event['event_id']
-    for attempt in range(1,4):
+    for attempt in range(1,len(RETRY_DELAYS)+2):
         try:
             await asyncio.to_thread(store.record_attempt,key,token)
             snapshot,hashed = await asyncio.to_thread(store.freeze,key,token)
@@ -107,8 +118,8 @@ async def process_claim(store,event,token):
             return 'failed',attempt
         except Exception as exc:
             log('retry',key,attempt=attempt,error_type=type(exc).__name__)
-            if attempt<3:
-                await asyncio.sleep(attempt)
+            if attempt<=len(RETRY_DELAYS):
+                await asyncio.sleep(RETRY_DELAYS[attempt-1])
             else:
                 # If MongoDB is unavailable this raises; the delivery remains unacked.
                 await asyncio.to_thread(store.fail,key,token,'REPORT_RETRY_EXHAUSTED')
@@ -129,7 +140,8 @@ async def handle_report(message,store,dead):
         if state=='terminal':
             if job.get('error',{}).get('code')=='REPORT_RETRY_EXHAUSTED':
                 # Recover the crash window between durable failure and confirmed DLQ transfer.
-                return await quarantine(message,dead,'retry_exhausted',3)
+                attempts = job.get('processing_attempts')
+                return await quarantine(message,dead,'retry_exhausted',attempts if type(attempts) is int and attempts>0 else len(RETRY_DELAYS)+1)
             await message.ack()
             log('terminal_duplicate',key,status=job['status'])
             return
@@ -173,6 +185,7 @@ async def reconcile(store,stop):
                         log('invalid_stored_event'); continue
                     ack = await exchange.publish(aio_pika.Message(canonical(event),content_type='application/json',delivery_mode=2,message_id=event['event_id'],correlation_id=event['correlation_id']),routing_key='report.requested',mandatory=True,timeout=5)
                     if not isinstance(ack,Basic.Ack): raise RuntimeError('reconciliation confirm missing')
+                    await asyncio.to_thread(store.mark_republished,event['event_id'])
                     log('republished',event['event_id'])
         except Exception as exc:
             log('reconcile_failure',error_type=type(exc).__name__)

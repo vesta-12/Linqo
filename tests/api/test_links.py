@@ -59,6 +59,10 @@ def test_malformed_json_distinguished_from_schema_and_size(client):
     oversized=client.post("/api/v1/links",content=b"x"*8193,headers={"content-type":"application/json"})
     assert oversized.status_code==422 and oversized.json()["error"]["code"]=="INVALID_REQUEST"
 
+def test_deeply_nested_json_is_malformed_not_500(client):
+    response=client.post("/api/v1/links",content="["*8000,headers={"content-type":"application/json"})
+    assert response.status_code==400 and response.json()["error"]["code"]=="MALFORMED_JSON"
+
 def test_code_generator_and_custom_public_base(repository,publisher):
     assert all(re.fullmatch(r"[A-Za-z0-9]{8}",generate_code()) for _ in range(100))
     app=create_app(Settings(instance_id="api-other",public_base_url="https://short.example/base/"),repository=repository,publisher=publisher)

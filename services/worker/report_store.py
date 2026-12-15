@@ -121,10 +121,17 @@ class ReportStore:
             rows = list(self.jobs.find({'status':'processing','lease_expires_at':{'$lte':stamp}},{'lease_token':1}).limit(limit))
             count = 0
             for row in rows:
-                result = self.jobs.update_one({'_id':row['_id'],'status':'processing','lease_token':row['lease_token'],'lease_expires_at':{'$lte':stamp}}, {'$set':{'status':'pending','updated_at':stamp},'$unset':{'lease_token':'','lease_expires_at':''},'$inc':{'lease_recoveries':1}})
+                result = self.jobs.update_one({'_id':row['_id'],'status':'processing','lease_token':row['lease_token'],'lease_expires_at':{'$lte':stamp}}, {'$set':{'status':'pending','updated_at':stamp},'$unset':{'lease_token':'','lease_expires_at':'','republished_at':''},'$inc':{'lease_recoveries':1}})
                 count += result.modified_count
             return count
 
     def pending_events(self,limit=100):
         with timeout(10):
-            return [row['event'] for row in self.jobs.find({'status':'pending','requested_at':{'$lte':now()-timedelta(seconds=30)}},{'event':1}).sort('requested_at',1).limit(limit)]
+            stamp = now()
+            # The queued message is still there: republish a job at most every 5 minutes, not every cycle.
+            query = {'status':'pending','requested_at':{'$lte':stamp-timedelta(seconds=30)},'$or':[{'republished_at':None},{'republished_at':{'$lte':stamp-timedelta(minutes=5)}}]}
+            return [row['event'] for row in self.jobs.find(query,{'event':1}).sort('requested_at',1).limit(limit)]
+
+    def mark_republished(self,key):
+        with timeout(10):
+            self.jobs.update_one({'_id':key,'status':'pending'},{'$set':{'republished_at':now()}})

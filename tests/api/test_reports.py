@@ -275,7 +275,7 @@ def test_async_storage_closes_stream_before_response(monkeypatch,failure):
     context.__aenter__.return_value = client
     session = MagicMock()
     session.create_client.return_value = context
-    monkeypatch.setattr('app.object_storage.get_session',lambda: session)
+    monkeypatch.setattr('app.object_storage.session',session)
     storage = S3ReportStorage(Settings(s3_endpoint='http://storage:9000',s3_access_key_id='test-only',
         s3_secret_access_key='test-only',storage_timeout=.03))
     if failure == 'none': assert asyncio.run(storage.read(job)) == body

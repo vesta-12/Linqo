@@ -23,7 +23,7 @@ class ContractJSONRoute(APIRoute):
                 if body:
                     try:
                         json.loads(body.decode("utf-8-sig"), parse_constant=reject_nonfinite)
-                    except (UnicodeError, ValueError):
+                    except (UnicodeError, ValueError, RecursionError):  # deep nesting overflows the parser stack
                         raise ApiError(400, "MALFORMED_JSON", "Malformed JSON.") from None
             return await original(request)
 

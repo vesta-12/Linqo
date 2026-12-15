@@ -15,6 +15,9 @@ from .health import ConsumerFlag, HealthServer, HealthState, MongoProbe
 QUEUE = 'linqo.clicks.v1'
 DEAD = 'linqo.dead.v1'
 
+class StorageOutage(RuntimeError):
+    """MongoDB has no writable primary: leave the delivery unacked instead of dead-lettering it."""
+
 def log(outcome, event_id=None, **fields):
     print(json.dumps({'component':'analytics-worker','outcome':outcome,'event_id':event_id if matches(UUID4,event_id) else None,**fields}),flush=True)
 
@@ -36,6 +39,8 @@ async def handle(message, store, dead):
                 reason = 'conflict'; break
             except (Retryable, PyMongoError):
                 log('retry',event_id,attempt=attempts)
+                if not await asyncio.to_thread(store.available):
+                    raise StorageOutage()  # an outage is not a poison message
                 if attempts < 3:
                     await asyncio.sleep(attempts)
                 else:
@@ -50,10 +55,17 @@ async def handle(message, store, dead):
     await message.ack()
     log('quarantined',event_id,reason=reason,attempt=attempts)
 
+async def pause(stop, delay):
+    try:
+        await asyncio.wait_for(stop.wait(),timeout=delay)
+    except asyncio.TimeoutError:
+        pass
+
 async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, logger=log, flag=None):
     if flag is None:
         flag = ConsumerFlag()
     delay = 1
+    outage = False  # after a storage outage the backoff keeps growing until a message is handled
     while not stop.is_set():
         connection = None
         try:
@@ -63,7 +75,8 @@ async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, lo
             queue = await channel.get_queue(queue_name,ensure=True)
             dead = await channel.get_exchange(DEAD,ensure=True)
             logger('connected')
-            delay = 1
+            if not outage:
+                delay = 1
             async with queue.iterator() as iterator:
                 flag.set_up(connection)
                 while not stop.is_set():
@@ -79,6 +92,10 @@ async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, lo
                         break
                     message = incoming.result()
                     await handler(message,store,dead)
+                    outage = False; delay = 1
+        except StorageOutage:
+            outage = True
+            logger('storage_outage')
         except Exception as exc:
             logger('connection_or_delivery_failure',error_type=type(exc).__name__)
         finally:
@@ -89,10 +106,7 @@ async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, lo
                 except Exception:
                     pass
         if not stop.is_set():
-            try:
-                await asyncio.wait_for(stop.wait(),timeout=delay)
-            except asyncio.TimeoutError:
-                pass
+            await pause(stop,delay)
             delay = min(delay*2,15)
 
 async def main():

@@ -17,6 +17,14 @@ class ClickStore:
         self.db = client.get_database(database, read_preference=ReadPreference.PRIMARY,
             read_concern=ReadConcern('majority'), write_concern=WriteConcern('majority', wtimeout=5000))
 
+    def available(self, budget=3):
+        # Cheap liveness check: only a writable primary can commit a click.
+        try:
+            with timeout(budget):
+                return bool(self.client.admin.command('hello').get('isWritablePrimary'))
+        except PyMongoError:
+            return False
+
     def process(self, event):
         key = event['event_id']
         code = event['payload']['code']
