@@ -74,7 +74,7 @@ components:
           type: object
           additionalProperties: {type: [string, integer, boolean, "null"]}
           description: >
-            Flat facts. nginx: routes_to_api (boolean).
+            Flat facts. nginx: routes_to_api, routes_to_frontend (boolean).
             api-1 and api-2: alive, ready (boolean).
             rabbitmq: round_trip (boolean), clicks_queued, reports_queued, dead_letters (integer or null).
             mongodb: primary (string or null), majority_write (boolean), mongo1, mongo2, mongo3

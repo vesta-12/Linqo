@@ -22,7 +22,9 @@ API_OBSERVE_SECONDS = 30
 MONGO_MIN_OBSERVE_SECONDS = 40
 RECOVERY_LIMIT = 120         # every wait for recovery is bounded by this
 ANALYTICS_LIMIT = 60
-MAX_GAP_MS = 10000           # "no sustained outage" means no gap this long
+MAX_GAP_MS = 2000            # "no sustained outage" means no gap this long
+MONITORING_NOTICE_MS = 15000 # monitoring must report "not up" within this time of the first event
+MAX_WRITE_OUTAGE_MS = 30000  # a MongoDB election must not stop writes longer than this
 SERVICES = ['api-1', 'api-2', 'mongo1', 'mongo2', 'mongo3', 'worker', 'rabbitmq', 'nginx', 'monitoring']
 MONGO_MEMBERS = ['mongo1', 'mongo2', 'mongo3']
 # No quotes inside, so the argument survives Windows and Linux command lines unchanged.
@@ -161,8 +163,9 @@ def value_at_edge(events, field, before_ms=None):
 
 
 def click_bounds(acknowledged, uncertain, total):
-    """Exactly-once counting. The upper bound exists because a click whose response was lost
-    (timeout, 502) may still have been accepted by the API and counted once by the worker."""
+    """Proves: every confirmed click is counted, and the surplus is at most the number of uncertain
+    clicks. A click whose response was lost (timeout, 502) may still have been accepted and counted;
+    this is not an exactly-once claim."""
     return {'acknowledged': acknowledged, 'uncertain': uncertain, 'total': total,
             'lower': acknowledged, 'upper': acknowledged + uncertain,
             'within_bounds': total is not None and acknowledged <= total <= acknowledged + uncertain}
@@ -204,6 +207,13 @@ def parse_hello(text):
             return {'role': role, 'primary': primary.split(':')[0] if primary else None,
                     'election_id': raw.get('electionId'), 'set_version': raw.get('setVersion')}
     return None
+
+
+def monitoring_noticed(results):
+    """Monitoring has to see the failure, not stay on "up" while it happens."""
+    ms = results['monitoring_not_up_ms']
+    return make_check(f'monitoring reported not up within {MONITORING_NOTICE_MS // 1000} s',
+                      ms is not None and ms <= MONITORING_NOTICE_MS, ms)
 
 
 def make_check(name, passed, detail):
@@ -599,8 +609,9 @@ def analyse_api(events, facts, restart_ms):
                    results['baseline_identities']),
         make_check('survivor served throughout', results['survivor_longest_gap_while_down']['gap_ms'] < MAX_GAP_MS,
                    f"longest gap {results['survivor_longest_gap_while_down']['gap_ms']} ms"),
-        make_check('longest gap without any success < 10 s', results['longest_gap_without_success']['gap_ms'] < MAX_GAP_MS,
+        make_check(f'longest gap without any success < {MAX_GAP_MS / 1000:g} s', results['longest_gap_without_success']['gap_ms'] < MAX_GAP_MS,
                    f"{results['longest_gap_without_success']['gap_ms']} ms"),
+        monitoring_noticed(results),
         make_check('stopped instance rejoined', stopped_after is not None, results['first_response_by_stopped_after_restart_ms']),
         make_check('system up at end', results['final_system_status'] == 'up', results['final_system_status'])]
     return results, checks
@@ -740,6 +751,10 @@ def analyse_mongodb(events, facts, restart_ms):
     checks = [
         make_check('a new primary was elected', new is not None and new != old, f'{old} -> {new}'),
         make_check('writes succeeded again', results['write']['outage']['recovered'], results['write']['outage']['duration_ms']),
+        make_check(f'write outage at most {MAX_WRITE_OUTAGE_MS // 1000} s',
+                   results['write']['outage']['duration_ms'] is not None
+                   and results['write']['outage']['duration_ms'] <= MAX_WRITE_OUTAGE_MS, results['write']['outage']['duration_ms']),
+        monitoring_noticed(results),
         make_check('every acknowledged link readable with the right original_url',
                    bool(verification) and not verification['unreadable_codes'],
                    f"{verification.get('acknowledged_links')} checked, unreadable {verification.get('unreadable_codes')}"),

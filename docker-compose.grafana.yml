@@ -16,6 +16,7 @@ services:
     security_opt: [no-new-privileges:true]
     mem_limit: 384m
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:9090/-/healthy]
       interval: 15s
@@ -47,6 +48,7 @@ services:
     security_opt: [no-new-privileges:true]
     mem_limit: 512m
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
     healthcheck:
       test: [CMD-SHELL, "curl -fsS http://127.0.0.1:3000/api/health >/dev/null || wget -q -O /dev/null http://127.0.0.1:3000/api/health"]
       interval: 15s

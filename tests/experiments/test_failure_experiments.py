@@ -150,3 +150,77 @@ def test_max_value_and_value_at_edge():
     assert fx.max_value(statuses, 'clicks_queued') == 7
     assert fx.value_at_edge(statuses, 'dead_letters', before_ms=0) == 0
     assert fx.value_at_edge(statuses, 'dead_letters') == 1
+
+
+# ---------- the checks themselves: a run must not pass when it should not ----------
+
+def api_run(gap_ms=0, system_after=('degraded', 'up')):
+    """Two instances; api-1 stops at 0 ms. `gap_ms` of total silence starts at 1000 ms."""
+    requests = []
+    for ms in range(-1000, 30000, 100):
+        if 1000 <= ms < 1000 + gap_ms:
+            continue
+        who = 'api-2' if ms >= 0 else ('api-1' if ms % 200 else 'api-2')
+        requests.append(event('request', ms, served_by=who))
+    requests.append(event('request', 29500, served_by='api-1'))
+    statuses = [event('status', ms, system='up') for ms in range(-1000, 0, 500)]
+    statuses += [event('status', 2000, system=system_after[0]), event('status', 20000, system=system_after[1])]
+    return requests + statuses
+
+
+def checks_of(events, analyse=fx.analyse_api, facts=None):
+    _, checks = analyse(events, facts or {'target': 'api-1', 'survivor': 'api-2'}, 20000)
+    return {c['name']: c['passed'] for c in checks}
+
+
+def test_gap_limits_are_two_seconds():
+    assert fx.MAX_GAP_MS == 2000
+    assert all(checks_of(api_run(gap_ms=1500)).values())
+
+
+def test_a_3_7_second_total_outage_fails():
+    checks = checks_of(api_run(gap_ms=3700))
+    assert checks['longest gap without any success < 2 s'] is False
+    assert checks['survivor served throughout'] is False
+
+
+def test_monitoring_stuck_on_up_fails():
+    checks = checks_of(api_run(system_after=('up', 'up')))
+    assert checks['monitoring reported not up within 15 s'] is False
+
+
+def test_monitoring_noticing_too_late_fails():
+    events = [e for e in api_run() if not (e['kind'] == 'status' and e['elapsed_ms'] == 2000)]
+    events.append(event('status', 16000, system='degraded'))
+    assert checks_of(events)['monitoring reported not up within 15 s'] is False
+
+
+def mongo_run(write_outage_ms=10000, system='degraded'):
+    events = [event('hello', -500, member='mongo1', role='primary'),
+              event('hello', 5000, member='mongo2', role='primary', election_id='e', set_version=1),
+              event('hello', 21000, member='mongo1', role='secondary')]
+    events += [event('write', ms) for ms in range(-1000, 0, 100)]
+    events += [event('write', ms, ok=False) for ms in range(0, write_outage_ms, 500)]
+    events += [event('write', ms) for ms in range(write_outage_ms, 22000, 100)]
+    events += [event('status', -500, system='up', dead_letters=0), event('status', 1000, system=system, dead_letters=0),
+               event('status', 21000, system='up', dead_letters=0)]
+    return events
+
+
+MONGO_FACTS = {'old_primary': 'mongo1',
+               'verification': {'unreadable_codes': [], 'acknowledged_links': 1, 'click_total_stable': True,
+                                'clicks': fx.click_bounds(1, 0, 1)}}
+
+
+def test_mongodb_checks_pass_for_a_short_outage_noticed_by_monitoring():
+    assert all(checks_of(mongo_run(), fx.analyse_mongodb, MONGO_FACTS).values())
+
+
+def test_mongodb_write_outage_over_the_limit_fails():
+    checks = checks_of(mongo_run(write_outage_ms=31000), fx.analyse_mongodb, MONGO_FACTS)
+    assert checks['write outage at most 30 s'] is False
+
+
+def test_mongodb_monitoring_stuck_on_up_fails():
+    checks = checks_of(mongo_run(system='up'), fx.analyse_mongodb, MONGO_FACTS)
+    assert checks['monitoring reported not up within 15 s'] is False

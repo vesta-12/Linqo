@@ -30,6 +30,7 @@ services:
     security_opt: [no-new-privileges:true]
     mem_limit: 192m
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
     # Only the one-shot initialisers; the observed services must not gate the observer.
     depends_on:
       mongo-init: {condition: service_completed_successfully}

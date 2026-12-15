@@ -150,8 +150,10 @@ class HttpClient:
     def __init__(self) -> None:
         self._session = aiohttp.ClientSession(trust_env=False)
 
-    async def get(self, url: str) -> HttpResponse:
+    async def get(self, url: str, read_body: bool = True) -> HttpResponse:
         async with self._session.get(url, allow_redirects=False) as response:
+            if not read_body:  # status only: a big page must not fail the check
+                return HttpResponse(response.status, b"")
             body = bytearray()
             async for chunk in response.content.iter_chunked(8192):
                 body.extend(chunk)
@@ -184,9 +186,19 @@ class NginxProbe(Probe):
         if not alive:
             raise ProbeFailure("degraded", "check_failed")
         details["routes_to_api"] = True
+        # The API route works, but a dead frontend container leaves `/` at 502.
+        details["routes_to_frontend"] = False
+        try:
+            page = await self._http.get(f"{self._base_url}/", read_body=False)
+        except Exception as exc:
+            raise to_failure(exc, "degraded") from exc
+        if page.status != 200:
+            raise ProbeFailure("degraded", "check_failed")
+        details["routes_to_frontend"] = True
         return Observation("up", None, details)
 
     def status_on_timeout(self, details: Details) -> str:
+        # The shared probe budget may run out in any of the three requests.
         return "degraded" if "routes_to_api" in details else "down"
 
 

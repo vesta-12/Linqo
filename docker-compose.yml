@@ -6,6 +6,7 @@ services:
     hostname: rabbitmq
     user: rabbitmq
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?Run python3 scripts/init_local_env.py first}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Run python3 scripts/init_local_env.py first}

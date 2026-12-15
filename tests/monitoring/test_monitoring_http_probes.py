@@ -2,8 +2,9 @@
 import asyncio
 
 import pytest
+from aiohttp import web
 
-from monitoring.probes import ApiProbe, HttpClient, NginxProbe, ServiceProbe, WorkerProbe, run_probe
+from monitoring.probes import MAX_BODY_BYTES, ApiProbe, HttpClient, NginxProbe, ServiceProbe, WorkerProbe, run_probe
 from monitoring_support import dropping_server, hang, json_handler, serve
 
 TIMEOUT = 0.5
@@ -40,10 +41,55 @@ def alive(name="api-1"):
 # ---------------------------------------------------------------- nginx
 
 
+def nginx_routes(**extra):
+    routes = {
+        "/nginx-healthz": json_handler({}),
+        "/healthz": json_handler({"status": "alive"}),
+        "/": html_handler("<html>app</html>"),
+    }
+    return routes | extra
+
+
+def html_handler(text, status=200):
+    async def handle(request):
+        return web.Response(text=text, status=status, content_type="text/html")
+
+    return handle
+
+
 def test_nginx_healthy():
-    routes = {"/nginx-healthz": json_handler({}), "/healthz": json_handler({"status": "alive"})}
+    result = observe(lambda http, url: NginxProbe(http, url), nginx_routes())
+    assert (result.status, result.error, result.details) == (
+        "up",
+        None,
+        {"routes_to_api": True, "routes_to_frontend": True},
+    )
+
+
+def test_nginx_dead_frontend_is_degraded():
+    routes = nginx_routes(**{"/": html_handler("bad gateway", 502)})
     result = observe(lambda http, url: NginxProbe(http, url), routes)
-    assert (result.status, result.error, result.details) == ("up", None, {"routes_to_api": True})
+    assert (result.status, result.error, result.details) == (
+        "degraded",
+        "check_failed",
+        {"routes_to_api": True, "routes_to_frontend": False},
+    )
+
+
+def test_nginx_frontend_timeout_is_degraded_and_keeps_details():
+    routes = nginx_routes(**{"/": hang})
+    result = observe(lambda http, url: NginxProbe(http, url), routes, timeout=0.3)
+    assert (result.status, result.error, result.details) == (
+        "degraded",
+        "timeout",
+        {"routes_to_api": True, "routes_to_frontend": False},
+    )
+
+
+def test_nginx_large_frontend_page_still_counts_as_up():
+    routes = nginx_routes(**{"/": html_handler("x" * (MAX_BODY_BYTES * 3))})
+    result = observe(lambda http, url: NginxProbe(http, url), routes)
+    assert (result.status, result.details["routes_to_frontend"]) == ("up", True)
 
 
 def test_nginx_unreachable_is_down():

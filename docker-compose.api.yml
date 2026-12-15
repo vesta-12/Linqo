@@ -22,6 +22,7 @@ x-api: &api
   security_opt: [no-new-privileges:true]
   mem_limit: 256m
   restart: unless-stopped
+  logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
   healthcheck:
     # Process connectivity, not dependency readiness or Student C monitoring.
     test: [CMD, python, -c, "import socket; socket.create_connection(('127.0.0.1',8000),timeout=1).close()"]
@@ -94,3 +95,4 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}

@@ -10,6 +10,7 @@ services:
     security_opt: [no-new-privileges:true]
     mem_limit: 96m
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/]
       interval: 3s

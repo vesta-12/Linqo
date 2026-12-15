@@ -28,6 +28,7 @@ services:
     security_opt: [no-new-privileges:true]
     mem_limit: 192m
     restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 10m, max-file: '3'}}
     depends_on:
       minio-init: {condition: service_completed_successfully}
     healthcheck:
