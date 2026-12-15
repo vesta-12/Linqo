@@ -1,0 +1,323 @@
+{
+  "experiment": "api",
+  "status": "passed",
+  "error": null,
+  "commit": "148f27eb64249331ec1e75fe6ab22575363d37d1",
+  "dirty": false,
+  "started_at_utc": "20261215T144523Z",
+  "base_url": "http://localhost:8080",
+  "project": "linqo",
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "count": 1
+    },
+    {
+      "command": "git status --porcelain",
+      "count": 1
+    },
+    {
+      "command": "docker ps --format {{.Names}}",
+      "count": 1
+    },
+    {
+      "command": "docker stop linqo-api-1-1",
+      "count": 1
+    },
+    {
+      "command": "docker start linqo-api-1-1",
+      "count": 1
+    }
+  ],
+  "restore_failed": false,
+  "results": {
+    "stopped_instance": "api-1",
+    "surviving_instance": "api-2",
+    "requests": 514,
+    "baseline_identities": [
+      "api-1",
+      "api-2"
+    ],
+    "failures_by_phase": {
+      "baseline": {
+        "502": 1
+      },
+      "failure": {
+        "504": 6
+      },
+      "after_restart": {
+        "502": 1
+      }
+    },
+    "first_failure_ms": 2301,
+    "last_failure_ms": 32309,
+    "longest_gap_without_success": {
+      "gap_ms": 2043,
+      "from_ms": -10001,
+      "to_ms": -7958
+    },
+    "survivor_longest_gap_while_down": {
+      "gap_ms": 243,
+      "from_ms": 40,
+      "to_ms": 283
+    },
+    "last_response_by_stopped_before_stop_ms": -67,
+    "first_response_by_stopped_after_restart_ms": 38286,
+    "requests_spanning_the_stop": [
+      {
+        "kind": "request",
+        "started_ms": -1997,
+        "ended_ms": 40,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1888,
+        "ended_ms": 137,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1790,
+        "ended_ms": 283,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1686,
+        "ended_ms": 332,
+        "ok": false,
+        "outcome": "502",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1595,
+        "ended_ms": 458,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1488,
+        "ended_ms": 545,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1392,
+        "ended_ms": 651,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1293,
+        "ended_ms": 742,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1196,
+        "ended_ms": 850,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -1092,
+        "ended_ms": 957,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -991,
+        "ended_ms": 1037,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -898,
+        "ended_ms": 1129,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -794,
+        "ended_ms": 1229,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -689,
+        "ended_ms": 1370,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -598,
+        "ended_ms": 1418,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -488,
+        "ended_ms": 1566,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -390,
+        "ended_ms": 1641,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -288,
+        "ended_ms": 1731,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -190,
+        "ended_ms": 1836,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      },
+      {
+        "kind": "request",
+        "started_ms": -91,
+        "ended_ms": 1948,
+        "ok": true,
+        "outcome": "200",
+        "counted_in_phase": "baseline"
+      }
+    ],
+    "monitoring_not_up_ms": 6,
+    "monitoring_up_again_ms": 39015,
+    "final_system_status": "up"
+  },
+  "checks": [
+    {
+      "name": "baseline saw both instances",
+      "passed": true,
+      "detail": [
+        "api-1",
+        "api-2"
+      ]
+    },
+    {
+      "name": "survivor served throughout",
+      "passed": true,
+      "detail": "longest gap 243 ms"
+    },
+    {
+      "name": "longest gap without any success < 10 s",
+      "passed": true,
+      "detail": "2043 ms"
+    },
+    {
+      "name": "stopped instance rejoined",
+      "passed": true,
+      "detail": 38286
+    },
+    {
+      "name": "system up at end",
+      "passed": true,
+      "detail": "up"
+    }
+  ],
+  "key_events": [
+    {
+      "elapsed_ms": -12105,
+      "at": "2026-12-15T14:45:25.856Z",
+      "text": "preflight ok"
+    },
+    {
+      "elapsed_ms": -10001,
+      "at": "2026-12-15T14:45:27.960Z",
+      "text": "baseline start"
+    },
+    {
+      "elapsed_ms": -991,
+      "at": "2026-12-15T14:45:36.969Z",
+      "from": "up",
+      "to": "degraded",
+      "text": "monitoring system up -> degraded"
+    },
+    {
+      "elapsed_ms": 0,
+      "at": "2026-12-15T14:45:37.960Z",
+      "text": "failure command"
+    },
+    {
+      "elapsed_ms": 1596,
+      "at": "2026-12-15T14:45:39.556Z",
+      "text": "failure returned"
+    },
+    {
+      "elapsed_ms": 2301,
+      "at": "2026-12-15T14:45:40.262Z",
+      "text": "first failed request: 504"
+    },
+    {
+      "elapsed_ms": 31596,
+      "at": "2026-12-15T14:46:09.557Z",
+      "text": "restart command"
+    },
+    {
+      "elapsed_ms": 32286,
+      "at": "2026-12-15T14:46:10.247Z",
+      "text": "restart returned"
+    },
+    {
+      "elapsed_ms": 32309,
+      "at": "2026-12-15T14:46:10.270Z",
+      "text": "last failed request: 502"
+    },
+    {
+      "elapsed_ms": 39015,
+      "at": "2026-12-15T14:46:16.976Z",
+      "from": "degraded",
+      "to": "up",
+      "text": "monitoring system degraded -> up"
+    },
+    {
+      "elapsed_ms": 41302,
+      "at": "2026-12-15T14:46:19.262Z",
+      "text": "recovered"
+    }
+  ]
+}

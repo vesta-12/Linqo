@@ -804,7 +804,8 @@ def print_report(summary, out_dir):
 def main():
     parser = argparse.ArgumentParser(description='Stop an API or kill the MongoDB primary and record what happens.')
     parser.add_argument('experiment', choices=['api', 'mongodb'])
-    parser.add_argument('--base-url', default='http://localhost:8080')
+    # Not "localhost": Windows tries IPv6 first and adds about 2 s to every request.
+    parser.add_argument('--base-url', default='http://127.0.0.1:8080')
     parser.add_argument('--project', default='linqo', help='Docker Compose project name (container prefix)')
     args = parser.parse_args()
     run = Run(args.experiment, args.base_url.rstrip('/'), args.project)
