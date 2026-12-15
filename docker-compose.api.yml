@@ -1,8 +1,8 @@
 # Production-intended API integration; MongoDB is supplied by Student B externally.
 x-api: &api
+  # Built once by rabbitmq-topology: parallel builds of one tag can fail with "already exists".
   image: ${LINQO_API_IMAGE:-linqo-api:local}
-  build:
-    context: ./services/api
+  pull_policy: never
   environment: &api-env
     LINQO_ENVIRONMENT: production
     PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
@@ -45,7 +45,7 @@ services:
       rabbitmq: {condition: service_healthy}
   api-indexes:
     image: ${LINQO_API_IMAGE:-linqo-api:local}
-    build: {context: ./services/api}
+    pull_policy: never
     command: [python, -m, app.indexes]
     environment:
       MONGODB_URI: ${MONGODB_INDEX_URI:-${MONGODB_URI:?Supply database URI}}

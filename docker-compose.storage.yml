@@ -74,7 +74,7 @@ services:
       REPORT_BUCKET: ${REPORT_BUCKET:-linqo-reports}
     networks: [linqo_internal]
     volumes: ['./infrastructure/minio:/storage:ro']
-    mem_limit: 128m
+    mem_limit: 256m
     restart: 'no'
     depends_on:
       minio: {condition: service_healthy}
