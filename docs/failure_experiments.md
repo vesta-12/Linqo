@@ -98,4 +98,4 @@ Each run takes about a minute. The script finds the target itself, always starts
 
 ## Who did what
 
-Student C (GitHub: ZxZxZ143) ordered the experiments. Claude wrote the script and this document, ran the experiments and found and fixed the nginx problem. Students A and B did not take part in these runs.
+Student C, Kurlykov Yevgenii (GitHub: ZxZxZ143), ordered the experiments. Claude wrote the script and this document, ran the experiments and found and fixed the nginx problem. Students A and B did not take part in these runs.

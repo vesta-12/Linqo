@@ -76,7 +76,7 @@ GitHub Actions is configured to run unit, integration, browser and full-stack te
 |---|---|
 | A: Sofiya Serbina (vesta-12) | Architecture, API, RabbitMQ producers, nginx, Compose, frontend |
 | B: Darya Ivaikina (nastoikazhenshen) | Worker, MongoDB, MinIO, report function |
-| C: ZxZxZ143 (full name to be added) | Monitoring, CI, integration tests, failure experiments |
+| C: Kurlykov Yevgenii (ZxZxZ143) | Monitoring, CI, integration tests, failure experiments |
 
 ## Documentation
 

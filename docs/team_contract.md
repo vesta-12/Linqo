@@ -8,7 +8,7 @@ Version **0.1**, prepared **December 10, 2026**. **PENDING: not yet agreed by al
 |---|---|---|---|
 | A | Sofiya Serbina / vesta-12 | System architecture; FastAPI endpoints and request validation; links and redirects; producers and RabbitMQ topology; nginx/two APIs; main Compose; API/load-balancing tests; coordination | Own code/tests/docs, tasks/PRs/commits and at least two substantive foreign-PR reviews |
 | B | TBD / TBD — pending confirmation | Worker and aggregation; MongoDB three-node replica set, data/index design and idempotency; MinIO; local report function; retries/acknowledgments; own tests/docs | Same evidence in B's independent technical area |
-| C | TBD / TBD — pending confirmation | Independent monitoring, real health/readiness/dependency checks; CI/gated packaging; integration tests; both failure experiments, recovery and evidence; own tests/docs | Same evidence in C's independent technical area |
+| C | Kurlykov Yevgenii / ZxZxZ143 | Independent monitoring, real health/readiness/dependency checks; CI/gated packaging; integration tests; both failure experiments, recovery and evidence; own tests/docs | Same evidence in C's independent technical area |
 
 Student A's broad architecture/API/infrastructure/integration scope is intended to be the largest. Student B's data/function work is also substantial and must be reviewed for deadline feasibility. Task counts/commit counts are not workload or grading thresholds. Rebalance only through a documented agreement that preserves each student's independent code, tests and docs. A must not deliver B/C's implementations under their names. Assistance and joint debugging are logged with actual participants.
 
