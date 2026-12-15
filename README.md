@@ -65,10 +65,10 @@ GitHub Actions is configured to run unit, integration, browser and full-stack te
 | API, redirects, analytics, reports, nginx, RabbitMQ | Implemented |
 | Frontend | Implemented |
 | Worker, MongoDB replica set, MinIO, report function | Implemented |
-| CI workflow | Written and checked locally; not yet run on GitHub |
+| CI workflow | Implemented, runs on GitHub |
 | Independent monitoring service | Implemented |
-| Final team failure experiments and timeline | Not done |
-| Integration log entries and presentation | Not done |
+| Failure experiments: API and MongoDB primary | Done, see the [results](docs/failure_experiments.md) |
+| Presentation | Not done |
 
 ## Team
 
@@ -76,7 +76,7 @@ GitHub Actions is configured to run unit, integration, browser and full-stack te
 |---|---|
 | A: Sofiya Serbina (vesta-12) | Architecture, API, RabbitMQ producers, nginx, Compose, frontend |
 | B: Darya Ivaikina (nastoikazhenshen) | Worker, MongoDB, MinIO, report function |
-| C: not yet recorded | Monitoring, CI, integration tests, failure experiments |
+| C: ZxZxZ143 (full name to be added) | Monitoring, CI, integration tests, failure experiments |
 
 ## Documentation
 
@@ -85,6 +85,7 @@ GitHub Actions is configured to run unit, integration, browser and full-stack te
 - [Frontend](docs/frontend.md)
 - [Worker, storage and report function](docs/worker_storage_serverless.md)
 - [Monitoring and Grafana](docs/monitoring.md) and the monitoring [contract](api/monitoring.yaml)
+- [Failure experiments and CAP](docs/failure_experiments.md)
 - [Continuous integration](docs/ci.md)
 - [Team contract](docs/team_contract.md), [tasks](docs/tasks.md) and [integration log](docs/integration_log.md)
 - [Test and experiment evidence](logs/)
