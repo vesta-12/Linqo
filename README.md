@@ -2,49 +2,99 @@
 
 **Small links. Big insights.**
 
-Distributed URL Shortener & Analytics Service · DCC 4441 · Topic T3.
+Distributed URL shortener and analytics service. Final project for DCC 4441, Distributed & Cloud Computing, topic T3.
 
-## Current scope
+Linqo creates short links, counts clicks asynchronously and generates CSV reports. It runs entirely on local equivalents of cloud services.
 
-Student A's B.5 delivers a React product workspace connected to two real FastAPI instances through nginx: create/list/look up/copy/open links, processed analytics, asynchronous report acceptance/history/status/download, and measured core health/readiness. RabbitMQ is real. This branch builds on B.4 (2e99fb3); existing PRs remain unmerged until actual review.
+## How it works
 
-The preview uses an isolated **one-member test MongoDB replica set** and test MinIO. It starts with no seeded business data and no Worker, function or independent monitor. Reports stay pending until Student B processes them. A completed CSV and analytics in browser-test evidence are explicitly seeded fixtures, not Worker/function results.
+- **Clicks:** nginx → one of two FastAPI instances → RabbitMQ → worker → three-node MongoDB replica set.
+- **Reports:** API → RabbitMQ → worker → report function → CSV in MinIO → download through the API.
 
-## Run the implemented scope
+The frontend is a React application served through the same nginx entry point. See the [architecture](docs/architecture.md) for diagrams, consistency choices and trade-offs.
 
-Prerequisites: Python 3.12, Docker Engine, Compose with `!override` support. Native ARM64 was verified; the pinned build image also publishes AMD64. No global Python/Node installation is performed by these commands.
+## Run the whole system
+
+You need Docker with Compose, about 4 GB of free Docker memory and Python 3. On Windows, run the commands in Git Bash.
+
+Generate local credentials once. Both files are ignored by Git:
 
 ```sh
-python3.12 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r tests/api/requirements.txt
-.venv/bin/python scripts/preview_frontend.py --port 8080
+python scripts/init_local_env.py
+python scripts/init_storage_env.py
 ```
 
-Open http://127.0.0.1:8080. The helper builds the real API/frontend images and starts a uniquely named test project. Generated credentials exist only in a private temporary environment file (0600). Stop with Ctrl+C: only that project's containers, network and disposable volumes are removed. This is a disposable local preview, not the final three-node team deployment. The first build needs network access to pinned image/package registries.
+Start everything:
 
-For supplied production dependencies, combine `docker-compose.yml`, `docker-compose.api.yml`, and `docker-compose.frontend.yml` with an ignored configured env file as described in [frontend.md](docs/frontend.md). No backend host ports are published by that combination.
+```sh
+bash scripts/report_compose.sh -f docker-compose.frontend.yml up -d --build worker nginx
+```
 
-## Optional populated visual preview
+Open http://localhost:8080. To check the full path from a link to a CSV:
 
-The running isolated preview can be filled explicitly with owned demo records using [demo_preview.md](docs/demo_preview.md). The standard startup remains empty; seeding is opt-in. Aggregates/completed CSVs are manual fixtures, not Worker/function output, and safe cleanup preserves user records.
+```sh
+python tests/e2e/check_stack.py http://localhost:8080
+```
 
-## Ownership
+Stop the system and keep its data:
 
-| Student | Independent area |
+```sh
+bash scripts/report_compose.sh -f docker-compose.frontend.yml down
+```
+
+`docker compose up` without these files starts only RabbitMQ. To explore the interface with sample data and no worker, use the [demo preview](docs/demo_preview.md).
+
+## Tests
+
+The Python tests need Python 3.12. The integration tests also need Docker.
+
+```sh
+python -m pip install --require-hashes -r tests/api/requirements.txt
+python -m pytest
+```
+
+On Windows this installation stops because `colorama` is missing from the lock file. Use Linux, macOS or CI.
+
+GitHub Actions is configured to run unit, integration, browser and full-stack tests on every push and pull request. See [CI](docs/ci.md).
+
+## Status
+
+| Area | State |
 |---|---|
-| Sofiya Serbina / vesta-12 (A) | Architecture, API, RabbitMQ producers, nginx, Compose integration, frontend and corresponding tests/docs |
-| Student B — identity pending in repository | Worker, atomic aggregation/deduplication, production three-node MongoDB, MinIO and real report function |
-| Student C — identity pending in repository | Independent monitoring, CI/package gates and final failure experiments |
+| API, redirects, analytics, reports, nginx, RabbitMQ | Implemented |
+| Frontend | Implemented |
+| Worker, MongoDB replica set, MinIO, report function | Implemented |
+| CI workflow | Written and checked locally; not yet run on GitHub |
+| Independent monitoring service | Not implemented |
+| Final team failure experiments and timeline | Not done |
+| Integration log entries and presentation | Not done |
 
-Every student must supply their own code, tests, documentation, issues/PRs, meaningful commits and at least two substantive reviews of others' PRs. No review, contribution or final integration is inferred from this implementation. The user confirmed original contracts; formal GitHub reviews and the additive 1.1.0 review remain separate.
+## Team
 
-## Documentation and evidence
+| Student | Area |
+|---|---|
+| A: Sofiya Serbina (vesta-12) | Architecture, API, RabbitMQ producers, nginx, Compose, frontend |
+| B: Darya Ivaikina (nastoikazhenshen) | Worker, MongoDB, MinIO, report function |
+| C: not yet recorded | Monitoring, CI, integration tests, failure experiments |
 
-- [Frontend, startup and verification](docs/frontend.md)
-- [Current frontend/API readiness](docs/frontend_readiness.md)
-- [Canonical OpenAPI 1.1.0](api/openapi.yaml), [unchanged messages/function contract](api/messages.md), [immutable import provenance](api/provenance.json)
-- [Data integration contract](docs/data_integration_contract.md), [team handoff](docs/team_integration_handoff.md)
-- [B.4 audit](docs/backend_quality_audit.md), [core infrastructure](docs/core_infrastructure.md)
-- [Actual browser evidence](logs/frontend/), [API regression evidence](logs/api/)
+## Documentation
 
-Codex assisted Student A with implementation, tests, documentation and visual inspection. AI assistance does not substitute for individual understanding, actual team reviews or B/C contributions. No authentication or tenant isolation is implemented; this scope binds its public entry point to loopback for local development.
+- [Architecture](docs/architecture.md)
+- [OpenAPI contract](api/openapi.yaml) and [message and function contract](api/messages.md)
+- [Frontend](docs/frontend.md)
+- [Worker, storage and report function](docs/worker_storage_serverless.md)
+- [Continuous integration](docs/ci.md)
+- [Team contract](docs/team_contract.md), [tasks](docs/tasks.md) and [integration log](docs/integration_log.md)
+- [Test and experiment evidence](logs/)
+
+The architecture, team contract and tasks were written on December 10, before implementation. Where their status notes differ from this page, this page is current.
+
+## Limits
+
+- Everything runs on one machine, so the replica set does not survive the loss of that machine.
+- RabbitMQ and MinIO each run as a single node.
+- There is no user authentication. The service listens only on the local machine.
+
+## AI assistance
+
+Codex, ChatGPT and Claude assisted with code, tests and documentation. Details for each area are in the linked documents.
