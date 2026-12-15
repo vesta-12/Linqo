@@ -1,0 +1,161 @@
+{
+  "experiment": "api",
+  "status": "passed",
+  "error": null,
+  "commit": "c3c745174b95ad5c25f8254c4023cd1dcc2ce6ed",
+  "dirty": false,
+  "started_at_utc": "20261215T144640Z",
+  "base_url": "http://127.0.0.1:8080",
+  "project": "linqo",
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "count": 1
+    },
+    {
+      "command": "git status --porcelain",
+      "count": 1
+    },
+    {
+      "command": "docker ps --format {{.Names}}",
+      "count": 1
+    },
+    {
+      "command": "docker stop linqo-api-2-1",
+      "count": 1
+    },
+    {
+      "command": "docker start linqo-api-2-1",
+      "count": 1
+    }
+  ],
+  "restore_failed": false,
+  "results": {
+    "stopped_instance": "api-2",
+    "surviving_instance": "api-1",
+    "requests": 491,
+    "baseline_identities": [
+      "api-1",
+      "api-2"
+    ],
+    "failures_by_phase": {
+      "baseline": {},
+      "failure": {
+        "502": 36,
+        "504": 6
+      },
+      "after_restart": {
+        "502": 1
+      }
+    },
+    "first_failure_ms": 307,
+    "last_failure_ms": 33704,
+    "longest_gap_without_success": {
+      "gap_ms": 3714,
+      "from_ms": 2806,
+      "to_ms": 6520
+    },
+    "survivor_longest_gap_while_down": {
+      "gap_ms": 3714,
+      "from_ms": 2806,
+      "to_ms": 6520
+    },
+    "last_response_by_stopped_before_stop_ms": -81,
+    "first_response_by_stopped_after_restart_ms": 37765,
+    "requests_spanning_the_stop": [],
+    "monitoring_not_up_ms": 3007,
+    "monitoring_up_again_ms": 39011,
+    "final_system_status": "up"
+  },
+  "checks": [
+    {
+      "name": "baseline saw both instances",
+      "passed": true,
+      "detail": [
+        "api-1",
+        "api-2"
+      ]
+    },
+    {
+      "name": "survivor served throughout",
+      "passed": true,
+      "detail": "longest gap 3714 ms"
+    },
+    {
+      "name": "longest gap without any success < 10 s",
+      "passed": true,
+      "detail": "3714 ms"
+    },
+    {
+      "name": "stopped instance rejoined",
+      "passed": true,
+      "detail": 37765
+    },
+    {
+      "name": "system up at end",
+      "passed": true,
+      "detail": "up"
+    }
+  ],
+  "key_events": [
+    {
+      "elapsed_ms": -10020,
+      "at": "2026-12-15T14:46:40.477Z",
+      "text": "preflight ok"
+    },
+    {
+      "elapsed_ms": -10001,
+      "at": "2026-12-15T14:46:40.497Z",
+      "text": "baseline start"
+    },
+    {
+      "elapsed_ms": 0,
+      "at": "2026-12-15T14:46:50.497Z",
+      "text": "failure command"
+    },
+    {
+      "elapsed_ms": 307,
+      "at": "2026-12-15T14:46:50.804Z",
+      "text": "first failed request: 502"
+    },
+    {
+      "elapsed_ms": 2013,
+      "at": "2026-12-15T14:46:52.510Z",
+      "text": "failure returned"
+    },
+    {
+      "elapsed_ms": 3007,
+      "at": "2026-12-15T14:46:53.504Z",
+      "from": "up",
+      "to": "degraded",
+      "text": "monitoring system up -> degraded"
+    },
+    {
+      "elapsed_ms": 32013,
+      "at": "2026-12-15T14:47:22.510Z",
+      "text": "restart command"
+    },
+    {
+      "elapsed_ms": 32529,
+      "at": "2026-12-15T14:47:23.027Z",
+      "text": "restart returned"
+    },
+    {
+      "elapsed_ms": 33704,
+      "at": "2026-12-15T14:47:24.201Z",
+      "text": "last failed request: 502"
+    },
+    {
+      "elapsed_ms": 39011,
+      "at": "2026-12-15T14:47:29.508Z",
+      "from": "degraded",
+      "to": "up",
+      "text": "monitoring system degraded -> up"
+    },
+    {
+      "elapsed_ms": 39037,
+      "at": "2026-12-15T14:47:29.534Z",
+      "text": "recovered"
+    }
+  ]
+}
