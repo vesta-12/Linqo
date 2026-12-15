@@ -1,0 +1,99 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "dependencies",
+    "served_by"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "not_ready"
+      ]
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mongodb",
+        "rabbitmq"
+      ],
+      "properties": {
+        "mongodb": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "checked_at"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down",
+                "unknown"
+              ]
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+              "example": "2026-12-10T12:00:00Z"
+            }
+          },
+          "description": "A real bounded dependency observation. Unknown is not ready; no credentials or raw connection strings are returned."
+        },
+        "rabbitmq": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "checked_at"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down",
+                "unknown"
+              ]
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+              "example": "2026-12-10T12:00:00Z"
+            }
+          },
+          "description": "A real bounded dependency observation. Unknown is not ready; no credentials or raw connection strings are returned."
+        }
+      }
+    },
+    "served_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "example": "api-1",
+      "description": "Configured API instance identifier; never a secret or container credential."
+    }
+  },
+  "example": {
+    "status": "ready",
+    "dependencies": {
+      "mongodb": {
+        "status": "up",
+        "checked_at": "2026-12-10T12:00:00Z"
+      },
+      "rabbitmq": {
+        "status": "up",
+        "checked_at": "2026-12-10T12:00:00Z"
+      }
+    },
+    "served_by": "api-1"
+  }
+}

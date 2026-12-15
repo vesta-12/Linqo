@@ -1,0 +1,817 @@
+{
+  "phase": "B.5 product frontend",
+  "project": "linqo-b5-1d4502030b",
+  "started_at": "2026-12-10T18:47:23.884631+00:00",
+  "scope": "Two real API instances, isolated one-member test replica set and seeded MinIO, real RabbitMQ and nginx; not F6 or the final replica set",
+  "commands": [
+    "docker build -t linqo-b5-1d4502030b:test services/api",
+    "docker build -t linqo-b5-1d4502030b-frontend:test frontend",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml config --quiet",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml up -d --no-build mongodb-test minio-test rabbitmq",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T mongodb-test mongosh --quiet --eval const a=db.getSiblingDB('admin');\n        a.auth(process.env.MONGO_INITDB_ROOT_USERNAME,process.env.MONGO_INITDB_ROOT_PASSWORD);\n        if(a.runCommand({getCmdLineOpts:1}).parsed.replication?.replSet !== 'linqo-test') quit(2);\n        try { rs.status(); } catch(e) { if(e.code===94) rs.initiate({_id:'linqo-test',members:[{_id:0,host:'mongodb-test:27017'}]}); else throw e; }\n        if(!db.hello().isWritablePrimary) quit(3); print('PASS test-only replica primary');",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T mongodb-test mongosh --quiet --eval const a=db.getSiblingDB('admin');\n        a.auth(process.env.MONGO_INITDB_ROOT_USERNAME,process.env.MONGO_INITDB_ROOT_PASSWORD);\n        if(a.runCommand({getCmdLineOpts:1}).parsed.replication?.replSet !== 'linqo-test') quit(2);\n        try { rs.status(); } catch(e) { if(e.code===94) rs.initiate({_id:'linqo-test',members:[{_id:0,host:'mongodb-test:27017'}]}); else throw e; }\n        if(!db.hello().isWritablePrimary) quit(3); print('PASS test-only replica primary');",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T mongodb-test mongosh --quiet --eval const a=db.getSiblingDB('admin');\n        a.auth(process.env.MONGO_INITDB_ROOT_USERNAME,process.env.MONGO_INITDB_ROOT_PASSWORD);\n        if(a.runCommand({getCmdLineOpts:1}).parsed.replication?.replSet !== 'linqo-test') quit(2);\n        try { rs.status(); } catch(e) { if(e.code===94) rs.initiate({_id:'linqo-test',members:[{_id:0,host:'mongodb-test:27017'}]}); else throw e; }\n        if(!db.hello().isWritablePrimary) quit(3); print('PASS test-only replica primary');",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T mongodb-test mongosh --quiet --eval const a=db.getSiblingDB('admin');\n        a.auth(process.env.MONGO_INITDB_ROOT_USERNAME,process.env.MONGO_INITDB_ROOT_PASSWORD);\n        if(a.runCommand({getCmdLineOpts:1}).parsed.replication?.replSet !== 'linqo-test') quit(2);\n        try { rs.status(); } catch(e) { if(e.code===94) rs.initiate({_id:'linqo-test',members:[{_id:0,host:'mongodb-test:27017'}]}); else throw e; }\n        if(!db.hello().isWritablePrimary) quit(3); print('PASS test-only replica primary');",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T mongodb-test mongosh --quiet --eval const a=db.getSiblingDB('admin');\n        a.auth(process.env.MONGO_INITDB_ROOT_USERNAME,process.env.MONGO_INITDB_ROOT_PASSWORD);\n        if(a.runCommand({getCmdLineOpts:1}).parsed.replication?.replSet !== 'linqo-test') quit(2);\n        try { rs.status(); } catch(e) { if(e.code===94) rs.initiate({_id:'linqo-test',members:[{_id:0,host:'mongodb-test:27017'}]}); else throw e; }\n        if(!db.hello().isWritablePrimary) quit(3); print('PASS test-only replica primary');",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T mongodb-test mongosh --quiet --eval const a=db.getSiblingDB('admin');\n        a.auth(process.env.MONGO_INITDB_ROOT_USERNAME,process.env.MONGO_INITDB_ROOT_PASSWORD);\n        if(a.runCommand({getCmdLineOpts:1}).parsed.replication?.replSet !== 'linqo-test') quit(2);\n        try { rs.status(); } catch(e) { if(e.code===94) rs.initiate({_id:'linqo-test',members:[{_id:0,host:'mongodb-test:27017'}]}); else throw e; }\n        if(!db.hello().isWritablePrimary) quit(3); print('PASS test-only replica primary');",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml up -d --no-build --wait --wait-timeout 150",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T minio-test minio --version",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml ps --all --format json",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml exec -T nginx nginx -t",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml port mongodb-test 27017",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml port minio-test 9000",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml port mongodb-test 27017",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml stop --timeout 10 rabbitmq",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml start rabbitmq",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml up -d --no-build --wait --wait-timeout 90 rabbitmq",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml stop --timeout 10 mongodb-test",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml start mongodb-test",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml up -d --no-build --wait --wait-timeout 90 mongodb-test",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml logs --no-color --no-log-prefix api-1",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml logs --no-color --no-log-prefix api-2",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml logs --no-color --no-log-prefix nginx",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml logs --no-color --no-log-prefix frontend",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml down --volumes --remove-orphans",
+    "docker compose --env-file [REDACTED] -p linqo-b5-1d4502030b -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.integration.yml -f docker-compose.reports-test.yml -f docker-compose.frontend.yml ps --all --quiet"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://docs.python.org/3/#fixture-0"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/ZorzOFOB",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "ZorzOFOB",
+        "original_url": "https://docs.python.org/3/#fixture-0",
+        "short_url": "http://127.0.0.1:60049/r/ZorzOFOB",
+        "created_at": "2026-12-10T18:47:45.497000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://fastapi.tiangolo.com/#fixture-1"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/hgkb7T55",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "hgkb7T55",
+        "original_url": "https://fastapi.tiangolo.com/#fixture-1",
+        "short_url": "http://127.0.0.1:60049/r/hgkb7T55",
+        "created_at": "2026-12-10T18:47:45.510000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.mongodb.com/docs/#fixture-2"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/WG1mJUF7",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "WG1mJUF7",
+        "original_url": "https://www.mongodb.com/docs/#fixture-2",
+        "short_url": "http://127.0.0.1:60049/r/WG1mJUF7",
+        "created_at": "2026-12-10T18:47:45.514000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.rabbitmq.com/docs#fixture-3"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/bpV6hBaa",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "bpV6hBaa",
+        "original_url": "https://www.rabbitmq.com/docs#fixture-3",
+        "short_url": "http://127.0.0.1:60049/r/bpV6hBaa",
+        "created_at": "2026-12-10T18:47:45.516000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://github.com/vesta-12/Linqo#fixture-4"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/AHsG5zql",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "AHsG5zql",
+        "original_url": "https://github.com/vesta-12/Linqo#fixture-4",
+        "short_url": "http://127.0.0.1:60049/r/AHsG5zql",
+        "created_at": "2026-12-10T18:47:45.518000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://nginx.org/en/docs/#fixture-5"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/CZgdTccN",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "CZgdTccN",
+        "original_url": "https://nginx.org/en/docs/#fixture-5",
+        "short_url": "http://127.0.0.1:60049/r/CZgdTccN",
+        "created_at": "2026-12-10T18:47:45.520000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://developer.mozilla.org/en-US/docs/Web#fixture-6"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/8lMcR2Kj",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "8lMcR2Kj",
+        "original_url": "https://developer.mozilla.org/en-US/docs/Web#fixture-6",
+        "short_url": "http://127.0.0.1:60049/r/8lMcR2Kj",
+        "created_at": "2026-12-10T18:47:45.522000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.docker.com/#fixture-7"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/ohSt3JAg",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "ohSt3JAg",
+        "original_url": "https://www.docker.com/#fixture-7",
+        "short_url": "http://127.0.0.1:60049/r/ohSt3JAg",
+        "created_at": "2026-12-10T18:47:45.524000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://docs.python.org/3/#fixture-8"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/mI8WbN0Z",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "mI8WbN0Z",
+        "original_url": "https://docs.python.org/3/#fixture-8",
+        "short_url": "http://127.0.0.1:60049/r/mI8WbN0Z",
+        "created_at": "2026-12-10T18:47:45.526000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://fastapi.tiangolo.com/#fixture-9"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/eAp9Pu9K",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "eAp9Pu9K",
+        "original_url": "https://fastapi.tiangolo.com/#fixture-9",
+        "short_url": "http://127.0.0.1:60049/r/eAp9Pu9K",
+        "created_at": "2026-12-10T18:47:45.528000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.mongodb.com/docs/#fixture-10"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/S1CTqQji",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "S1CTqQji",
+        "original_url": "https://www.mongodb.com/docs/#fixture-10",
+        "short_url": "http://127.0.0.1:60049/r/S1CTqQji",
+        "created_at": "2026-12-10T18:47:45.532000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.rabbitmq.com/docs#fixture-11"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/rmVlzPpR",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "rmVlzPpR",
+        "original_url": "https://www.rabbitmq.com/docs#fixture-11",
+        "short_url": "http://127.0.0.1:60049/r/rmVlzPpR",
+        "created_at": "2026-12-10T18:47:45.534000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://github.com/vesta-12/Linqo#fixture-12"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/UfqP9EeE",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "UfqP9EeE",
+        "original_url": "https://github.com/vesta-12/Linqo#fixture-12",
+        "short_url": "http://127.0.0.1:60049/r/UfqP9EeE",
+        "created_at": "2026-12-10T18:47:45.537000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://nginx.org/en/docs/#fixture-13"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/Sny8gCVr",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "Sny8gCVr",
+        "original_url": "https://nginx.org/en/docs/#fixture-13",
+        "short_url": "http://127.0.0.1:60049/r/Sny8gCVr",
+        "created_at": "2026-12-10T18:47:45.539000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://developer.mozilla.org/en-US/docs/Web#fixture-14"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/OYsi9LhL",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "OYsi9LhL",
+        "original_url": "https://developer.mozilla.org/en-US/docs/Web#fixture-14",
+        "short_url": "http://127.0.0.1:60049/r/OYsi9LhL",
+        "created_at": "2026-12-10T18:47:45.543000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.docker.com/#fixture-15"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/mYqjmXZh",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "mYqjmXZh",
+        "original_url": "https://www.docker.com/#fixture-15",
+        "short_url": "http://127.0.0.1:60049/r/mYqjmXZh",
+        "created_at": "2026-12-10T18:47:45.546000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://docs.python.org/3/#fixture-16"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/xX5nPR4k",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "xX5nPR4k",
+        "original_url": "https://docs.python.org/3/#fixture-16",
+        "short_url": "http://127.0.0.1:60049/r/xX5nPR4k",
+        "created_at": "2026-12-10T18:47:45.548000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://fastapi.tiangolo.com/#fixture-17"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/CxwWMQlg",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "CxwWMQlg",
+        "original_url": "https://fastapi.tiangolo.com/#fixture-17",
+        "short_url": "http://127.0.0.1:60049/r/CxwWMQlg",
+        "created_at": "2026-12-10T18:47:45.550000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.mongodb.com/docs/#fixture-18"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/EkAYJsry",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "EkAYJsry",
+        "original_url": "https://www.mongodb.com/docs/#fixture-18",
+        "short_url": "http://127.0.0.1:60049/r/EkAYJsry",
+        "created_at": "2026-12-10T18:47:45.552000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://www.rabbitmq.com/docs#fixture-19"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/O2APLRu5",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "O2APLRu5",
+        "original_url": "https://www.rabbitmq.com/docs#fixture-19",
+        "short_url": "http://127.0.0.1:60049/r/O2APLRu5",
+        "created_at": "2026-12-10T18:47:45.553000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://github.com/vesta-12/Linqo#fixture-20"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/6QXEAF9f",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "6QXEAF9f",
+        "original_url": "https://github.com/vesta-12/Linqo#fixture-20",
+        "short_url": "http://127.0.0.1:60049/r/6QXEAF9f",
+        "created_at": "2026-12-10T18:47:45.555000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://nginx.org/en/docs/#fixture-21"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/ICxd3nLH",
+        "x-served-by": "api-1"
+      },
+      "body": {
+        "code": "ICxd3nLH",
+        "original_url": "https://nginx.org/en/docs/#fixture-21",
+        "short_url": "http://127.0.0.1:60049/r/ICxd3nLH",
+        "created_at": "2026-12-10T18:47:45.558000Z",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links",
+      "request_json": {
+        "original_url": "https://developer.mozilla.org/en-US/docs/Web#fixture-22"
+      },
+      "status": 201,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/links/t39p641j",
+        "x-served-by": "api-2"
+      },
+      "body": {
+        "code": "t39p641j",
+        "original_url": "https://developer.mozilla.org/en-US/docs/Web#fixture-22",
+        "short_url": "http://127.0.0.1:60049/r/t39p641j",
+        "created_at": "2026-12-10T18:47:45.562000Z",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/links/t39p641j/reports",
+      "request_json": {
+        "format": "csv"
+      },
+      "status": 202,
+      "headers": {
+        "location": "http://127.0.0.1:60049/api/v1/reports/b9d8b581-57c6-4e83-a10e-893483ae35c2",
+        "x-served-by": "api-1",
+        "cache-control": "no-store"
+      },
+      "body": {
+        "job_id": "b9d8b581-57c6-4e83-a10e-893483ae35c2",
+        "code": "t39p641j",
+        "status_url": "http://127.0.0.1:60049/api/v1/reports/b9d8b581-57c6-4e83-a10e-893483ae35c2",
+        "served_by": "api-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/readyz",
+      "request_json": null,
+      "status": 200,
+      "headers": {
+        "x-served-by": "api-2",
+        "cache-control": "no-store"
+      },
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "mongodb": {
+            "status": "up",
+            "checked_at": "2026-12-10T18:48:32.195278Z"
+          },
+          "rabbitmq": {
+            "status": "up",
+            "checked_at": "2026-12-10T18:48:31.791142Z"
+          }
+        },
+        "served_by": "api-2"
+      }
+    }
+  ],
+  "observations": {
+    "minio_version": "minio version RELEASE.2025-04-22T22-12-26Z (commit-id=DEVELOPMENT.GOGET)\nRuntime: go1.24.9 linux/arm64\nLicense: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html\nCopyright: 2015-0000 MinIO, Inc.",
+    "initial_ps": [
+      {
+        "Command": "\"python -m uvicorn a\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:33 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "3d486c04351a",
+        "Image": "linqo-b5-1d4502030b:test",
+        "Labels": "desktop.docker.io/ports/8000/tcp=127.0.0.1:0,com.docker.compose.config-hash=072341506982cdaec3a07c7d47327317eef672f8d01d370f927d821e1131135c,com.docker.compose.image=sha256:2aacfdb758defcb3cc3e8ec6f16a6cafc16bc24ea24bca5ecce1485291cda3de,com.docker.compose.project=linqo-b5-1d4502030b,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,com.docker.compose.service=api-1,com.docker.compose.container-number=1,com.docker.compose.depends_on=mongodb-test:service_healthy:false,minio-test:service_healthy:false,rabbitmq-topology:service_completed_successfully:false,api-indexes:service_completed_successfully:false,com.docker.compose.oneoff=False,com.docker.compose.project.environment_file=[REDACTED],com.docker.compose.version=5.6.1,desktop.docker.io/ports.scheme=v2",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "linqo-b5-1d4502030b-api-1-1",
+        "Names": "linqo-b5-1d4502030b-api-1-1",
+        "Networks": "linqo-b5-1d4502030b_local_access,linqo-b5-1d4502030b_linqo_internal",
+        "Ports": "127.0.0.1:55053->8000/tcp",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 8000,
+            "PublishedPort": 55053,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "9 seconds ago",
+        "Service": "api-1",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 7 seconds (healthy)"
+      },
+      {
+        "Command": "\"python -m uvicorn a\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:33 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "47b20e238372",
+        "Image": "linqo-b5-1d4502030b:test",
+        "Labels": "com.docker.compose.container-number=1,com.docker.compose.depends_on=mongodb-test:service_healthy:false,minio-test:service_healthy:false,rabbitmq-topology:service_completed_successfully:false,api-indexes:service_completed_successfully:false,com.docker.compose.project=linqo-b5-1d4502030b,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,com.docker.compose.service=api-2,com.docker.compose.version=5.6.1,com.docker.compose.image=sha256:2aacfdb758defcb3cc3e8ec6f16a6cafc16bc24ea24bca5ecce1485291cda3de,com.docker.compose.oneoff=False,com.docker.compose.project.environment_file=[REDACTED],desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:0,com.docker.compose.config-hash=89f7b9b7b568789fa219694da47f164c4ee22ab77c56a85e60ef507b7a452f1b",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "linqo-b5-1d4502030b-api-2-1",
+        "Names": "linqo-b5-1d4502030b-api-2-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal,linqo-b5-1d4502030b_local_access",
+        "Ports": "127.0.0.1:55052->8000/tcp",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 8000,
+            "PublishedPort": 55052,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "9 seconds ago",
+        "Service": "api-2",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 7 seconds (healthy)"
+      },
+      {
+        "Command": "\"python -m app.index\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:33 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "",
+        "ID": "b3cd5e86110f",
+        "Image": "linqo-b5-1d4502030b:test",
+        "Labels": "com.docker.compose.config-hash=e4bccb8b0820e04ba5fee03ecda2078a33aa2bdae195f2929abb344a1209f330,com.docker.compose.depends_on=mongodb-test:service_healthy:false,com.docker.compose.image=sha256:2aacfdb758defcb3cc3e8ec6f16a6cafc16bc24ea24bca5ecce1485291cda3de,com.docker.compose.project.environment_file=[REDACTED],com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,com.docker.compose.service=api-indexes,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.project=linqo-b5-1d4502030b,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,com.docker.compose.version=5.6.1,desktop.docker.io/ports.scheme=v2",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "linqo-b5-1d4502030b-api-indexes-1",
+        "Names": "linqo-b5-1d4502030b-api-indexes-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal",
+        "Ports": "",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [],
+        "RunningFor": "9 seconds ago",
+        "Service": "api-indexes",
+        "Size": "0B",
+        "State": "exited",
+        "Status": "Exited (0) 7 seconds ago"
+      },
+      {
+        "Command": "\"nginx -g 'daemon of\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:33 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "ccc185ec614b",
+        "Image": "linqo-b5-1d4502030b-frontend:test",
+        "Labels": "com.docker.compose.project.environment_file=[REDACTED],com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,desktop.docker.io/ports.scheme=v2,maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,com.docker.compose.service=frontend,com.docker.compose.version=5.6.1,com.docker.compose.config-hash=ebe224b8c9127e16222ae8f6b0d442eeb262e9afa6c4da6a834afa836e026b5c,com.docker.compose.container-number=1,com.docker.compose.image=sha256:7d7da22dfe2f05eab52dd174e60ed1efc125f6bd51f77c8df8425cd1510f156b,com.docker.compose.project=linqo-b5-1d4502030b",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "linqo-b5-1d4502030b-frontend-1",
+        "Names": "linqo-b5-1d4502030b-frontend-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal",
+        "Ports": "80/tcp, 8080/tcp",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [
+          {
+            "URL": "",
+            "TargetPort": 80,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "",
+            "TargetPort": 8080,
+            "PublishedPort": 0,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "9 seconds ago",
+        "Service": "frontend",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 8 seconds (healthy)"
+      },
+      {
+        "Command": "\"/usr/bin/docker-ent\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:27 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "e70c0849db48",
+        "Image": "ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z@sha256:a4938f37f1be1841b8e7b627ad0207b265345fd0d063e42d7410c78af0e63e68",
+        "Labels": "com.docker.compose.project.environment_file=[REDACTED],desktop.docker.io/binds/1/Target=/test/health.sh,linqo.test-only=true,maintainer=MinIO Inc <dev@min.io>,architecture=aarch64,com.docker.compose.project=linqo-b5-1d4502030b,desktop.docker.io/binds/1/Source=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/tests/integration/fixtures/minio_health.sh,desktop.docker.io/binds/1/SourceKind=hostFile,distribution-scope=public,io.buildah.version=1.41.4,io.openshift.expose-services=,release=RELEASE.2025-04-22T22-12-26Z,description=MinIO object storage is fundamentally different. Designed for performance and the S3 API, it is 100% open-source. MinIO is ideal for large, private cloud environments with stringent security requirements and delivers mission-critical availability across a diverse range of workloads.,desktop.docker.io/ports.scheme=v2,io.k8s.display-name=Red Hat Universal Base Image 9 Micro,vendor=MinIO Inc <dev@min.io>,com.docker.compose.image=sha256:cebc474f3e8f4d92bd3e7eab97181042c9ebf03af453ce318d4e9e495a7f4717,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,org.opencontainers.image.licenses=AGPL-3.0,summary=MinIO is a High Performance Object Storage, API compatible with Amazon S3 cloud storage service.,com.docker.compose.container-number=1,com.redhat.component=ubi9-micro-container,cpe=cpe:/a:redhat:enterprise_linux:9::appstream,desktop.docker.io/ports/9000/tcp=127.0.0.1:0,io.k8s.description=Very small image which doesn't install the package manager.,url=https://catalog.redhat.com/en/search?searchType=containers,vcs-type=git,version=RELEASE.2025-04-22T22-12-26Z,build-date=2025-10-15T08:02:02Z,com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,com.docker.compose.service=minio-test,name=MinIO,org.opencontainers.image.revision=da2e68be8d27b8fc647e4849048e9b39990407c6,org.opencontainers.image.version=RELEASE.2025-04-22T22-12-26Z,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,vcs-ref=da2e68be8d27b8fc647e4849048e9b39990407c6,com.docker.compose.config-hash=a98ba88538c7675f6e5903a81d47354721596694c915993b2e31c7e5423f1db1,com.docker.compose.version=5.6.1,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,org.opencontainers.image.source=https://github.com/minio/minio",
+        "LocalVolumes": "1",
+        "Mounts": "linqo-b5-1d450\u2026,/host_mnt/User\u2026",
+        "Name": "linqo-b5-1d4502030b-minio-test-1",
+        "Names": "linqo-b5-1d4502030b-minio-test-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal,linqo-b5-1d4502030b_local_access",
+        "Ports": "127.0.0.1:55051->9000/tcp",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 9000,
+            "PublishedPort": 55051,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "15 seconds ago",
+        "Service": "minio-test",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 14 seconds (healthy)"
+      },
+      {
+        "Command": "\"bash /test/start_mo\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:27 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "4f5572ff436d",
+        "Image": "mongo:8.0.40-noble@sha256:0383db8ebb6859be8b9e6bcfebb36b1e312cdcc12253fe2f66113d150d7dee00",
+        "Labels": "com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:5a393d19c65e393048f1f2c7721f0f035322723980e88a9651bb5bc6d101e592,desktop.docker.io/binds/1/SourceKind=hostFile,desktop.docker.io/ports.scheme=v2,org.opencontainers.image.version=24.04,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,com.docker.compose.version=5.6.1,desktop.docker.io/binds/1/Target=/test/start_mongo.sh,com.docker.compose.oneoff=False,com.docker.compose.project=linqo-b5-1d4502030b,com.docker.compose.project.environment_file=[REDACTED],com.docker.compose.service=mongodb-test,desktop.docker.io/binds/1/Source=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/tests/integration/fixtures/start_mongo.sh,desktop.docker.io/ports/27017/tcp=127.0.0.1:0,linqo.test-only=true,com.docker.compose.config-hash=1ec29fb04b5690cd5bf95ff6df4d4a70372c057d0d215efc018f62c20cb19ff9",
+        "LocalVolumes": "2",
+        "Mounts": "f13340119405f4\u2026,linqo-b5-1d450\u2026,/host_mnt/User\u2026",
+        "Name": "linqo-b5-1d4502030b-mongodb-test-1",
+        "Names": "linqo-b5-1d4502030b-mongodb-test-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal,linqo-b5-1d4502030b_local_access",
+        "Ports": "127.0.0.1:55050->27017/tcp",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 27017,
+            "PublishedPort": 55050,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "15 seconds ago",
+        "Service": "mongodb-test",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 14 seconds (healthy)"
+      },
+      {
+        "Command": "\"nginx -g 'daemon of\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:33 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "5d6d55323a5d",
+        "Image": "nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5",
+        "Labels": "com.docker.compose.depends_on=api-2:service_healthy:false,frontend:service_healthy:false,api-1:service_healthy:false,com.docker.compose.oneoff=False,com.docker.compose.version=5.6.1,desktop.docker.io/binds/0/Source=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/nginx/nginx.frontend.conf,com.docker.compose.config-hash=f45c1ec2abf7ebbc19bec5f4d6ce653a223b2c2808131164d179e200dbd006a6,com.docker.compose.container-number=1,com.docker.compose.image=sha256:5cb308c346c6d2bea51b7d4b71c2a60833d97925e5460a9eb18d656016aa9559,com.docker.compose.project=linqo-b5-1d4502030b,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,com.docker.compose.service=nginx,desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8080/tcp=127.0.0.1:60049,desktop.docker.io/binds/0/Target=/etc/nginx/nginx.conf,com.docker.compose.project.environment_file=[REDACTED],desktop.docker.io/binds/0/SourceKind=hostFile,maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>",
+        "LocalVolumes": "0",
+        "Mounts": "/host_mnt/User\u2026",
+        "Name": "linqo-b5-1d4502030b-nginx-1",
+        "Names": "linqo-b5-1d4502030b-nginx-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal,linqo-b5-1d4502030b_local_access",
+        "Ports": "127.0.0.1:60049->8080/tcp",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 8080,
+            "PublishedPort": 60049,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "9 seconds ago",
+        "Service": "nginx",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 4 seconds (healthy)"
+      },
+      {
+        "Command": "\"docker-entrypoint.s\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:27 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "healthy",
+        "ID": "fff82a597b4c",
+        "Image": "rabbitmq:4.4.1-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a",
+        "Labels": "com.docker.compose.depends_on=,com.docker.compose.project.environment_file=[REDACTED],com.docker.compose.version=5.6.1,desktop.docker.io/binds/1/Source=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/infrastructure/rabbitmq/rabbitmq.conf,desktop.docker.io/ports/15672/tcp=127.0.0.1:0,desktop.docker.io/ports/5672/tcp=127.0.0.1:0,com.docker.compose.container-number=1,com.docker.compose.image=sha256:f5bcba422467271778d3f8633451e1d0cb690a06137826a152e3f13663603d5f,com.docker.compose.oneoff=False,com.docker.compose.project=linqo-b5-1d4502030b,com.docker.compose.service=rabbitmq,desktop.docker.io/binds/1/SourceKind=hostFile,com.docker.compose.config-hash=b0976c76963b300ee649f9ea424e9896313649ea71358ca85d984c7639d8c8d3,com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,desktop.docker.io/ports.scheme=v2,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,desktop.docker.io/binds/1/Target=/etc/rabbitmq/rabbitmq.conf",
+        "LocalVolumes": "1",
+        "Mounts": "/host_mnt/User\u2026,linqo-b5-1d450\u2026",
+        "Name": "linqo-b5-1d4502030b-rabbitmq-1",
+        "Names": "linqo-b5-1d4502030b-rabbitmq-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal,linqo-b5-1d4502030b_local_access",
+        "Ports": "127.0.0.1:55048->5672/tcp, 127.0.0.1:55049->15672/tcp",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 5672,
+            "PublishedPort": 55048,
+            "Protocol": "tcp"
+          },
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 15672,
+            "PublishedPort": 55049,
+            "Protocol": "tcp"
+          }
+        ],
+        "RunningFor": "15 seconds ago",
+        "Service": "rabbitmq",
+        "Size": "0B",
+        "State": "running",
+        "Status": "Up 15 seconds (healthy)"
+      },
+      {
+        "Command": "\"python -m app.topol\u2026\"",
+        "CreatedAt": "2026-12-10 23:47:33 +0500 +05",
+        "Engine": "",
+        "ExitCode": 0,
+        "Health": "",
+        "ID": "d6a787269d14",
+        "Image": "linqo-b5-1d4502030b:test",
+        "Labels": "com.docker.compose.config-hash=8eed41c13ce598b08b9de11afece6c5b038ce559bcfec91833dd51515f631e68,com.docker.compose.depends_on=rabbitmq:service_healthy:false,com.docker.compose.image=sha256:2aacfdb758defcb3cc3e8ec6f16a6cafc16bc24ea24bca5ecce1485291cda3de,com.docker.compose.oneoff=False,com.docker.compose.project=linqo-b5-1d4502030b,com.docker.compose.project.config_files=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.api.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.integration.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.reports-test.yml,/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo/docker-compose.frontend.yml,com.docker.compose.project.environment_file=[REDACTED],com.docker.compose.project.working_dir=/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo,com.docker.compose.container-number=1,com.docker.compose.service=rabbitmq-topology,com.docker.compose.version=5.6.1,desktop.docker.io/ports.scheme=v2",
+        "LocalVolumes": "0",
+        "Mounts": "",
+        "Name": "linqo-b5-1d4502030b-rabbitmq-topology-1",
+        "Names": "linqo-b5-1d4502030b-rabbitmq-topology-1",
+        "Networks": "linqo-b5-1d4502030b_linqo_internal",
+        "Ports": "",
+        "Project": "linqo-b5-1d4502030b",
+        "Publishers": [],
+        "RunningFor": "9 seconds ago",
+        "Service": "rabbitmq-topology",
+        "Size": "0B",
+        "State": "exited",
+        "Status": "Exited (0) 7 seconds ago"
+      }
+    ],
+    "nginx_validation": "nginx -t exited 0",
+    "seeded_completion_fixtures": [
+      {
+        "job_id": "b9d8b581-57c6-4e83-a10e-893483ae35c2",
+        "object_key": "reports/b9d8b581-57c6-4e83-a10e-893483ae35c2.csv",
+        "sha256": "c7c43a40a150990612b496bfacf7b116beb449837cf5f1b039897f976587ee3e",
+        "body": "job_id,code,snapshot_at,date,clicks,total_clicks\nb9d8b581-57c6-4e83-a10e-893483ae35c2,t39p641j,2026-12-10T00:00:00Z,2026-12-09,2,5\nb9d8b581-57c6-4e83-a10e-893483ae35c2,t39p641j,2026-12-10T00:00:00Z,2026-12-10,3,5\n",
+        "origin": "TEST-SEEDED object and completed job; no Worker or Serverless Function executed"
+      }
+    ],
+    "frontend_fixtures": {
+      "code": "t39p641j",
+      "job": "b9d8b581-57c6-4e83-a10e-893483ae35c2",
+      "clicks": 261,
+      "csv_sha256": "c7c43a40a150990612b496bfacf7b116beb449837cf5f1b039897f976587ee3e",
+      "url": "http://127.0.0.1:60049",
+      "fixture_origin": "TEST-SEEDED analytics and completed CSV; no Worker/function executed"
+    },
+    "api-1_logs": "{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.479008+00:00\"}\n{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.479137+00:00\"}\n{\"event\": \"application_started\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"timestamp\": \"2026-12-10T18:47:35.479590+00:00\"}\n{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.479700+00:00\"}\n{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.479970+00:00\"}\n{\"duration_ms\": 48.559, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:45.067564+00:00\"}\n{\"duration_ms\": 3.727, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.512834+00:00\"}\n{\"duration_ms\": 1.393, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.517708+00:00\"}\n{\"duration_ms\": 0.87, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.521497+00:00\"}\n{\"duration_ms\": 1.119, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.525527+00:00\"}\n{\"duration_ms\": 2.045, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.530694+00:00\"}\n{\"duration_ms\": 1.215, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.535648+00:00\"}\n{\"duration_ms\": 2.509, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.542041+00:00\"}\n{\"duration_ms\": 1.947, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.547713+00:00\"}\n{\"duration_ms\": 1.472, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.551574+00:00\"}\n{\"duration_ms\": 0.848, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.554522+00:00\"}\n{\"duration_ms\": 2.649, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.561327+00:00\"}\n{\"duration_ms\": 12.607, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 202, \"timestamp\": \"2026-12-10T18:47:45.885602+00:00\"}\n{\"duration_ms\": 18.965, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:48.640098+00:00\"}\n{\"duration_ms\": 10.56, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:49.202855+00:00\"}\n{\"duration_ms\": 6.84, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:49.791228+00:00\"}\n{\"duration_ms\": 8.306, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:50.127732+00:00\"}\n{\"duration_ms\": 6.806, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:50.521528+00:00\"}\n{\"duration_ms\": 31.032, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 202, \"timestamp\": \"2026-12-10T18:47:50.880351+00:00\"}\n{\"duration_ms\": 4.526, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:50.892898+00:00\"}\n{\"duration_ms\": 539.162, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:54.255512+00:00\"}\n{\"duration_ms\": 49.145, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:54.492455+00:00\"}\n{\"duration_ms\": 3.267, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 404, \"timestamp\": \"2026-12-10T18:47:54.876977+00:00\"}\n{\"duration_ms\": 15.873, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:56.927444+00:00\"}\n{\"duration_ms\": 9.491, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:57.646479+00:00\"}\n{\"duration_ms\": 27.544, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:58.311613+00:00\"}\n{\"duration_ms\": 18.71, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:59.914620+00:00\"}\n{\"duration_ms\": 14.142, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:00.612244+00:00\"}\n{\"duration_ms\": 23.887, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:01.264993+00:00\"}\n{\"duration_ms\": 26.494, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:02.887109+00:00\"}\n{\"duration_ms\": 5.285, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:03.557988+00:00\"}\n{\"duration_ms\": 44.972, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:04.260469+00:00\"}\n{\"duration_ms\": 15.539, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:05.772708+00:00\"}\n{\"duration_ms\": 7.045, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:06.433681+00:00\"}\n{\"duration_ms\": 22.489, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:07.082593+00:00\"}\n{\"duration_ms\": 14.071, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:08.687376+00:00\"}\n{\"duration_ms\": 22.252, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:09.361599+00:00\"}\n{\"duration_ms\": 53.223, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:10.052685+00:00\"}\n{\"duration_ms\": 7.175, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:14.210515+00:00\"}\n{\"duration_ms\": 10.348, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 404, \"timestamp\": \"2026-12-10T18:48:21.382334+00:00\"}\n{\"duration_ms\": 13.88, \"event\": \"request_completed\", \"instance_id\": \"api-1\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 404, \"timestamp\": \"2026-12-10T18:48:31.759499+00:00\"}",
+    "api-2_logs": "{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.476661+00:00\"}\n{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.476827+00:00\"}\n{\"event\": \"application_started\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"timestamp\": \"2026-12-10T18:47:35.477307+00:00\"}\n{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.477460+00:00\"}\n{\"event\": \"runtime_log\", \"level\": \"INFO\", \"logger\": \"uvicorn.error\", \"timestamp\": \"2026-12-10T18:47:35.477744+00:00\"}\n{\"duration_ms\": 42.559, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 404, \"timestamp\": \"2026-12-10T18:47:42.573030+00:00\"}\n{\"duration_ms\": 21.656, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.506812+00:00\"}\n{\"duration_ms\": 1.923, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.515662+00:00\"}\n{\"duration_ms\": 1.533, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.519878+00:00\"}\n{\"duration_ms\": 1.479, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.523621+00:00\"}\n{\"duration_ms\": 1.359, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.527617+00:00\"}\n{\"duration_ms\": 2.04, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.533690+00:00\"}\n{\"duration_ms\": 1.801, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.538707+00:00\"}\n{\"duration_ms\": 1.914, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.544781+00:00\"}\n{\"duration_ms\": 1.052, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.549484+00:00\"}\n{\"duration_ms\": 0.874, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.553076+00:00\"}\n{\"duration_ms\": 2.487, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.557834+00:00\"}\n{\"duration_ms\": 2.321, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:45.564782+00:00\"}\n{\"duration_ms\": 33.349, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:48.169917+00:00\"}\n{\"duration_ms\": 12.197, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"POST\", \"status_code\": 201, \"timestamp\": \"2026-12-10T18:47:49.182539+00:00\"}\n{\"duration_ms\": 21.99, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:49.360420+00:00\"}\n{\"duration_ms\": 5.752, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:49.808430+00:00\"}\n{\"duration_ms\": 3.749, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:50.121280+00:00\"}\n{\"duration_ms\": 3.554, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:50.554858+00:00\"}\n{\"duration_ms\": 8.458, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:50.895418+00:00\"}\n{\"duration_ms\": 16.356, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:52.925191+00:00\"}\n{\"duration_ms\": 7.59, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:54.448407+00:00\"}\n{\"duration_ms\": 2.279, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 404, \"timestamp\": \"2026-12-10T18:47:54.867659+00:00\"}\n{\"duration_ms\": 16.597, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:56.181206+00:00\"}\n{\"duration_ms\": 7.03, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:56.917901+00:00\"}\n{\"duration_ms\": 0.991, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:58.281754+00:00\"}\n{\"duration_ms\": 9.823, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:59.146444+00:00\"}\n{\"duration_ms\": 17.061, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:47:59.911504+00:00\"}\n{\"duration_ms\": 1.743, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:01.242274+00:00\"}\n{\"duration_ms\": 19.063, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:02.150115+00:00\"}\n{\"duration_ms\": 17.963, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:02.875936+00:00\"}\n{\"duration_ms\": 4.715, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:04.221276+00:00\"}\n{\"duration_ms\": 15.39, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:05.072246+00:00\"}\n{\"duration_ms\": 24.122, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:05.779014+00:00\"}\n{\"duration_ms\": 2.072, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:07.063171+00:00\"}\n{\"duration_ms\": 33.585, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:08.012169+00:00\"}\n{\"duration_ms\": 20.869, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:08.691641+00:00\"}\n{\"duration_ms\": 8.807, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:10.000321+00:00\"}\n{\"duration_ms\": 13.874, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:11.041625+00:00\"}\n{\"event\": \"runtime_log\", \"level\": \"ERROR\", \"logger\": \"runtime\", \"timestamp\": \"2026-12-10T18:48:14.275804+00:00\"}\n{\"duration_ms\": 75.026, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 503, \"timestamp\": \"2026-12-10T18:48:14.278675+00:00\"}\n{\"duration_ms\": 1019.848, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 503, \"timestamp\": \"2026-12-10T18:48:25.045959+00:00\"}\n{\"duration_ms\": 431.707, \"event\": \"request_completed\", \"instance_id\": \"api-2\", \"level\": \"INFO\", \"logger\": \"linqo.api\", \"method\": \"GET\", \"status_code\": 200, \"timestamp\": \"2026-12-10T18:48:32.196574+00:00\"}",
+    "nginx_logs": "{\"time\":\"2026-12-10T18:47:42+00:00\",\"method\":\"GET\",\"status\":404,\"duration\":0.045}\n{\"time\":\"2026-12-10T18:47:44+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:44+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:44+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.053}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.026}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.004}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:45+00:00\",\"method\":\"POST\",\"status\":202,\"duration\":0.013}\n{\"time\":\"2026-12-10T18:47:47+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:47+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:47+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:48+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.038}\n{\"time\":\"2026-12-10T18:47:48+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.027}\n{\"time\":\"2026-12-10T18:47:49+00:00\",\"method\":\"POST\",\"status\":201,\"duration\":0.015}\n{\"time\":\"2026-12-10T18:47:49+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.012}\n{\"time\":\"2026-12-10T18:47:49+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.023}\n{\"time\":\"2026-12-10T18:47:49+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.008}\n{\"time\":\"2026-12-10T18:47:49+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.007}\n{\"time\":\"2026-12-10T18:47:50+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.005}\n{\"time\":\"2026-12-10T18:47:50+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.011}\n{\"time\":\"2026-12-10T18:47:50+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.008}\n{\"time\":\"2026-12-10T18:47:50+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.006}\n{\"time\":\"2026-12-10T18:47:50+00:00\",\"method\":\"POST\",\"status\":202,\"duration\":0.033}\n{\"time\":\"2026-12-10T18:47:50+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.005}\n{\"time\":\"2026-12-10T18:47:50+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.011}\n{\"time\":\"2026-12-10T18:47:52+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.026}\n{\"time\":\"2026-12-10T18:47:54+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.542}\n{\"time\":\"2026-12-10T18:47:54+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.013}\n{\"time\":\"2026-12-10T18:47:54+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.053}\n{\"time\":\"2026-12-10T18:47:54+00:00\",\"method\":\"GET\",\"status\":404,\"duration\":0.004}\n{\"time\":\"2026-12-10T18:47:54+00:00\",\"method\":\"GET\",\"status\":404,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.019}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.008}\n{\"time\":\"2026-12-10T18:47:56+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.018}\n{\"time\":\"2026-12-10T18:47:57+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:47:57+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:57+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:47:57+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.011}\n{\"time\":\"2026-12-10T18:47:58+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:47:58+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:47:58+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:47:58+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:58+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.029}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.012}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.019}\n{\"time\":\"2026-12-10T18:47:59+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.021}\n{\"time\":\"2026-12-10T18:48:00+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:48:00+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:00+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:00+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.018}\n{\"time\":\"2026-12-10T18:48:01+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:01+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:01+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:01+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:48:01+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.025}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.024}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.019}\n{\"time\":\"2026-12-10T18:48:02+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.030}\n{\"time\":\"2026-12-10T18:48:03+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:03+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:03+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:03+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.006}\n{\"time\":\"2026-12-10T18:48:04+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:04+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:04+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:04+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.011}\n{\"time\":\"2026-12-10T18:48:04+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.047}\n{\"time\":\"2026-12-10T18:48:04+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.004}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.021}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.020}\n{\"time\":\"2026-12-10T18:48:05+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.026}\n{\"time\":\"2026-12-10T18:48:06+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:06+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:06+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:06+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.008}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.004}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.023}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.003}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:07+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.004}\n{\"time\":\"2026-12-10T18:48:08+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.038}\n{\"time\":\"2026-12-10T18:48:08+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:48:08+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.000}\n{\"time\":\"2026-12-10T18:48:08+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:08+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.018}\n{\"time\":\"2026-12-10T18:48:08+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.023}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.025}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":304,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:48:09+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.013}\n{\"time\":\"2026-12-10T18:48:10+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.060}\n{\"time\":\"2026-12-10T18:48:11+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.017}\n{\"time\":\"2026-12-10T18:48:14+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:48:14+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.002}\n{\"time\":\"2026-12-10T18:48:14+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.001}\n{\"time\":\"2026-12-10T18:48:14+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.014}\n{\"time\":\"2026-12-10T18:48:14+00:00\",\"method\":\"GET\",\"status\":503,\"duration\":0.080}\n{\"time\":\"2026-12-10T18:48:21+00:00\",\"method\":\"GET\",\"status\":404,\"duration\":0.015}\n{\"time\":\"2026-12-10T18:48:23+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.027}\n{\"time\":\"2026-12-10T18:48:23+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.107}\n{\"time\":\"2026-12-10T18:48:23+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.048}\n{\"time\":\"2026-12-10T18:48:25+00:00\",\"method\":\"GET\",\"status\":503,\"duration\":1.030}\n{\"time\":\"2026-12-10T18:48:31+00:00\",\"method\":\"GET\",\"status\":404,\"duration\":0.017}\n{\"time\":\"2026-12-10T18:48:32+00:00\",\"method\":\"GET\",\"status\":200,\"duration\":0.434}",
+    "frontend_logs": ""
+  },
+  "tests": [],
+  "cleanup": "PASS: isolated containers, networks and volumes removed",
+  "finished_at": "2026-12-10T18:48:33.981328+00:00"
+}

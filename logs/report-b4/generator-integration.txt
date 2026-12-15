@@ -1,0 +1,4 @@
+report-generator-1  | INFO:     Started server process [1]
+report-generator-1  | INFO:     Waiting for application startup.
+report-generator-1  | INFO:     Application startup complete.
+report-generator-1  | INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)

@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-10T18:55:48.935998+00:00",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "python": "Python 3.12.14",
+  "node": "v24.21.0",
+  "npm": "11.19.0",
+  "docker_engine": "29.9.2 arm64",
+  "docker_compose": "5.6.1",
+  "github_cli": "gh version 2.103.3 (2026-10-26)",
+  "repository": "/Users/sofiyaserbina/.codex/worktrees/linqo-b5/Linqo",
+  "origin": "https://github.com/vesta-12/Linqo.git",
+  "branch": "feature/frontend",
+  "base": "2e99fb3af1131083916e005a67f62524c391a68e",
+  "pull_requests_before_publication": [
+    {
+      "baseRefName": "feature/analytics-reports-api",
+      "headRefName": "feature/backend-quality-audit",
+      "number": 6,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "url": "https://github.com/vesta-12/Linqo/pull/6"
+    },
+    {
+      "baseRefName": "feature/url-shortening-redirects",
+      "headRefName": "feature/analytics-reports-api",
+      "number": 5,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "url": "https://github.com/vesta-12/Linqo/pull/5"
+    },
+    {
+      "baseRefName": "feature/core-api",
+      "headRefName": "feature/url-shortening-redirects",
+      "number": 4,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "url": "https://github.com/vesta-12/Linqo/pull/4"
+    },
+    {
+      "baseRefName": "feature/core-infrastructure",
+      "headRefName": "feature/core-api",
+      "number": 3,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "url": "https://github.com/vesta-12/Linqo/pull/3"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "feature/core-infrastructure",
+      "number": 2,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "url": "https://github.com/vesta-12/Linqo/pull/2"
+    },
+    {
+      "baseRefName": "main",
+      "headRefName": "docs/foundation-contract-pr",
+      "number": 1,
+      "reviewDecision": "",
+      "state": "OPEN",
+      "url": "https://github.com/vesta-12/Linqo/pull/1"
+    }
+  ]
+}

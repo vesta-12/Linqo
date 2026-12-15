@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-10T18:59:34.843408+00:00",
+  "revision": "5a995db64a124a10cfd1d22b7c571d5d1908ae12",
+  "snapshots": [
+    "link",
+    "error",
+    "analytics",
+    "report_job",
+    "report_accepted",
+    "link_page",
+    "report_page",
+    "liveness",
+    "readiness",
+    "click",
+    "report_requested"
+  ],
+  "source_hashes_verified": true
+}

@@ -1,0 +1,51 @@
+name: ${COMPOSE_PROJECT_NAME:-linqo}
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.4.1-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+    hostname: rabbitmq
+    user: rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:?Run python3 scripts/init_local_env.py first}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Run python3 scripts/init_local_env.py first}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_DEFAULT_VHOST:-linqo}
+      RABBITMQ_NODENAME: rabbit@rabbitmq
+    ports:
+      - target: 15672
+        published: "${RABBITMQ_MANAGEMENT_PORT:-15672}"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - ./infrastructure/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    networks:
+      - linqo_internal
+      - local_access
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - rabbitmq-diagnostics -q check_running && rabbitmq-diagnostics -q check_local_alarms && rabbitmq-diagnostics -q check_port_connectivity
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+    mem_limit: 768m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+volumes:
+  rabbitmq_data:
+
+networks:
+  linqo_internal:
+    driver: bridge
+    internal: true
+  local_access:
+    driver: bridge

@@ -1,0 +1,22 @@
+# Real static frontend. Combine with the broker and API Compose files.
+services:
+  frontend:
+    image: ${LINQO_FRONTEND_IMAGE:-linqo-frontend:local}
+    build: {context: ./frontend}
+    networks: [linqo_internal]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 96m
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  nginx:
+    volumes: !override
+      - ./nginx/nginx.frontend.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      frontend: {condition: service_healthy}

@@ -1,0 +1,11 @@
+worker-1  | {"component": "analytics-worker", "outcome": "connected", "event_id": null}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "109f0925-ab34-428c-ba43-3e0f86b4c719", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "b2841be2-2656-44a0-b1cc-6dcf82467a7d", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "520e86e0-e83c-4b5b-a0d2-edbe236bb3a0", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "f5b139a3-3533-434e-a9cb-12f334032dea", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "ca68bcce-2f55-4ca5-a757-7f61131b306a", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "148cf75c-d1d9-40a9-8066-743cfd5daef4", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "638a777a-70d7-4762-a724-d99804f773be", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "cd4c91f6-a2c7-4abb-b2ea-4780b00ed313", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "e6a381bb-eecc-453d-a6a1-ec31ba10bc1d", "attempt": 1}
+worker-1  | {"component": "analytics-worker", "outcome": "processed", "event_id": "6702c57d-fc3f-48bd-8c70-41210bc81375", "attempt": 1}

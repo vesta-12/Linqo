@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="10" time="0.243" timestamp="2026-12-10T22:57:49.057684+05:00" hostname="Mac"><testcase classname="tests.api.test_contract_audit" name="test_json_transport_matches_contract[invalid_utf8-link]" time="0.147"><failure message="AssertionError: assert 'INVALID_REQUEST' == 'MALFORMED_JSON'&#10;  &#10;  - MALFORMED_JSON&#10;  + INVALID_REQUEST">client = &lt;starlette.testclient.TestClient object at 0x10c729580&gt;
+app = &lt;fastapi.applications.FastAPI object at 0x10c72ab10&gt;
+publisher = &lt;fakes.RecordingPublisher object at 0x10c7296a0&gt;, operation = 'link'
+case = 'invalid_utf8'
+
+    @pytest.mark.parametrize('operation',['link','report'])
+    @pytest.mark.parametrize('case',['invalid_utf8','nonfinite_json','unsupported_json_media'])
+    def test_json_transport_matches_contract(client,app,publisher,operation,case):
+        if operation == 'link':
+            path,field,value = '/api/v1/links','original_url','"https://example.org"'
+        else:
+            code = client.post('/api/v1/links',json={'original_url':'https://example.org'}).json()['code']
+            path,field,value = f'/api/v1/links/{code}/reports','format','"csv"'
+        body = ('{"'+field+'":'+value+'}').encode()
+        media,status,error = 'application/json',400,'MALFORMED_JSON'
+        if case == 'invalid_utf8': body = b'\xff'
+        if case == 'nonfinite_json': body = ('{"'+field+'":NaN}').encode()
+        if case == 'unsupported_json_media':
+            media,status,error = 'application/vnd.example+json',422,'INVALID_REQUEST'
+        response = client.post(path,content=body,headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+        assert response.status_code == status
+&gt;       assert response.json()['error']['code'] == error
+E       AssertionError: assert 'INVALID_REQUEST' == 'MALFORMED_JSON'
+E
+E         - MALFORMED_JSON
+E         + INVALID_REQUEST
+
+tests/api/test_contract_audit.py:23: AssertionError</failure></testcase><testcase classname="tests.api.test_contract_audit" name="test_json_transport_matches_contract[invalid_utf8-report]" time="0.006"><failure message="AssertionError: assert 'INVALID_REQUEST' == 'MALFORMED_JSON'&#10;  &#10;  - MALFORMED_JSON&#10;  + INVALID_REQUEST">client = &lt;starlette.testclient.TestClient object at 0x10c4c69c0&gt;
+app = &lt;fastapi.applications.FastAPI object at 0x10be01310&gt;
+publisher = &lt;fakes.RecordingPublisher object at 0x10ce64590&gt;
+operation = 'report', case = 'invalid_utf8'
+
+    @pytest.mark.parametrize('operation',['link','report'])
+    @pytest.mark.parametrize('case',['invalid_utf8','nonfinite_json','unsupported_json_media'])
+    def test_json_transport_matches_contract(client,app,publisher,operation,case):
+        if operation == 'link':
+            path,field,value = '/api/v1/links','original_url','"https://example.org"'
+        else:
+            code = client.post('/api/v1/links',json={'original_url':'https://example.org'}).json()['code']
+            path,field,value = f'/api/v1/links/{code}/reports','format','"csv"'
+        body = ('{"'+field+'":'+value+'}').encode()
+        media,status,error = 'application/json',400,'MALFORMED_JSON'
+        if case == 'invalid_utf8': body = b'\xff'
+        if case == 'nonfinite_json': body = ('{"'+field+'":NaN}').encode()
+        if case == 'unsupported_json_media':
+            media,status,error = 'application/vnd.example+json',422,'INVALID_REQUEST'
+        response = client.post(path,content=body,headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+        assert response.status_code == status
+&gt;       assert response.json()['error']['code'] == error
+E       AssertionError: assert 'INVALID_REQUEST' == 'MALFORMED_JSON'
+E
+E         - MALFORMED_JSON
+E         + INVALID_REQUEST
+
+tests/api/test_contract_audit.py:23: AssertionError</failure></testcase><testcase classname="tests.api.test_contract_audit" name="test_json_transport_matches_contract[nonfinite_json-link]" time="0.003"><failure message="assert 422 == 400&#10; +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x10d216d80&gt;
+app = &lt;fastapi.applications.FastAPI object at 0x10d217b00&gt;
+publisher = &lt;fakes.RecordingPublisher object at 0x10d216b10&gt;, operation = 'link'
+case = 'nonfinite_json'
+
+    @pytest.mark.parametrize('operation',['link','report'])
+    @pytest.mark.parametrize('case',['invalid_utf8','nonfinite_json','unsupported_json_media'])
+    def test_json_transport_matches_contract(client,app,publisher,operation,case):
+        if operation == 'link':
+            path,field,value = '/api/v1/links','original_url','"https://example.org"'
+        else:
+            code = client.post('/api/v1/links',json={'original_url':'https://example.org'}).json()['code']
+            path,field,value = f'/api/v1/links/{code}/reports','format','"csv"'
+        body = ('{"'+field+'":'+value+'}').encode()
+        media,status,error = 'application/json',400,'MALFORMED_JSON'
+        if case == 'invalid_utf8': body = b'\xff'
+        if case == 'nonfinite_json': body = ('{"'+field+'":NaN}').encode()
+        if case == 'unsupported_json_media':
+            media,status,error = 'application/vnd.example+json',422,'INVALID_REQUEST'
+        response = client.post(path,content=body,headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+&gt;       assert response.status_code == status
+E       assert 422 == 400
+E        +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code
+
+tests/api/test_contract_audit.py:22: AssertionError</failure></testcase><testcase classname="tests.api.test_contract_audit" name="test_json_transport_matches_contract[nonfinite_json-report]" time="0.004"><failure message="assert 422 == 400&#10; +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x10d1f7dd0&gt;
+app = &lt;fastapi.applications.FastAPI object at 0x10d217650&gt;
+publisher = &lt;fakes.RecordingPublisher object at 0x10d216cc0&gt;
+operation = 'report', case = 'nonfinite_json'
+
+    @pytest.mark.parametrize('operation',['link','report'])
+    @pytest.mark.parametrize('case',['invalid_utf8','nonfinite_json','unsupported_json_media'])
+    def test_json_transport_matches_contract(client,app,publisher,operation,case):
+        if operation == 'link':
+            path,field,value = '/api/v1/links','original_url','"https://example.org"'
+        else:
+            code = client.post('/api/v1/links',json={'original_url':'https://example.org'}).json()['code']
+            path,field,value = f'/api/v1/links/{code}/reports','format','"csv"'
+        body = ('{"'+field+'":'+value+'}').encode()
+        media,status,error = 'application/json',400,'MALFORMED_JSON'
+        if case == 'invalid_utf8': body = b'\xff'
+        if case == 'nonfinite_json': body = ('{"'+field+'":NaN}').encode()
+        if case == 'unsupported_json_media':
+            media,status,error = 'application/vnd.example+json',422,'INVALID_REQUEST'
+        response = client.post(path,content=body,headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+&gt;       assert response.status_code == status
+E       assert 422 == 400
+E        +  where 422 = &lt;Response [422 Unprocessable Content]&gt;.status_code
+
+tests/api/test_contract_audit.py:22: AssertionError</failure></testcase><testcase classname="tests.api.test_contract_audit" name="test_json_transport_matches_contract[unsupported_json_media-link]" time="0.004"><failure message="assert 201 == 422&#10; +  where 201 = &lt;Response [201 Created]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x10d298c20&gt;
+app = &lt;fastapi.applications.FastAPI object at 0x10d298110&gt;
+publisher = &lt;fakes.RecordingPublisher object at 0x10d2994f0&gt;, operation = 'link'
+case = 'unsupported_json_media'
+
+    @pytest.mark.parametrize('operation',['link','report'])
+    @pytest.mark.parametrize('case',['invalid_utf8','nonfinite_json','unsupported_json_media'])
+    def test_json_transport_matches_contract(client,app,publisher,operation,case):
+        if operation == 'link':
+            path,field,value = '/api/v1/links','original_url','"https://example.org"'
+        else:
+            code = client.post('/api/v1/links',json={'original_url':'https://example.org'}).json()['code']
+            path,field,value = f'/api/v1/links/{code}/reports','format','"csv"'
+        body = ('{"'+field+'":'+value+'}').encode()
+        media,status,error = 'application/json',400,'MALFORMED_JSON'
+        if case == 'invalid_utf8': body = b'\xff'
+        if case == 'nonfinite_json': body = ('{"'+field+'":NaN}').encode()
+        if case == 'unsupported_json_media':
+            media,status,error = 'application/vnd.example+json',422,'INVALID_REQUEST'
+        response = client.post(path,content=body,headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+&gt;       assert response.status_code == status
+E       assert 201 == 422
+E        +  where 201 = &lt;Response [201 Created]&gt;.status_code
+
+tests/api/test_contract_audit.py:22: AssertionError</failure></testcase><testcase classname="tests.api.test_contract_audit" name="test_json_transport_matches_contract[unsupported_json_media-report]" time="0.004"><failure message="assert 202 == 422&#10; +  where 202 = &lt;Response [202 Accepted]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x10d2acbc0&gt;
+app = &lt;fastapi.applications.FastAPI object at 0x10d299ac0&gt;
+publisher = &lt;fakes.RecordingPublisher object at 0x10d2adeb0&gt;
+operation = 'report', case = 'unsupported_json_media'
+
+    @pytest.mark.parametrize('operation',['link','report'])
+    @pytest.mark.parametrize('case',['invalid_utf8','nonfinite_json','unsupported_json_media'])
+    def test_json_transport_matches_contract(client,app,publisher,operation,case):
+        if operation == 'link':
+            path,field,value = '/api/v1/links','original_url','"https://example.org"'
+        else:
+            code = client.post('/api/v1/links',json={'original_url':'https://example.org'}).json()['code']
+            path,field,value = f'/api/v1/links/{code}/reports','format','"csv"'
+        body = ('{"'+field+'":'+value+'}').encode()
+        media,status,error = 'application/json',400,'MALFORMED_JSON'
+        if case == 'invalid_utf8': body = b'\xff'
+        if case == 'nonfinite_json': body = ('{"'+field+'":NaN}').encode()
+        if case == 'unsupported_json_media':
+            media,status,error = 'application/vnd.example+json',422,'INVALID_REQUEST'
+        response = client.post(path,content=body,headers={'Content-Type':media,'Idempotency-Key':str(uuid4())})
+&gt;       assert response.status_code == status
+E       assert 202 == 422
+E        +  where 202 = &lt;Response [202 Accepted]&gt;.status_code
+
+tests/api/test_contract_audit.py:22: AssertionError</failure></testcase><testcase classname="tests.api.test_contract_audit" name="test_valid_json_charset_and_missing_body_keep_previous_semantics[link]" time="0.004" /><testcase classname="tests.api.test_contract_audit" name="test_valid_json_charset_and_missing_body_keep_previous_semantics[report]" time="0.005" /><testcase classname="tests.integration.test_fixture_environment" name="test_fixture_overrides_exported_mongo_names" time="0.020"><failure message="AssertionError: Unexpected inherited MongoDB database override&#10;assert not True">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10d1f7260&gt;
+stack_factory = &lt;class 'conftest.Stack'&gt;
+
+    def test_fixture_overrides_exported_mongo_names(monkeypatch,stack_factory):
+        monkeypatch.setenv('MONGODB_DATABASE','foreign_database_canary')
+        monkeypatch.setenv('MONGODB_LINKS_COLLECTION','foreign_collection_canary')
+        value = stack_factory()
+        try:
+            inherited_database = 'MONGODB_DATABASE' in value.environment
+            inherited_collection = 'MONGODB_LINKS_COLLECTION' in value.environment
+&gt;           assert not inherited_database, 'Unexpected inherited MongoDB database override'
+E           AssertionError: Unexpected inherited MongoDB database override
+E           assert not True
+
+tests/integration/test_fixture_environment.py:11: AssertionError</failure></testcase><testcase classname="tests.integration.test_fixture_environment" name="test_log_capture_error_does_not_skip_compose_cleanup" time="0.002"><failure message="AssertionError: Evidence error skipped container/volume cleanup&#10;assert False&#10; +  where False = any(&lt;generator object test_log_capture_error_does_not_skip_compose_cleanup.&lt;locals&gt;.&lt;genexpr&gt; at 0x10d1d7e00&gt;)">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10d299a90&gt;
+tmp_path = PosixPath('/private/var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/pytest-of-sofiyaserbina/pytest-160/test_log_capture_error_does_no0')
+stack_factory = &lt;class 'conftest.Stack'&gt;
+
+    def test_log_capture_error_does_not_skip_compose_cleanup(monkeypatch,tmp_path,stack_factory):
+        value = stack_factory()
+        monkeypatch.setitem(value.finish.__globals__,'ROOT',tmp_path)
+        calls = []
+        def dc(*arguments,**kwargs):
+            calls.append(arguments)
+            if arguments[0] == 'logs':
+                raise RuntimeError('simulated log capture failure')
+            return ''
+        monkeypatch.setattr(value,'dc',dc)
+        try:
+            value.finish()
+        except RuntimeError:
+            pass
+&gt;       assert any(parts[0] == 'down' for parts in calls), 'Evidence error skipped container/volume cleanup'
+E       AssertionError: Evidence error skipped container/volume cleanup
+E       assert False
+E        +  where False = any(&lt;generator object test_log_capture_error_does_not_skip_compose_cleanup.&lt;locals&gt;.&lt;genexpr&gt; at 0x10d1d7e00&gt;)
+
+tests/integration/test_fixture_environment.py:35: AssertionError</failure></testcase></testsuite></testsuites>
