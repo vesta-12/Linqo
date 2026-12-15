@@ -60,7 +60,8 @@ def main():
 
     def startup():
         image = json.loads(run(["docker", "image", "inspect", args.image, "--format", "{{json .}} "]))
-        require(image["Architecture"] == "arm64", "Expected native ARM64 build on this host")
+        engine = run(["docker", "version", "--format", "{{.Server.Arch}}"])
+        require(image["Architecture"] == engine, f"Expected native {engine} build on this host")
         require(image["Config"]["User"] == "10001:10001", "Image user must be nonroot")
         observed = []
         probe = ("import os,json,platform,importlib.metadata as m; from pathlib import Path; "
