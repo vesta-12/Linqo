@@ -3,6 +3,10 @@ import { ArrowUpRight, Check, Link2 } from "lucide-react";
 import { api } from "../lib/api";
 import type { LinkRecord } from "../types/api";
 import { Button, CopyButton, Dialog, ErrorState } from "../components/ui";
+// The API accepts only ASCII URLs: send punycode host and percent-encoded rest.
+export function apiUrl(url: string) {
+  return /[^\x00-\x7f]/.test(url) ? new URL(url).href : url;
+}
 export default function CreateLink({
   onClose,
   onCreated,
@@ -26,7 +30,7 @@ export default function CreateLink({
     }
     setBusy(true);
     try {
-      const link = await api.create(url);
+      const link = await api.create(apiUrl(url));
       setResult(link);
       onCreated(link);
     } catch (e) {

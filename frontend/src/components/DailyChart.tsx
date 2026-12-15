@@ -1,9 +1,24 @@
 import { useEffect, useState } from "react";
-export default function DailyChart({
-  points,
-}: {
-  points: { date: string; clicks: number }[];
-}) {
+type Point = { date: string; clicks: number };
+const DAY = 86400000;
+// The API omits days without clicks; add them as 0 so lines do not span them.
+export function fillDays(rows: Point[]): Point[] {
+  const t = rows.map((p) => Date.parse(p.date + "T00:00:00Z"));
+  if (!rows.length || t.some(Number.isNaN)) return rows;
+  const first = Math.min(...t),
+    last = Math.max(...t);
+  if ((last - first) / DAY > 3660) return rows;
+  const byDay = new Map(rows.map((p, i) => [t[i], p.clicks]));
+  const out: Point[] = [];
+  for (let d = first; d <= last; d += DAY)
+    out.push({
+      date: new Date(d).toISOString().slice(0, 10),
+      clicks: byDay.get(d) ?? 0,
+    });
+  return out;
+}
+export default function DailyChart({ points: rows }: { points: Point[] }) {
+  const points = fillDays(rows);
   const [active, setActive] = useState<number | null>(null);
   const [compact, setCompact] = useState(
     () => window.matchMedia?.("(max-width:760px)").matches ?? false,
@@ -135,7 +150,7 @@ export default function DailyChart({
           </text>
         )}
       </svg>
-      {points.length > 0 && (
+      {rows.length > 0 && (
         <details className="chart-data">
           <summary>View daily data</summary>
           <div className="data-table">
@@ -147,7 +162,7 @@ export default function DailyChart({
                 </tr>
               </thead>
               <tbody>
-                {points.map((p) => (
+                {rows.map((p) => (
                   <tr key={p.date}>
                     <td>{p.date}</td>
                     <td>{p.clicks.toLocaleString()}</td>

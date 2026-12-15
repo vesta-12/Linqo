@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FileText, ArrowRight } from "lucide-react";
-import { api, validCode } from "../lib/api";
+import { ApiError, api, validCode } from "../lib/api";
 import { Button, Dialog, ErrorState } from "../components/ui";
 import LinkPicker from "../components/LinkPicker";
 type Intent = { code: string; key: string };
@@ -57,12 +57,25 @@ export default function GenerateReport({
       onClose();
       navigate("/reports?job=" + receipt.job_id);
     } catch (e) {
-      setError(
-        (e as Error).message + " Retry will reuse the same request key.",
-      );
+      // 404/409/422: the API refused the request, so no job exists to resume.
+      if (e instanceof ApiError && [404, 409, 422].includes(e.status)) {
+        sessionStorage.removeItem("linqo-report-intent");
+        setIntent(null);
+        setError(e.message);
+      } else {
+        setError(
+          (e as Error).message + " Retry will reuse the same request key.",
+        );
+      }
     } finally {
       setBusy(false);
     }
+  }
+  function discard() {
+    sessionStorage.removeItem("linqo-report-intent");
+    setIntent(null);
+    setCode(initialCode);
+    setError("");
   }
   return (
     <Dialog
@@ -106,6 +119,11 @@ export default function GenerateReport({
           <Button secondary type="button" onClick={onClose}>
             Close
           </Button>
+          {intent && (
+            <Button secondary type="button" onClick={discard} disabled={busy}>
+              Discard and start new
+            </Button>
+          )}
           <Button type="button" onClick={submit} busy={busy}>
             {intent ? "Retry same request" : "Generate report"}
             <ArrowRight size={15} />

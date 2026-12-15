@@ -14,7 +14,7 @@ import System from "../../src/pages/System";
 import type { ComponentName, SystemStatus } from "../../src/types/api";
 const at = "2026-12-15T10:20:30Z";
 const healthyDetails: Record<ComponentName, object> = {
-  nginx: { routes_to_api: true },
+  nginx: { routes_to_api: true, routes_to_frontend: true },
   "api-1": { alive: true, ready: true },
   "api-2": { alive: true, ready: true },
   rabbitmq: {
@@ -75,6 +75,7 @@ describe("monitoring snapshots", () => {
     );
     expect(monitoringSummary(status).heading).toBe("All systems operational");
     expect(row(status, "Nginx").checkedAt).toBe(at);
+    expect(row(status, "Nginx").detail).toBe("Routes to the API and frontend");
   });
   it("degraded: explains what is wrong in plain English", () => {
     const status = parseSystemStatus(
@@ -149,7 +150,9 @@ describe("monitoring snapshots", () => {
       from: "up",
       to: "down",
     }));
-    const changes = recentChanges(parseSystemStatus(snapshot("up", {}, events)));
+    const changes = recentChanges(
+      parseSystemStatus(snapshot("up", {}, events)),
+    );
     expect(changes).toHaveLength(10);
     expect(changes[0].time).toBe("2026-12-15 10:00:11 UTC");
   });

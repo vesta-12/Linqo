@@ -102,7 +102,11 @@ function facts(id: ComponentName, d: ComponentDetails) {
   switch (id) {
     case "nginx":
       if (d.routes_to_api === undefined) return "";
-      return d.routes_to_api ? "Routes to the API" : "Cannot route to the API";
+      if (!d.routes_to_api) return "Cannot route to the API";
+      if (d.routes_to_frontend === undefined) return "Routes to the API";
+      return d.routes_to_frontend
+        ? "Routes to the API and frontend"
+        : "Routes to the API, cannot route to the frontend";
     case "api-1":
     case "api-2":
     case "report-generator":
