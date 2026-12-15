@@ -11,10 +11,12 @@ from worker.events import InvalidEvent, UUID4, matches
 from .handler import parse, render, MAX_BODY
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+# Shared: a new session reloads the S3 model files and blocks the event loop.
+session = get_session()
 
 
 def storage():
-    return get_session().create_client('s3', endpoint_url=os.environ['S3_ENDPOINT'], region_name=os.environ.get('S3_REGION','us-east-1'), aws_access_key_id=os.environ['S3_WRITER_ACCESS_KEY'], aws_secret_access_key=os.environ['S3_WRITER_SECRET_KEY'], config=Config(connect_timeout=2,read_timeout=3,retries={'total_max_attempts':1},s3={'addressing_style':'path'},proxies={}))
+    return session.create_client('s3', endpoint_url=os.environ['S3_ENDPOINT'], region_name=os.environ.get('S3_REGION','us-east-1'), aws_access_key_id=os.environ['S3_WRITER_ACCESS_KEY'], aws_secret_access_key=os.environ['S3_WRITER_SECRET_KEY'], config=Config(connect_timeout=2,read_timeout=3,retries={'total_max_attempts':1},s3={'addressing_style':'path'},proxies={}))
 
 
 def failure(job, code, retryable, status):

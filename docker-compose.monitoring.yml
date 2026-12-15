@@ -1,0 +1,43 @@
+# Independent monitoring service; append to the base/API/storage/worker/report overlays.
+services:
+  mongo-init:
+    environment:
+      MONGO_MONITOR_PASSWORD: ${MONGO_MONITOR_PASSWORD:?Generate .env.storage}
+  monitoring:
+    image: linqo-monitoring:local
+    build:
+      context: .
+      dockerfile: services/monitoring/Dockerfile
+    environment:
+      NGINX_URL: http://nginx:8080
+      API_1_URL: http://api-1:8000
+      API_2_URL: http://api-2:8000
+      WORKER_URL: http://worker:8001
+      FUNCTION_URL: http://report-generator:8080
+      RABBITMQ_URL: ${RABBITMQ_URL:?Generate .env.storage}
+      MONGODB_MONITOR_URI: ${MONGODB_MONITOR_URI:?Generate .env.storage}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-linqo}
+      MONGODB_MEMBERS: mongo1:27017,mongo2:27017,mongo3:27017
+      S3_ENDPOINT: ${S3_ENDPOINT:-http://minio:9000}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Generate .env.storage}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Generate .env.storage}
+      REPORT_BUCKET: ${REPORT_BUCKET:-linqo-reports}
+    networks: [linqo_internal]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 192m
+    restart: unless-stopped
+    # Only the one-shot initialisers; the observed services must not gate the observer.
+    depends_on:
+      mongo-init: {condition: service_completed_successfully}
+      minio-init: {condition: service_completed_successfully}
+      rabbitmq-topology: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

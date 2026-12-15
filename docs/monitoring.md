@@ -1,0 +1,54 @@
+# Monitoring
+
+`services/monitoring` checks every component directly, every 5 seconds, and does not rely on what the API reports. The System page reads it through nginx at `/api/v1/status`. The full response is defined in [api/monitoring.yaml](../api/monitoring.yaml).
+
+## What is checked
+
+| Component | Check | Degraded when | Down when |
+|---|---|---|---|
+| nginx | Its own health page, then a request through it to an API | It answers but cannot reach an API | It does not answer |
+| api-1, api-2 | `/healthz` and `/readyz` of each instance, not through nginx | Alive but not ready | No valid liveness answer |
+| rabbitmq | Publishes a message to the probe queue and reads it back; reads queue lengths | Queue lengths cannot be read | The round trip fails |
+| mongodb | Majority write of one document; role of each member | The write works but a member is missing | The write fails |
+| worker | `/healthz` and `/readyz`: both queue consumers and MongoDB | Alive but a check fails | It does not answer |
+| report-generator | `/healthz` and `/readyz` | Alive but cannot reach MinIO | It does not answer |
+| minio | Access to the report bucket with the read-only account | The bucket is refused | It does not answer |
+
+Overall status is `down` when nginx, MongoDB, RabbitMQ or both APIs are down, `up` when everything is up, and `degraded` otherwise.
+
+## Design decisions
+
+- **One loop per component.** A hanging check delays only itself. Each check has 1 second.
+- **Old data is not shown as healthy.** After 15 seconds without a new result the component becomes `unknown`.
+- **Monitoring survives what it observes.** `/healthz` touches no dependency, and the status page keeps answering 200 during an outage.
+- **Minimal rights.** The MongoDB account can only find, insert and update in `monitor_probes`. Business queues are never read, only their length.
+- **No raw errors.** Responses contain fixed error codes, never exception text or addresses.
+- **The worker answers from its consumer loop.** If that loop blocks, the health check stops answering too.
+
+## Recent changes
+
+Status changes, replica set member roles and primary changes are kept in memory, the last 200, and written to the log as JSON:
+
+```sh
+docker logs linqo-monitoring-1
+```
+
+Times have the precision of the polling interval: a change is seen up to about 5 seconds after it happens, and a failure shorter than that can be missed. History is lost when the service restarts.
+
+## Settings
+
+`POLL_INTERVAL_SECONDS` (5), `PROBE_TIMEOUT_SECONDS` (1) and `STALE_AFTER_SECONDS` (15) are read from the container environment. Required addresses and credentials are in `docker-compose.monitoring.yml`.
+
+## Limits
+
+- It runs on the same machine as everything else, so it cannot report the loss of that machine.
+- If nginx is down, the System page is unreachable. The monitoring log still records the failure.
+- It shows state and does not send alerts.
+
+## Tests
+
+```sh
+python -m pytest tests/monitoring tests/worker tests/infrastructure
+```
+
+AI assistance: the service, its tests and this document were written with Claude under Student C's direction.

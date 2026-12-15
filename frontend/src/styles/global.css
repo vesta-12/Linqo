@@ -985,6 +985,19 @@ main {
 .status-failed i {
   background: #b76b61;
 }
+.status-degraded {
+  background: #fbf9f3;
+  color: #8a7440;
+  border-color: #e9e2cf;
+  border-style: dashed;
+}
+.status-degraded i {
+  background: transparent;
+  border: 1.5px solid #a38c4f;
+  box-sizing: border-box;
+  height: 7px;
+  width: 7px;
+}
 .status-processing i {
   animation: pulse 1.4s infinite;
 }
@@ -1129,6 +1142,45 @@ main {
   font-size: 10px;
   color: #73737c;
   margin-top: 4px;
+}
+.system-changes {
+  margin-top: 22px;
+}
+.system-changes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.system-changes li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 13px;
+  padding: 12px 22px;
+  border-bottom: 1px solid #eeeef1;
+  font-size: 12px;
+}
+.system-changes li:last-child {
+  border-bottom: 0;
+}
+.system-changes li strong {
+  font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.system-changes time,
+.system-changes-empty {
+  font-size: 10px;
+  color: #73737c;
+}
+.system-changes time {
+  white-space: nowrap;
+}
+.system-changes-empty {
+  padding: 16px 22px;
+}
+.system-row time {
+  font-variant-numeric: tabular-nums;
 }
 .system-notice {
   margin-top: 22px;
@@ -1498,6 +1550,10 @@ main {
     width: 30px;
     height: 30px;
     flex-shrink: 0;
+  }
+  .system-changes li {
+    flex-direction: column;
+    gap: 4px;
   }
   .system-summary h2 {
     font-size: 17px;

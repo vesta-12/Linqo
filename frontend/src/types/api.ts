@@ -44,3 +44,40 @@ export type Readiness = {
   >;
   served_by: string;
 };
+export type ComponentState = "up" | "degraded" | "down" | "unknown";
+export type ComponentName =
+  | "nginx"
+  | "api-1"
+  | "api-2"
+  | "rabbitmq"
+  | "mongodb"
+  | "worker"
+  | "report-generator"
+  | "minio";
+export type ComponentDetails = Record<
+  string,
+  string | number | boolean | null
+>;
+export type MonitoredComponent = {
+  name: ComponentName;
+  status: ComponentState;
+  checked_at: string | null;
+  duration_ms: number | null;
+  error: string | null;
+  details: ComponentDetails;
+};
+export type MonitoringEvent = {
+  at: string;
+  type: "status_changed" | "primary_changed";
+  component: string;
+  from: string | null;
+  to: string | null;
+};
+export type SystemStatus = {
+  status: ComponentState;
+  generated_at: string;
+  poll_interval_seconds: number;
+  stale_after_seconds: number;
+  components: MonitoredComponent[];
+  events: MonitoringEvent[];
+};

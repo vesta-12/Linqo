@@ -1,0 +1,97 @@
+openapi: 3.1.0
+info:
+  title: Linqo monitoring
+  version: 1.0.0
+  description: >
+    Independent observations of every Linqo component, owned by Student C.
+    nginx publishes only /api/v1/status. Both probes stay on the private network.
+paths:
+  /healthz:
+    get:
+      summary: Process liveness; never depends on an observed component.
+      responses:
+        "200":
+          description: The process can answer.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status]
+                properties: {status: {const: alive}}
+  /readyz:
+    get:
+      summary: Whether every component has a fresh observation, healthy or not.
+      responses:
+        "200": {description: All observations are fresh, content: {application/json: {schema: {$ref: "#/components/schemas/Readiness"}}}}
+        "503": {description: At least one observation is missing or stale, content: {application/json: {schema: {$ref: "#/components/schemas/Readiness"}}}}
+  /api/v1/status:
+    get:
+      summary: Latest observation of every component and recent changes.
+      description: Always 200 while the monitoring process runs, including during an outage.
+      responses:
+        "200": {description: Current snapshot, content: {application/json: {schema: {$ref: "#/components/schemas/SystemStatus"}}}}
+components:
+  schemas:
+    State:
+      description: >
+        up: every check passed. degraded: the component works but a check failed.
+        down: the component does not work. unknown: no observation yet, or it is
+        older than stale_after_seconds.
+      enum: [up, degraded, down, unknown]
+    Readiness:
+      type: object
+      additionalProperties: false
+      required: [status, missing]
+      properties:
+        status: {enum: [ready, not_ready]}
+        missing: {type: array, items: {type: string}, description: Components without a fresh observation.}
+    Component:
+      type: object
+      additionalProperties: false
+      required: [name, status, checked_at, duration_ms, error, details]
+      properties:
+        name: {enum: [nginx, api-1, api-2, rabbitmq, mongodb, worker, report-generator, minio]}
+        status: {$ref: "#/components/schemas/State"}
+        checked_at: {type: [string, "null"], format: date-time, description: UTC time of the last finished check.}
+        duration_ms: {type: [integer, "null"], minimum: 0}
+        error:
+          description: Fixed code for the first failed check. Raw error text is never exposed.
+          enum: [null, timeout, unreachable, not_ready, invalid_response, check_failed, stale]
+        details:
+          type: object
+          additionalProperties: {type: [string, integer, boolean, "null"]}
+          description: >
+            Flat facts. nginx: routes_to_api (boolean).
+            api-1 and api-2: alive, ready (boolean).
+            rabbitmq: round_trip (boolean), clicks_queued, reports_queued, dead_letters (integer or null).
+            mongodb: primary (string or null), majority_write (boolean), mongo1, mongo2, mongo3
+            (primary, secondary, other or unreachable).
+            worker: alive, clicks_consumer, reports_consumer, mongodb (boolean).
+            report-generator: alive, ready (boolean). minio: bucket_access (boolean).
+            Missing keys mean the value was not observed.
+    Event:
+      type: object
+      additionalProperties: false
+      required: [at, type, component, from, to]
+      properties:
+        at: {type: string, format: date-time}
+        type: {enum: [status_changed, primary_changed]}
+        component: {type: string, description: "Component name, or mongodb/mongo1 for one replica set member."}
+        from: {type: [string, "null"]}
+        to: {type: [string, "null"]}
+    SystemStatus:
+      type: object
+      additionalProperties: false
+      required: [status, generated_at, poll_interval_seconds, stale_after_seconds, components, events]
+      properties:
+        status:
+          $ref: "#/components/schemas/State"
+          description: >
+            unknown if every component is unknown; down if nginx, mongodb, rabbitmq
+            or both APIs are down; up if every component is up; otherwise degraded.
+        generated_at: {type: string, format: date-time}
+        poll_interval_seconds: {type: number}
+        stale_after_seconds: {type: number}
+        components: {type: array, minItems: 8, maxItems: 8, items: {$ref: "#/components/schemas/Component"}}
+        events: {type: array, maxItems: 50, items: {$ref: "#/components/schemas/Event"}, description: Newest first. Kept in memory and lost on restart.}

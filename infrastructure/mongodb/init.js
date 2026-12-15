@@ -29,8 +29,22 @@ for (const [name,pwd] of [['linqo_api',e.MONGO_API_PASSWORD],['linqo_worker',e.M
   if (!existing) db.createUser({user:name,pwd,roles:[{role:'readWrite',db:db.getName()}]}, {w:'majority',wtimeout:5000});
   else if (!existing.roles.some(r=>r.role==='readWrite' && r.db===db.getName())) throw new Error('Existing application role differs');
 }
-for (const name of ['links','link_totals','daily_counts','processed_clicks','report_jobs','api_probes']) {
+for (const name of ['links','link_totals','daily_counts','processed_clicks','report_jobs','api_probes','monitor_probes']) {
   if (!db.getCollectionNames().includes(name)) db.createCollection(name,{collation:{locale:'simple'},writeConcern:{w:'majority',wtimeout:5000}});
 }
 db.daily_counts.createIndex({code:1,date:1},{unique:true,collation:{locale:'simple'},writeConcern:{w:'majority',wtimeout:5000}});
+// The monitoring user is optional: stacks without monitoring never pass its password.
+if (e.MONGO_MONITOR_PASSWORD) {
+  const wc = {w:'majority',wtimeout:5000};
+  const probeRole = {
+    privileges: [{resource:{db:db.getName(),collection:'monitor_probes'},actions:['find','insert','update']}],
+    roles: []
+  };
+  if (!db.getRole('linqo_monitor_probe')) db.createRole({role:'linqo_monitor_probe',...probeRole}, wc);
+  else db.updateRole('linqo_monitor_probe', probeRole, wc);
+  const probeRoles = [{role:'linqo_monitor_probe',db:db.getName()}];
+  const monitor = db.getUser('linqo_monitor');
+  if (!monitor) db.createUser({user:'linqo_monitor',pwd:e.MONGO_MONITOR_PASSWORD,roles:probeRoles}, wc);
+  else if (JSON.stringify(monitor.roles) !== JSON.stringify(probeRoles)) db.updateUser('linqo_monitor', {roles:probeRoles}, wc);
+}
 print('Replica topology and storage schema ready');

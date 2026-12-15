@@ -26,6 +26,8 @@ test("journey real create, list, copy, details, analytics, reports, CSV and syst
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
+    // Without monitoring, /api/v1/status fails by design and Chromium logs it.
+    if (m.location().url.endsWith("/api/v1/status")) return;
     if (m.type() === "error") errors.push(m.text());
   });
   await page.goto("/links");

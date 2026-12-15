@@ -118,11 +118,11 @@ jobs:
           if-no-files-found: ignore
 
   full-stack:
-    name: Full stack, worker and report function
+    name: Full stack, worker, report function and monitoring
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      COMPOSE: bash scripts/report_compose.sh -p linqo-ci -f docker-compose.frontend.yml
+      COMPOSE: bash scripts/full_compose.sh -p linqo-ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
@@ -134,8 +134,8 @@ jobs:
           python scripts/init_local_env.py
           python scripts/init_storage_env.py
       - name: Start the whole system from scratch
-        run: $COMPOSE up -d --build worker nginx
-      - name: Link to clicks to CSV through the public entry point
+        run: $COMPOSE up -d --build
+      - name: Link, clicks, CSV and monitoring through the public entry point
         run: python tests/e2e/check_stack.py http://localhost:8080
       - name: Storage checks
         run: $COMPOSE run --rm --no-deps storage-check
@@ -183,11 +183,12 @@ jobs:
           docker build -t "linqo-api:$GITHUB_SHA" services/api
           docker build -t "linqo-worker:$GITHUB_SHA" -f services/worker/Dockerfile .
           docker build -t "linqo-report-generator:$GITHUB_SHA" -f services/report_generator/Dockerfile .
+          docker build -t "linqo-monitoring:$GITHUB_SHA" -f services/monitoring/Dockerfile .
           docker build -t "linqo-frontend:$GITHUB_SHA" frontend
       - name: Export images
         run: |
           set -o pipefail
-          docker save "linqo-api:$GITHUB_SHA" "linqo-worker:$GITHUB_SHA" "linqo-report-generator:$GITHUB_SHA" "linqo-frontend:$GITHUB_SHA" | gzip > linqo-images.tar.gz
+          docker save "linqo-api:$GITHUB_SHA" "linqo-worker:$GITHUB_SHA" "linqo-report-generator:$GITHUB_SHA" "linqo-monitoring:$GITHUB_SHA" "linqo-frontend:$GITHUB_SHA" | gzip > linqo-images.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linqo-images-${{ github.sha }}

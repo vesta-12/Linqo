@@ -8,9 +8,9 @@ Workflow: [.github/workflows/ci.yml](../.github/workflows/ci.yml). It runs on ev
 | Frontend typecheck, unit tests and build | `npm ci`, `npm test`, `npm run build` |
 | API integration and infrastructure | pytest integration cases, container checks, infrastructure checks |
 | Browser tests | `scripts/verify_frontend.py` with Playwright Chromium and seeded fixtures |
-| Full stack, worker and report function | Starts every service with the three-node replica set, runs `tests/e2e/check_stack.py`, then the storage, worker and generator checks |
+| Full stack, worker, report function and monitoring | Starts every service with the three-node replica set, runs `tests/e2e/check_stack.py`, then the storage, worker and generator checks |
 | All tests passed | Fails unless all five jobs above succeeded |
-| Package images | On push only, after **All tests passed**: builds the four images and keeps them as a workflow artifact for 7 days |
+| Package images | On push only, after **All tests passed**: builds the five images and keeps them as a workflow artifact for 7 days |
 
 Images are not published to a registry.
 

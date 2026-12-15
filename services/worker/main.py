@@ -10,6 +10,7 @@ from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 from .clicks import ClickStore, Retryable
 from .events import Conflict, InvalidEvent, validate_click, UUID4, matches
+from .health import ConsumerFlag, HealthServer, HealthState, MongoProbe
 
 QUEUE = 'linqo.clicks.v1'
 DEAD = 'linqo.dead.v1'
@@ -49,7 +50,9 @@ async def handle(message, store, dead):
     await message.ack()
     log('quarantined',event_id,reason=reason,attempt=attempts)
 
-async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, logger=log):
+async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, logger=log, flag=None):
+    if flag is None:
+        flag = ConsumerFlag()
     delay = 1
     while not stop.is_set():
         connection = None
@@ -62,6 +65,7 @@ async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, lo
             logger('connected')
             delay = 1
             async with queue.iterator() as iterator:
+                flag.set_up(connection)
                 while not stop.is_set():
                     incoming = asyncio.create_task(iterator.__anext__())
                     stopping = asyncio.create_task(stop.wait())
@@ -78,6 +82,7 @@ async def consume(store, stop, queue_name=QUEUE, prefetch=10, handler=handle, lo
         except Exception as exc:
             logger('connection_or_delivery_failure',error_type=type(exc).__name__)
         finally:
+            flag.set_down()
             if connection is not None:
                 try:
                     await asyncio.wait_for(connection.close(),timeout=5)
@@ -98,13 +103,18 @@ async def main():
     with MongoClient(os.environ['MONGODB_WORKER_URI'],timeoutMS=15000) as client:
         database = os.environ.get('MONGODB_DATABASE','linqo')
         clicks = ClickStore(client,database)
-        if not os.environ.get('REPORT_FUNCTION_URL'):
-            await consume(clicks,stop)
-        else:
-            from .report_store import ReportStore
-            from .report_consumer import handle_report, reconcile, log as report_log, QUEUE as report_queue
-            reports = ReportStore(client,database)
-            await asyncio.gather(consume(clicks,stop), consume(reports,stop,report_queue,1,handle_report,report_log), reconcile(reports,stop))
+        health = HealthState()
+        server = await HealthServer(health,MongoProbe(client)).start()
+        try:
+            if not os.environ.get('REPORT_FUNCTION_URL'):
+                await consume(clicks,stop,flag=health.clicks)
+            else:
+                from .report_store import ReportStore
+                from .report_consumer import handle_report, reconcile, log as report_log, QUEUE as report_queue
+                reports = ReportStore(client,database)
+                await asyncio.gather(consume(clicks,stop,flag=health.clicks), consume(reports,stop,report_queue,1,handle_report,report_log,flag=health.reports), reconcile(reports,stop))
+        finally:
+            await server.aclose()
 
 if __name__ == '__main__':
     asyncio.run(main())

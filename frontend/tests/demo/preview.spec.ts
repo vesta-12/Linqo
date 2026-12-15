@@ -15,6 +15,8 @@ test.beforeEach(async ({ page }) => {
   errors.set(page, list);
   page.on("pageerror", (e) => list.push(e.message));
   page.on("console", (m) => {
+    // Without monitoring, /api/v1/status fails by design and Chromium logs it.
+    if (m.location().url.endsWith("/api/v1/status")) return;
     if (m.type() === "error") list.push(m.text());
   });
 });

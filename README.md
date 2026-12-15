@@ -10,6 +10,7 @@ Linqo creates short links, counts clicks asynchronously and generates CSV report
 
 - **Clicks:** nginx → one of two FastAPI instances → RabbitMQ → worker → three-node MongoDB replica set.
 - **Reports:** API → RabbitMQ → worker → report function → CSV in MinIO → download through the API.
+- **Monitoring:** a separate service checks every component directly and reports to the System page.
 
 The frontend is a React application served through the same nginx entry point. See the [architecture](docs/architecture.md) for diagrams, consistency choices and trade-offs.
 
@@ -17,7 +18,7 @@ The frontend is a React application served through the same nginx entry point. S
 
 You need Docker with Compose, about 4 GB of free Docker memory and Python 3. On Windows, run the commands in Git Bash.
 
-Generate local credentials once. Both files are ignored by Git:
+Generate local credentials. Both files are ignored by Git, and running the scripts again keeps existing values:
 
 ```sh
 python scripts/init_local_env.py
@@ -27,10 +28,10 @@ python scripts/init_storage_env.py
 Start everything:
 
 ```sh
-bash scripts/report_compose.sh -f docker-compose.frontend.yml up -d --build worker nginx
+bash scripts/full_compose.sh up -d --build
 ```
 
-Open http://localhost:8080. To check the full path from a link to a CSV:
+Open http://localhost:8080. To check the full path from a link to a CSV, and that monitoring sees every component up:
 
 ```sh
 python tests/e2e/check_stack.py http://localhost:8080
@@ -39,7 +40,7 @@ python tests/e2e/check_stack.py http://localhost:8080
 Stop the system and keep its data:
 
 ```sh
-bash scripts/report_compose.sh -f docker-compose.frontend.yml down
+bash scripts/full_compose.sh down
 ```
 
 `docker compose up` without these files starts only RabbitMQ. To explore the interface with sample data and no worker, use the [demo preview](docs/demo_preview.md).
@@ -65,7 +66,7 @@ GitHub Actions is configured to run unit, integration, browser and full-stack te
 | Frontend | Implemented |
 | Worker, MongoDB replica set, MinIO, report function | Implemented |
 | CI workflow | Written and checked locally; not yet run on GitHub |
-| Independent monitoring service | Not implemented |
+| Independent monitoring service | Implemented |
 | Final team failure experiments and timeline | Not done |
 | Integration log entries and presentation | Not done |
 
@@ -83,6 +84,7 @@ GitHub Actions is configured to run unit, integration, browser and full-stack te
 - [OpenAPI contract](api/openapi.yaml) and [message and function contract](api/messages.md)
 - [Frontend](docs/frontend.md)
 - [Worker, storage and report function](docs/worker_storage_serverless.md)
+- [Monitoring](docs/monitoring.md) and its [contract](api/monitoring.yaml)
 - [Continuous integration](docs/ci.md)
 - [Team contract](docs/team_contract.md), [tasks](docs/tasks.md) and [integration log](docs/integration_log.md)
 - [Test and experiment evidence](logs/)

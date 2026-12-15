@@ -1,4 +1,4 @@
-"""Exercise a running full stack: link -> clicks -> analytics -> report -> CSV."""
+"""Exercise a running full stack: link -> clicks -> analytics -> report -> CSV -> monitoring."""
 import csv
 import io
 import json
@@ -84,6 +84,11 @@ def main():
     expect(status, 200, 'CSV download')
     rows = list(csv.DictReader(io.StringIO(body.decode())))
     expect(sum(int(row['clicks']) for row in rows), CLICKS, 'CSV contains every click')
+
+    def all_up():
+        status, body = call(f'{base}/api/v1/status')
+        return True if status == 200 and json.loads(body)['status'] == 'up' else None
+    expect(wait_for(all_up, 'monitoring'), True, 'monitoring sees every component up')
 
 
 if __name__ == '__main__':
