@@ -1,4 +1,4 @@
-# Student B storage overlay. Use with docker-compose.yml and docker-compose.api.yml.
+# Student B storage overlay. Use with docker-compose.broker.yml and docker-compose.api.yml.
 x-mongo: &mongo
   image: mongo:8.0.40-noble@sha256:0383db8ebb6859be8b9e6bcfebb36b1e312cdcc12253fe2f66113d150d7dee00
   entrypoint: [bash, /storage/start.sh]

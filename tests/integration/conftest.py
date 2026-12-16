@@ -67,7 +67,7 @@ class Stack:
         for key in values:
             self.environment.pop(key, None)
         self.compose = ['docker', 'compose', '--env-file', str(self.env_file), '-p', self.project,
-                        '-f', 'docker-compose.yml', '-f', 'docker-compose.api.yml',
+                        '-f', 'docker-compose.broker.yml', '-f', 'docker-compose.api.yml',
                         '-f', 'docker-compose.integration.yml', '-f', 'docker-compose.reports-test.yml']
         if frontend:
             self.compose += ['-f', 'docker-compose.frontend.yml']

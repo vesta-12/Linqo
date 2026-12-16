@@ -122,7 +122,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      COMPOSE: bash scripts/full_compose.sh -p linqo-ci
+      COMPOSE: docker compose -p linqo-ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
@@ -134,7 +134,7 @@ jobs:
           python scripts/init_local_env.py
           python scripts/init_storage_env.py
       - name: Start the whole system from scratch
-        run: $COMPOSE up -d --build
+        run: $COMPOSE up -d
       - name: Link, clicks, CSV and monitoring through the public entry point
         run: python tests/e2e/check_stack.py http://localhost:8080
       - name: Storage checks
@@ -145,11 +145,10 @@ jobs:
         run: $COMPOSE run --rm --no-deps --entrypoint python worker-check /checks/check_reports.py
       - name: Report function checks
         run: $COMPOSE run --rm --no-deps generator-check
-      - name: Show service state and logs
+      - name: Show service state without raw dependency logs
         if: failure()
         run: |
           $COMPOSE ps -a
-          $COMPOSE logs --no-color --tail=100
       - name: Stop and remove the stack
         if: always()
         run: $COMPOSE down -v

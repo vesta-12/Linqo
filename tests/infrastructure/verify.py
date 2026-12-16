@@ -42,7 +42,7 @@ class Verification:
                         RABBITMQ_DEFAULT_PASS=password, RABBITMQ_DEFAULT_VHOST=self.vhost,
                         RABBITMQ_MANAGEMENT_PORT="0")
         self.base = ["docker", "compose", "--project-name", project,
-                     "--env-file", str(env_path), "-f", "docker-compose.yml"]
+                     "--env-file", str(env_path), "-f", "docker-compose.broker.yml"]
         self.overlay = [*self.base, "-f", "docker-compose.smoke.yml"]
         self.result = {"schema_version": "1.0", "phase": "Part B.0",
                        "started_at": datetime.now(timezone.utc).isoformat(),
