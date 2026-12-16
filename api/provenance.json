@@ -5,5 +5,8 @@
     "messages.md": "2084af41088428534af187242298f9983a6560a9cd0a532995feb1122044ded6"
   },
   "strategy": "Exact source import; additive API extension in a separate subsequent commit. Contract PR and original history unchanged.",
-  "formal_extension_review": "Pending; user authorizes B.5 implementation."
+  "formal_extension_review": "Pending for API 1.1.0 and message revision 1.1.",
+  "message_revision": "1.1",
+  "wire_version": "1.0",
+  "reason": "Document integrated retry and reconciliation behavior from e368448. Keep the original schema and examples."
 }

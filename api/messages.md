@@ -1,7 +1,8 @@
 # Message and function contracts
 
-Contract version: **1.0**. Status: **PROPOSED; agreement pending from all three students**.
-Public API version: **1.0.0**, [OpenAPI](openapi.yaml). Student A owns broker topology and producers; Student B owns consumers, persistence and the function. Both must review interface changes; Student C reviews observability and integration checks. All three must agree before dependent code.
+Contract revision **1.1** (2026-12-16), pending team review. Wire schema and CSV remain **1.0**.
+Revision 1.0 assigned three attempts to both consumers. Integration commit e368448 extended report retries to survive longer dependency outages. This correction records the existing behavior. It changes retry timing expectations only, with no new queue, field, event version or client migration.
+Public API version: **1.1.0**, [OpenAPI](openapi.yaml). Student A owns broker topology and producers; Student B owns consumers, persistence and the function. Both must review interface changes; Student C reviews observability and integration checks. All three must agree before dependent code.
 
 ## Transport and topology
 
@@ -42,9 +43,16 @@ Validate that the link exists; an unknown code is quarantined rather than creati
 
 ## Delivery, retries and dead letters
 
-Delivery is **at least once**, with idempotent business effects where specified; exactly-once delivery is not claimed. Manual acknowledgments only. Proposed prefetch: 10 clicks and 1 report per consumer; never block the AMQP heartbeat during processing.
+Delivery is **at least once**, with idempotent business effects where specified; exactly-once delivery is not claimed. Manual acknowledgments only. Prefetch: 10 clicks and 1 report per consumer; never block the AMQP heartbeat during processing.
 
-For a transient processing failure, leave the original delivery unacknowledged and retry at most three processing attempts per delivery, with one-second and two-second delays between attempts. A worker restart can cause additional deliveries; this is not a global retry cap. Report attempts and lease history are recorded durably. No unbounded `nack(requeue=true)` hot loop.
+| Consumer | Maximum processing attempts | Delays in seconds | Scope |
+|---|---:|---|---|
+| Click | 3 | 1, 2 | One delivery while a writable primary exists |
+| Report | 6 | 1, 5, 15, 30, 60 | One acquired lease on a delivery |
+
+The first attempt is included. Neither budget caps the lifetime of a logical job. Driver transaction retries are internal. For a click storage error without a writable primary the consumer closes the connection without ACK or DLQ and backs off from one second to at most 15 seconds. A redelivery can start a new budget.
+
+A report has up to 111 seconds of scheduled waits plus operation time. A socket timeout (15 s), invocation deadline (20 s), object check deadline (10 s), non-422 transport failures, invalid success responses and byte mismatches are retryable. Permanent snapshot or invocation validation errors (including HTTP 422) record REPORT_PROCESSING_FAILED and ACK after the durable failure, without DLQ. Lease loss aborts the stale attempt without ACK. Other transient failures exhaust to REPORT_RETRY_EXHAUSTED and require confirmed quarantine. A terminal duplicate of this last class repeats the transfer to cover a crash before confirm or ACK. A duplicate of any other durable terminal result simply ACKs. The cumulative processing_attempts field counts recorded attempts across claims, not guaranteed external calls. A failed attempt to save terminal state leaves the delivery unacknowledged.
 
 For invalid/unsupported messages, conflicting identities or exhausted attempts, explicitly republish the original message to `linqo.dead.v1`, with persistent delivery, mandatory routing, publisher confirmation and sanitized failure metadata in headers (`linqo_reason`, `linqo_attempts`, `linqo_failed_at`, `linqo_original_routing_key`). **Only after that confirm** may the original delivery be acknowledged as quarantined. This is a confirmed dead-letter transfer, not reliance on classic-queue automatic DLX forwarding. A crash between transfer and acknowledgment can duplicate the dead letter; use event_id for investigation. If the dead-letter transfer is unavailable, retain the original unacknowledged and reconnect/back off; do not discard it.
 
@@ -58,9 +66,9 @@ Unknown versions, event types, extra fields, invalid UUIDs/codes and malformed/o
 
 The API saves a new `pending` job and its original event with majority durability before publication. It then confirms broker publication and records acceptance durably without resetting an advanced lifecycle state. Only then return 202. If any stage is uncertain, return 503; a job may still exist or finish. Client retries must reuse the key. Replays of durably accepted jobs return the same acceptance receipt with current `served_by`; the status endpoint is authoritative even for completed/failed jobs.
 
-Worker reconciliation runs at startup and every ten seconds. Republish pending jobs older than 30 seconds with their original event_id/job_id and envelope, using confirmations. Concurrent reconciliations and already queued duplicates are safe because processing is fenced. Reconciliation repairs DB-before-publish gaps; it does not make MongoDB and RabbitMQ atomic. API key retries also recover the same job rather than creating another.
+Worker reconciliation runs at startup and waits ten seconds between passes. Recover up to 100 expired leases, then select up to 100 oldest pending jobs at least 30 seconds old. Republish the original envelope with confirmation. After confirm, mark republished_at only on a still-pending job, throttling subsequent scans for five minutes. Lease recovery clears the throttle. A failed marker write can produce another delivery. Reconciliation may leave accepted_at null, so a later same-key API retry may publish the same event again. Concurrent reconciliations and already queued duplicates are safe because processing is fenced. Reconciliation repairs DB-before-publish gaps; it does not make MongoDB and RabbitMQ atomic. API key retries also recover the same job rather than creating another.
 
-Lifecycle: `pending -> processing -> completed | failed`. A worker atomically claims a job using a 60-second renewable lease and unique fencing token. Renew every 20 seconds; the function call deadline is 20 seconds. Concurrent duplicate deliveries do not execute the same active job: defer them unacknowledged until a durable terminal result or a valid new claim. Completed/failed duplicate jobs are durable no-ops. An expired `processing` lease can be reset to `pending` by compare-and-set reconciliation, invalidating the old token. Preserve the original snapshot and retry the same job. All progress/completion updates require the current fencing token.
+Lifecycle: `pending -> processing -> completed | failed`. A worker atomically claims a job using a 60-second renewable lease and unique fencing token. Renew every 20 seconds, retrying transient database errors after two seconds; the function call deadline is 20 seconds. Concurrent duplicate deliveries do not execute the same active job: defer them unacknowledged until a durable terminal result or a valid new claim. Terminal jobs do not repeat business processing. The exhausted DLQ exception above still applies. An expired `processing` lease can be reset to `pending` by compare-and-set reconciliation, invalidating the old token. Preserve the original snapshot and retry the same job. All progress/completion updates require the current fencing token.
 
 Before invoking the function, persist one immutable snapshot and its hash in MongoDB. Lease recovery must reuse that snapshot. The function only writes deterministic bytes from this snapshot to `reports/{job_id}.csv`, so an old in-flight invocation cannot overwrite a newer different snapshot. A completion update occurs only after validating the function response, expected key, snapshot hash, checksum and object availability, with majority durability. A crash after object creation but before status save is retried safely. An object may temporarily exist while the job is processing; downloads remain gated by completed state. No cross-store transaction is claimed.
 
