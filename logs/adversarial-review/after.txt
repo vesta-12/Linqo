@@ -6,8 +6,8 @@ PASS monitoring sees every component up
 Ran 9 tests in 0.574s
 
 OK
- Container linqo-j-worker-check-run-d7f937a7e0e2 Creating 
- Container linqo-j-worker-check-run-d7f937a7e0e2 Created 
+ Container linqo-j-worker-check-run-d7f937a7e0e2 Creating
+ Container linqo-j-worker-check-run-d7f937a7e0e2 Created
 
 ## clicks_outage 21:14:31
   confirmed 8 dead before 29
@@ -93,4 +93,3 @@ failures during the experiment (write): {'baseline': {}, 'failure': {'503': 20},
 failures during the experiment (read): {'baseline': {}, 'failure': {'503': 50}, 'after_restart': {}}
 failures during the experiment (click): {'baseline': {}, 'failure': {'503': 20}, 'after_restart': {}}
 PASSED
-

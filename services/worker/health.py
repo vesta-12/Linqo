@@ -189,4 +189,3 @@ class HealthServer:
     async def _send(self, writer, status, payload, extra_headers=()):
         writer.write(encode(status, payload, extra_headers))
         await writer.drain()
-
