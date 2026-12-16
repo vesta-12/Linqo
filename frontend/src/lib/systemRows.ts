@@ -66,6 +66,7 @@ const count = (value: unknown) => (typeof value === "number" ? value : "?");
 function aliveAndReady(d: ComponentDetails) {
   if (d.alive === undefined && d.ready === undefined) return "";
   if (d.alive === false) return "Not responding";
+  if (d.alive !== true || typeof d.ready !== "boolean") return "";
   return d.ready === false ? "Alive, but not ready" : "Alive and ready";
 }
 const members = ["mongo1", "mongo2", "mongo3"];
@@ -89,9 +90,13 @@ function workerFacts(d: ComponentDetails) {
     d.reports_consumer === false && "reports consumer stopped",
     d.mongodb === false && "cannot reach MongoDB",
   ].filter(Boolean);
-  return problems.length
-    ? "Alive, but " + problems.join(", ")
-    : "Alive and consuming clicks and reports";
+  if (problems.length) return "Alive, but " + problems.join(", ");
+  return d.alive === true &&
+    d.clicks_consumer === true &&
+    d.reports_consumer === true &&
+    d.mongodb === true
+    ? "Alive and consuming clicks and reports"
+    : "";
 }
 function rabbitFacts(d: ComponentDetails) {
   if (d.round_trip === undefined && d.clicks_queued === undefined) return "";

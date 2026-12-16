@@ -106,6 +106,18 @@ describe("monitoring snapshots", () => {
     );
     expect(monitoringSummary(status).state).toBe("degraded");
   });
+  it("does not infer consumers or readiness from liveness alone", () => {
+    const partial = {
+      status: "degraded",
+      error: "check_failed",
+      details: { alive: true },
+    };
+    const status = parseSystemStatus(
+      snapshot("degraded", { worker: partial, "api-1": partial }),
+    );
+    expect(row(status, "Analytics Worker").detail).toBe("A check failed");
+    expect(row(status, "API Instance 1").detail).toBe("A check failed");
+  });
   it("outage: errors and missing observations are readable", () => {
     const status = parseSystemStatus(
       snapshot("down", {
