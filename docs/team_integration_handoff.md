@@ -1,4 +1,10 @@
-# Team integration handoff — B.5
+# Team integration handoff
+
+December 16 update. The B and C components below have been integrated in [PR #10](https://github.com/vesta-12/Linqo/pull/10). The candidate uses `docker compose up`, [message revision 1.1](../api/messages.md), [monitoring](monitoring.md) and [CI](ci.md). Use [current instructions](../README.md) and [verification](release_readiness.md) for release work. Contract consent, independent peer reviews and the main protection rule remain separate gates.
+
+## Historical B.5 handoff
+
+The following assignments and future-tense instructions reflect the original handoff only.
 
 Prepared December 10, 2026 by Student A (Sofiya / vesta-12), with Codex assistance. This is a technical handoff, not a meeting/review record or completed B/C task. Original API/message/function source revision (current additive API 1.1.0 is tracked separately): **5a995db64a124a10cfd1d22b7c571d5d1908ae12**. User-confirmed agreement permits implementation; formal reviews/merges remain separate.
 

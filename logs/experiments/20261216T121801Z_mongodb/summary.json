@@ -1,0 +1,299 @@
+{
+  "experiment": "mongodb",
+  "status": "passed",
+  "error": null,
+  "commit": "4deb13e93db2b4b3398e7724a59addfb364b2401",
+  "dirty": true,
+  "started_at_utc": "20261216T121801Z",
+  "base_url": "http://127.0.0.1:18086",
+  "project": "linqo-rc-161226",
+  "commands": [
+    {
+      "command": "git rev-parse HEAD",
+      "count": 1
+    },
+    {
+      "command": "git status --porcelain",
+      "count": 1
+    },
+    {
+      "command": "docker ps --format {{.Names}}",
+      "count": 1
+    },
+    {
+      "command": "docker exec linqo-rc-161226-mongo1-1 mongosh --quiet --eval const h = db.hello(); JSON.stringify({writable: h.isWritablePrimary, secondary: h.secondary, primary: h.primary || null, setVersion: h.setVersion, electionId: h.electionId ? h.electionId.toString() : null})",
+      "count": 14
+    },
+    {
+      "command": "docker exec linqo-rc-161226-mongo2-1 mongosh --quiet --eval const h = db.hello(); JSON.stringify({writable: h.isWritablePrimary, secondary: h.secondary, primary: h.primary || null, setVersion: h.setVersion, electionId: h.electionId ? h.electionId.toString() : null})",
+      "count": 53
+    },
+    {
+      "command": "docker exec linqo-rc-161226-mongo3-1 mongosh --quiet --eval const h = db.hello(); JSON.stringify({writable: h.isWritablePrimary, secondary: h.secondary, primary: h.primary || null, setVersion: h.setVersion, electionId: h.electionId ? h.electionId.toString() : null})",
+      "count": 52
+    },
+    {
+      "command": "docker kill linqo-rc-161226-mongo1-1",
+      "count": 1
+    },
+    {
+      "command": "docker start linqo-rc-161226-mongo1-1",
+      "count": 1
+    }
+  ],
+  "restore_failed": false,
+  "results": {
+    "old_primary": "mongo1",
+    "new_primary": "mongo3",
+    "old_primary_election_id": "7fffffff0000000000000002",
+    "new_primary_election_id": "7fffffff0000000000000003",
+    "new_primary_set_version": 1,
+    "new_primary_first_seen_ms": 11652,
+    "monitoring_first_reported_new_primary_ms": 13014,
+    "monitoring_not_up_ms": 1012,
+    "monitoring_up_again_ms": 55014,
+    "max_clicks_queued": 0,
+    "max_reports_queued": 0,
+    "dead_letters_baseline": 0,
+    "dead_letters_final": 0,
+    "old_primary_rejoined_ms": 45114,
+    "old_primary_role_when_rejoined": "secondary",
+    "final_system_status": "up",
+    "write": {
+      "requests": 136,
+      "failures_by_phase": {
+        "baseline": {},
+        "failure": {
+          "503": 19
+        },
+        "after_restart": {}
+      },
+      "outage": {
+        "failures": 19,
+        "recovered": true,
+        "duration_ms": 10910,
+        "last_success_before_ms": 56,
+        "first_failure_ms": 512,
+        "first_success_after_ms": 10966
+      },
+      "outcomes_from_first_failure_to_recovery": {
+        "503": 19,
+        "201": 2
+      },
+      "requests_spanning_the_kill": []
+    },
+    "read": {
+      "requests": 339,
+      "failures_by_phase": {
+        "baseline": {},
+        "failure": {
+          "503": 49
+        },
+        "after_restart": {}
+      },
+      "outage": {
+        "failures": 49,
+        "recovered": true,
+        "duration_ms": 10916,
+        "last_success_before_ms": 44,
+        "first_failure_ms": 215,
+        "first_success_after_ms": 10960
+      },
+      "outcomes_from_first_failure_to_recovery": {
+        "503": 49,
+        "200": 5
+      },
+      "requests_spanning_the_kill": []
+    },
+    "click": {
+      "requests": 136,
+      "failures_by_phase": {
+        "baseline": {},
+        "failure": {
+          "503": 19
+        },
+        "after_restart": {}
+      },
+      "outage": {
+        "failures": 19,
+        "recovered": true,
+        "duration_ms": 10922,
+        "last_success_before_ms": 71,
+        "first_failure_ms": 513,
+        "first_success_after_ms": 10993
+      },
+      "outcomes_from_first_failure_to_recovery": {
+        "503": 19,
+        "302": 2
+      },
+      "requests_spanning_the_kill": []
+    },
+    "verification": {
+      "acknowledged_links": 117,
+      "unreadable_codes": [],
+      "click_total_stable": true,
+      "clicks": {
+        "acknowledged": 117,
+        "uncertain": 19,
+        "total": 117,
+        "lower": 117,
+        "upper": 136,
+        "within_bounds": true
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "a new primary was elected",
+      "passed": true,
+      "detail": "mongo1 -> mongo3"
+    },
+    {
+      "name": "writes succeeded again",
+      "passed": true,
+      "detail": 10910
+    },
+    {
+      "name": "write outage at most 30 s",
+      "passed": true,
+      "detail": 10910
+    },
+    {
+      "name": "monitoring reported not up within 15 s",
+      "passed": true,
+      "detail": 1012
+    },
+    {
+      "name": "every acknowledged link readable with the right original_url",
+      "passed": true,
+      "detail": "117 checked, unreadable []"
+    },
+    {
+      "name": "click total stable and acknowledged <= total <= acknowledged + uncertain",
+      "passed": true,
+      "detail": {
+        "acknowledged": 117,
+        "uncertain": 19,
+        "total": 117,
+        "lower": 117,
+        "upper": 136,
+        "within_bounds": true
+      }
+    },
+    {
+      "name": "dead_letters did not grow",
+      "passed": true,
+      "detail": "0 -> 0"
+    },
+    {
+      "name": "old primary rejoined as secondary",
+      "passed": true,
+      "detail": "secondary"
+    },
+    {
+      "name": "system up at end",
+      "passed": true,
+      "detail": "up"
+    }
+  ],
+  "key_events": [
+    {
+      "elapsed_ms": -12004,
+      "at": "2026-12-16T12:18:01.665Z",
+      "text": "preflight ok"
+    },
+    {
+      "elapsed_ms": -11988,
+      "at": "2026-12-16T12:18:01.681Z",
+      "text": "baseline start"
+    },
+    {
+      "elapsed_ms": 0,
+      "at": "2026-12-16T12:18:13.669Z",
+      "text": "failure command"
+    },
+    {
+      "elapsed_ms": 215,
+      "at": "2026-12-16T12:18:13.885Z",
+      "text": "first failed read: 503"
+    },
+    {
+      "elapsed_ms": 236,
+      "at": "2026-12-16T12:18:13.905Z",
+      "text": "failure returned"
+    },
+    {
+      "elapsed_ms": 512,
+      "at": "2026-12-16T12:18:14.182Z",
+      "text": "first failed write: 503"
+    },
+    {
+      "elapsed_ms": 513,
+      "at": "2026-12-16T12:18:14.182Z",
+      "text": "first failed click: 503"
+    },
+    {
+      "elapsed_ms": 1012,
+      "at": "2026-12-16T12:18:14.682Z",
+      "from": "up",
+      "to": "down",
+      "text": "monitoring system up -> down"
+    },
+    {
+      "elapsed_ms": 9513,
+      "at": "2026-12-16T12:18:23.182Z",
+      "text": "last failed write: 503"
+    },
+    {
+      "elapsed_ms": 9516,
+      "at": "2026-12-16T12:18:23.185Z",
+      "text": "last failed click: 503"
+    },
+    {
+      "elapsed_ms": 9816,
+      "at": "2026-12-16T12:18:23.485Z",
+      "text": "last failed read: 503"
+    },
+    {
+      "elapsed_ms": 11328,
+      "at": "2026-12-16T12:18:24.997Z",
+      "from": "mongo1",
+      "to": "mongo3",
+      "text": "primary seen: mongo1 -> mongo3"
+    },
+    {
+      "elapsed_ms": 13014,
+      "at": "2026-12-16T12:18:26.683Z",
+      "from": "down",
+      "to": "degraded",
+      "text": "monitoring system down -> degraded"
+    },
+    {
+      "elapsed_ms": 40430,
+      "at": "2026-12-16T12:18:54.100Z",
+      "text": "new primary and writes seen"
+    },
+    {
+      "elapsed_ms": 40432,
+      "at": "2026-12-16T12:18:54.101Z",
+      "text": "restart command"
+    },
+    {
+      "elapsed_ms": 40733,
+      "at": "2026-12-16T12:18:54.402Z",
+      "text": "restart returned"
+    },
+    {
+      "elapsed_ms": 55014,
+      "at": "2026-12-16T12:19:08.683Z",
+      "from": "degraded",
+      "to": "up",
+      "text": "monitoring system degraded -> up"
+    },
+    {
+      "elapsed_ms": 55343,
+      "at": "2026-12-16T12:19:09.012Z",
+      "text": "recovered"
+    }
+  ]
+}

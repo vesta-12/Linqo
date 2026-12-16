@@ -102,16 +102,16 @@ python3 scripts/init_local_env.py
 umask 077
 cp .env.api.example .env.api
 # Edit .env.api locally: set actual MONGODB_URI and RABBITMQ_URL.
-docker compose --env-file .env --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml up --build -d --wait
+docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml -f docker-compose.api.yml up --build -d --wait
 # Inspect actual process state; this does not prove dependency readiness.
-docker compose --env-file .env --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml ps --all
+docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml -f docker-compose.api.yml ps --all
 # Shutdown preserves broker data. Do not use --volumes for normal shared development.
-docker compose --env-file .env --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml down
+docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml -f docker-compose.api.yml down
 ```
 
 Do not overwrite an existing .env.api when preparing a different environment. The helper already refuses to overwrite .env. No real local credential files were committed or required for the isolated test run.
 
-Base docker-compose.yml remains broker-only. docker-compose.api.yml adds real api-1/api-2, the one-shot topology initializer and nginx; it has no fake production database. The shared linqo_internal network is reused, API ports are not published, the proxy binds loopback only. Compose API health checks are TCP process checks, explicitly **not dependency readiness**. Student C's checks/independent monitoring remain pending. Student B should provide an overlay in the same Compose project/network and adjust Mongo dependency startup coordination; no fixed external network name is imposed on unrelated projects.
+Base docker-compose.broker.yml remains broker-only. docker-compose.api.yml adds real api-1/api-2, the one-shot topology initializer and nginx; it has no fake production database. The shared linqo_internal network is reused, API ports are not published, the proxy binds loopback only. Compose API health checks are TCP process checks, explicitly **not dependency readiness**. Student C's checks/independent monitoring remain pending. Student B should provide an overlay in the same Compose project/network and adjust Mongo dependency startup coordination; no fixed external network name is imposed on unrelated projects.
 
 Nginx retains round robin, Docker DNS refresh, one-second connection/five-second send/six-second read timeouts and `proxy_next_upstream off` for every method. Disabling replay protects both POST and side-effecting redirect GETs; a newly failed upstream can cause a transient 502/504. No zero-error failover or final F6 completion is claimed. Gateway errors and the proxy's oversized-body rejection can be generated before the API and are not API JSON responses.
 

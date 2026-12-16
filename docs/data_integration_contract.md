@@ -1,10 +1,12 @@
-# API / Worker data integration proposal
+# API / Worker data integration contract
+
+Integrated in PR #10. The field choices below are implemented in the candidate. For operational policy use [message revision 1.1](../api/messages.md). Earlier handoff and consent notes describe their own phase.
 
 Owner of this proposal: **Sofiya Serbina / vesta-12 (Student A)**. Prepared December 10, 2026. Student B owns production replica-set deployment, shared data administration, transactional analytics, report processing/reconciliation and object generation; Student C owns independent monitoring and CI. Their identities/reviews are not invented here.
 
 ## Authority and agreement boundary
 
-The original public API/message/function contracts are revision **5a995db64a124a10cfd1d22b7c571d5d1908ae12**, API 1.0.0/messages 1.0. B.5 separately imports their provenance and adds canonical OpenAPI 1.1.0; original operation/item/message/function definitions are preserved. Sofiya confirmed team agreement and authorized B.3. That confirmation is separate from GitHub reviews/merges, which remain pending. This document makes previously unspecified internal MongoDB field choices explicit for joint integration. It does not change the public contracts or claim a completed integration with B/C components.
+The original public API/message/function contracts are revision **5a995db64a124a10cfd1d22b7c571d5d1908ae12**, API 1.0.0/messages 1.0. B.5 separately imports their provenance and adds canonical OpenAPI 1.1.0; original operation/item/message/function definitions are preserved. Sofiya confirmed team agreement and authorized B.3. That confirmation is separate from GitHub reviews/merges, which remain pending. The integration is described in the [log](integration_log.md).
 
 Database defaults to `linqo`. Use primary reads, majority writes/commits and a transaction-capable replica set. The production three-member topology remains B's work. Credentials must come from ignored environment files; the API needs no replica administration, bucket creation or arbitrary object-listing permission.
 
@@ -36,7 +38,7 @@ The API reads total and days in one readonly transaction using readConcern snaps
 
 ## Report identity and atomic idempotency
 
-**Internal storage proposal:** use the validated client UUIDv4 Idempotency-Key as both job_id and MongoDB _id. The public contract requires canonical UUIDv4 identifiers and global key binding; it does not require a second independently generated UUID. This simple identity choice makes the built-in unique _id index enforce **both** one logical job per key and unique job identity, with one atomic insert and no new production index administration in the API. Do not switch identity layouts independently during integration.
+**Internal storage:** use the validated client UUIDv4 Idempotency-Key as both job_id and MongoDB _id. The public contract requires canonical UUIDv4 identifiers and global key binding; it does not require a second independently generated UUID. This simple identity choice makes the built-in unique _id index enforce **both** one logical job per key and unique job identity, with one atomic insert and no new production index administration in the API. Do not switch identity layouts independently during integration.
 
 Collection `report_jobs`:
 

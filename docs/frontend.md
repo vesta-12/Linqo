@@ -1,4 +1,4 @@
-# Product frontend — B.5
+# Product frontend
 
 Implemented by Student A (Sofiya / vesta-12), with Codex assistance, December 10, 2026. This document describes actual A-owned functionality. Formal extension/PR review remains pending.
 
@@ -31,9 +31,9 @@ Reusable Button/IconButton, Dialog, PageHeader, EmptyState, ErrorState, Status, 
 | Links (default) | Real cursor-paginated list, create dialog, success/copy/open, detail panel, direct eight-character code lookup, analytics navigation and refresh. No eager per-row analytics requests or external favicon fetch. |
 | Analytics | Existing selected-link total, UTC daily series, last_processed_at/as_of and eventual-consistency notice. Actual dates determine x positions; sparse dates are not compressed to equal intervals. Hover values and exact daily table; genuine zero state. No fabricated derived dimensions/range controls. |
 | Reports | Real persisted job list with code filter/pagination; one UUIDv4 per report intent; uncertain retry retains the same key in session-scoped transient state. Receipt leads to actual GET status; only selected jobs poll (2/5/10s, non-overlapping, hidden-page pause, two-minute cap, cancellation on navigation, terminal stop). Errors pause checks for explicit resumption rather than automatic aggressive retries. Actual API CSV bytes/filename are downloaded with temporary Blob URL cleanup. |
-| System | Concurrent bounded nginx, liveness and core readiness requests; only real serving identities are recorded. RabbitMQ/Mongo states come from /readyz. One liveness response is not claimed to verify both APIs. Unknown Worker/MinIO/function/monitor observations stay unknown. |
+| System | Reads `/api/v1/status` every five seconds. The eight component observations and monitoring process row include both API replicas, MongoDB roles, both consumer flags and queue depths. Stale observations are unknown. On observer failure the UI falls back to recent gateway and API evidence. |
 
-`MonitoringAdapter` is an interface only; its unconfigured implementation returns no observations and assumes **no URL**. C must agree a schema/source before connecting it. The API probe does not prove independent monitoring, MongoDB member health, storage availability or function execution.
+A liveness-only response cannot establish readiness. Regression `tests/unit/system.test.tsx` covers a partial observation that previously displayed a positive consumer description. [Interface contract](../api/monitoring.yaml).
 
 ## Client integration and safety
 
@@ -59,16 +59,9 @@ python3.12 -m venv .venv
 
 Open http://127.0.0.1:8080. Ctrl+C performs scoped teardown including disposable volumes. The preview starts empty, uses generated private test credentials and publishes fixture dependency ports to random **loopback** ports for verification only. Backend instances are private in the normal API/frontend Compose combination. No local .env is required by the preview; never save real credentials in a tracked file.
 
-### With Student B's supplied dependencies
+### Integrated local stack
 
-Prepare an ignored `.env.api` with broker/database/S3 credentials and PUBLIC_BASE_URL matching the entry point. Coordinate MongoDB query indexes/least-privilege probe rights first. Do not use the test overlays for the final replica-set demonstration.
-
-```sh
-docker compose --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.frontend.yml up -d --build --wait
-docker compose --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml -f docker-compose.frontend.yml down
-```
-
-Normal `down` retains named broker data; do not casually add --volumes to a shared team deployment. This supplied-dependency command is a documented integration interface, not a claim that B's final stack was deployed in B.5.
+Follow the [default launch](../README.md). The full system includes Worker, object storage, function and monitoring. On a clean empty stack use [the live browser check](../frontend/tests/release/live.mjs) before other writes. It needs Playwright Chromium, verifies real redirects and report contents and saves evidence outside Git. Keep fixture runs separate.
 
 ### Host development / checks
 
@@ -98,7 +91,7 @@ Curated screenshots and machine-readable evidence are in `logs/frontend/`. `vali
 
 ## Remaining boundaries
 
-No account/authentication/tenant model, editing/deletion/custom aliases, geographic/device/referrer analytics, date-filter API, independent monitor, Worker, function, CI or final F6 experiment is claimed. Without B's Worker, new reports remain genuinely pending and redirect events wait in RabbitMQ. MinIO fixture download proves API/storage/browser behavior, not actual report generation. Student B supplies three-node MongoDB and production storage/function; C supplies monitoring/CI/required checks/failure evidence. Formal additive OpenAPI review remains pending. Node/Docker tooling is pinned; macOS ARM64 was executed, AMD64 was manifest-checked only.
+No accounts, tenant model, link editing, custom aliases, geography or referrer analytics. The standalone B.5/B.6 fixtures lack real consumers and monitoring. Earlier seeded CSV evidence remains historical. See the [integrated audit](release_readiness.md) for real processing.
 
 ## B.6 populated visual preview
 

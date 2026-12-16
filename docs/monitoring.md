@@ -25,12 +25,14 @@ Overall status is `down` when nginx, MongoDB, RabbitMQ or both APIs are down, `u
 - **No raw errors.** Responses contain fixed error codes, never exception text or addresses.
 - **The worker answers from its consumer loop.** If that loop blocks, the health check stops answering too.
 
+The monitor itself exposes private `/healthz`, `/readyz` and `/metrics`. Its readiness returns 503 for missing or stale observations even though the process is alive. A fresh negative result is still an observation. The UI requires explicit evidence of both consumers and database access before showing the worker as consuming.
+
 ## Recent changes
 
 Status changes, replica set member roles and primary changes are kept in memory, the last 200, and written to the log as JSON:
 
 ```sh
-docker logs linqo-monitoring-1
+docker compose logs monitoring
 ```
 
 Times have the precision of the polling interval: a change is seen up to about 5 seconds after it happens, and a failure shorter than that can be missed. History is lost when the service restarts.
@@ -40,7 +42,7 @@ Times have the precision of the polling interval: a change is seen up to about 5
 Grafana is optional, and no other service depends on it. Start it on top of the running system:
 
 ```sh
-bash scripts/full_compose.sh -f docker-compose.grafana.yml up -d
+bash scripts/full_compose.sh -f docker-compose.grafana.yml up -d --no-deps prometheus grafana
 ```
 
 Open <http://localhost:3000>. The dashboard shows component states over time, MongoDB roles and elections, majority writes, queue lengths, messages processed by the worker and check durations.
@@ -71,3 +73,7 @@ python -m pytest tests/monitoring tests/worker tests/infrastructure
 ```
 
 AI assistance: the service, its tests and this document were written with Claude under Student C's direction.
+
+## December 16 check
+
+The private liveness, readiness and metrics endpoints returned HTTP 200 in steady state. Both Prometheus targets (`monitoring` and `rabbitmq`) were up. Grafana 13.4.0 returned a healthy database and the browser rendered the Linqo dashboard with all eight components up. This was an optional check after the core launch and failure tests.

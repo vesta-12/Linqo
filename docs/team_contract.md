@@ -1,16 +1,16 @@
-# Team contract — proposed agreement
+# Team contract and actual ownership
 
-Version **0.1**, prepared **December 10, 2026**. **PENDING: not yet agreed by all three students.** Topic T3 and repository were supplied by Sofiya; evidence of instructor access/registration and historical checkpoints remains unverified. This document is not a substitute for actual reviews.
+December 16 update to the December 10 proposal. **Formal acceptance pending.** The repository records the names below. The course group identifier and official spelling against the enrollment record are unverified. The project brief uses Evgeniy Kurlykov, while C's own correction [4961b01](https://github.com/vesta-12/Linqo/commit/4961b01) uses Kurlykov Yevgenii. See [review evidence](abet_evidence.md).
 
 ## Roster and ownership
 
 | Student | Name / GitHub | Primary ownership | Required personal evidence |
 |---|---|---|---|
 | A | Sofiya Serbina / vesta-12 | System architecture; FastAPI endpoints and request validation; links and redirects; producers and RabbitMQ topology; nginx/two APIs; main Compose; API/load-balancing tests; coordination | Own code/tests/docs, tasks/PRs/commits and at least two substantive foreign-PR reviews |
-| B | TBD / TBD — pending confirmation | Worker and aggregation; MongoDB three-node replica set, data/index design and idempotency; MinIO; local report function; retries/acknowledgments; own tests/docs | Same evidence in B's independent technical area |
+| B | Darya Ivaikina / nastoikazhenshen | Worker and aggregation; MongoDB three-node replica set, data/index design and idempotency; MinIO; local report function; retries/acknowledgments; own tests/docs | Same evidence in B's independent technical area |
 | C | Kurlykov Yevgenii / ZxZxZ143 | Independent monitoring, real health/readiness/dependency checks; CI/gated packaging; integration tests; both failure experiments, recovery and evidence; own tests/docs | Same evidence in C's independent technical area |
 
-Student A's broad architecture/API/infrastructure/integration scope is intended to be the largest. Student B's data/function work is also substantial and must be reviewed for deadline feasibility. Task counts/commit counts are not workload or grading thresholds. Rebalance only through a documented agreement that preserves each student's independent code, tests and docs. A must not deliver B/C's implementations under their names. Assistance and joint debugging are logged with actual participants.
+Student A also owns the React workspace and release coordination. Student B's data/function work is also substantial and must be reviewed for deadline feasibility. Task counts/commit counts are not workload or grading thresholds. Rebalance only through a documented agreement that preserves each student's independent code, tests and docs. A must not deliver B/C's implementations under their names. Assistance and joint debugging are logged with actual participants.
 
 ## Shared files and interfaces
 
@@ -21,7 +21,7 @@ Student A's broad architecture/API/infrastructure/integration scope is intended 
 | api/messages.md | A, editorial owner | B co-designs consumer/data/function semantics; C checks observability; all three agree |
 | docker-compose.yml; .env.example; .gitignore | A | B supplies MongoDB/MinIO/worker/function definitions; C supplies monitoring/CI requirements; each edits only coordinated sections |
 | infrastructure/rabbitmq/; nginx/; services/api/; tests/api/ | A | B reviews message topology; C reviews readiness/failure hooks |
-| infrastructure/mongodb/; infrastructure/minio/; services/worker/; functions/; tests/worker/; tests/functions/ | B | A coordinates client contracts, configuration names and Compose interfaces |
+| infrastructure/mongodb/; infrastructure/minio/; services/worker/; services/report_generator/; functions/; tests/worker/; tests/storage/ | B | A coordinates client contracts, configuration names and Compose interfaces |
 | services/monitoring/; tests/monitoring/; tests/integration/; .github/workflows/; logs/ | C | A/B expose agreed probes; all participate in evidence collection |
 | docs/integration_log.md; docs/presentation.pdf | C, consolidation owner | Every contributor records or reviews their own factual participation; A coordinates the architecture narrative; B verifies data semantics |
 | scripts/ | C, coordination owner | Component-specific scripts retain their component owner; no unreviewed shared runtime changes |
@@ -29,6 +29,8 @@ Student A's broad architecture/API/infrastructure/integration scope is intended 
 Directory ownership is responsibility, not permission to impersonate another author. New shared files get one owner in tasks.md before implementation.
 
 ## Contract-first workflow and implementation gate
+
+The following is the original process. In practice the implementation proceeded after reported informal agreement. PR #10 includes the contract history and the team implementations. No earlier merge or formal consent on #1 can be established. The new release PR documents the observed retry policy and requires current review. It cannot repair missing historical approvals.
 
 1. Review the foundation PR from `docs/foundation-contract-pr` into `main`. Part A.1 explicitly authorized an empty initial main baseline and default-branch setup. The original `docs/foundation-contract` and its published commits remain unchanged; the review branch replays them with provenance. No contract or runtime files have been merged into main.
 2. Confirm the actual roster, roles, topic, instructor repository access, local variant, public API/message/function/probe contracts and version policy.
@@ -46,7 +48,7 @@ Contract changes require their own PR before affected implementation, version im
 - Use English code, comments, documentation, task titles and meaningful commit/PR messages. Explain decisions rather than manufacturing tiny commits for volume.
 - Every change goes through a PR linked to a task/issue, with scope, tests performed, limitations and doc changes. Each member owns code, tests and docs in a traceable area.
 - Each student performs at least **two substantive reviews of other members' PRs**, recorded separately in tasks.md. Review concrete contract/code/test issues and show how the discussion was resolved. `Looks good` alone is insufficient. Authors do not approve their own PRs.
-- Once C implements CI and repository rules are configured, require the agreed test status before merge. Run tests on every push and PR; package only after successful tests. These controls are currently planned, not enabled.
+- CI runs on branch pushes and PRs with push packaging after tests. Require All tests passed on main. Protection was absent at audit.
 - Never fabricate names, authorship, approvals, reviews, issue numbers, CI results, communication, integration evidence or checkpoint dates. Never change Git identity to simulate another student.
 
 ## Definition of Done
@@ -62,8 +64,8 @@ Coordinate at least weekly through issues/PRs or dated notes in tasks.md. During
 | Decision / participant | Status | Real evidence |
 |---|---|---|
 | Student A acceptance of final contract revision | PENDING | Not yet recorded |
-| Student B identity and agreement | PENDING | Not yet supplied |
-| Student C identity and agreement | PENDING | Not yet supplied |
+| Student B agreement | PENDING | Identity recorded by [B](worker_storage_serverless.md) |
+| Student C agreement | PENDING | Identity recorded in [4961b01](https://github.com/vesta-12/Linqo/commit/4961b01) |
 | Approved contract PR / exact revision | PENDING | [PR #1](https://github.com/vesta-12/Linqo/pull/1) is open; no approval claimed |
 | Instructor access and registration/checkpoint clarification | PENDING | Not yet verified |
-| Part B explicit authorization | PENDING | Not granted by Part A request |
+| Part B work | Implemented | Later owner instructions authorized A development. This does not imply formal team approval |

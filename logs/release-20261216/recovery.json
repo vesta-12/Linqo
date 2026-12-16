@@ -1,0 +1,143 @@
+[
+  {
+    "t": 0.17,
+    "case": "concurrent",
+    "responses": [
+      202,
+      202,
+      202,
+      202,
+      202,
+      202,
+      202,
+      202,
+      202,
+      202
+    ],
+    "job": "0f3de4ad-ce43-460b-87bb-a478cc7d413a",
+    "unique": 1
+  },
+  {
+    "t": 3.39,
+    "case": "duplicates",
+    "outcomes": [
+      "claimed",
+      "completed",
+      "terminal_duplicate",
+      "terminal_duplicate",
+      "terminal_duplicate",
+      "terminal_duplicate",
+      "terminal_duplicate",
+      "terminal_duplicate",
+      "terminal_duplicate",
+      "terminal_duplicate",
+      "terminal_duplicate"
+    ]
+  },
+  {
+    "t": 3.81,
+    "case": "stop",
+    "service": "minio"
+  },
+  {
+    "t": 3.87,
+    "case": "POST",
+    "job": "59d74a0b-15f3-4405-bf1a-a5498dd18b39",
+    "status": 202,
+    "observed": "processing"
+  },
+  {
+    "t": 7.41,
+    "case": "start",
+    "service": "minio"
+  },
+  {
+    "t": 12.83,
+    "case": "recovered",
+    "job": "59d74a0b-15f3-4405-bf1a-a5498dd18b39",
+    "service": "minio",
+    "outcomes": [
+      "claimed",
+      "retry",
+      "retry",
+      "completed"
+    ],
+    "state": "completed"
+  },
+  {
+    "t": 15.28,
+    "case": "stop",
+    "service": "report-generator"
+  },
+  {
+    "t": 16.07,
+    "case": "POST",
+    "job": "55e1d1b1-0b86-4922-ba0d-318e01313f90",
+    "status": 202,
+    "observed": "processing"
+  },
+  {
+    "t": 16.76,
+    "case": "kill",
+    "service": "worker"
+  },
+  {
+    "t": 17.24,
+    "case": "start",
+    "service": "worker"
+  },
+  {
+    "t": 17.67,
+    "case": "start",
+    "service": "report-generator"
+  },
+  {
+    "t": 80.69,
+    "case": "recovered",
+    "job": "55e1d1b1-0b86-4922-ba0d-318e01313f90",
+    "service": "report-generator",
+    "outcomes": [
+      "claimed",
+      "retry",
+      "republished",
+      "claimed",
+      "completed",
+      "terminal_duplicate"
+    ],
+    "state": "completed"
+  },
+  {
+    "t": 81.34,
+    "case": "stop",
+    "service": "rabbitmq"
+  },
+  {
+    "t": 81.81,
+    "case": "POST",
+    "job": "fb119197-ec59-41d1-91ca-10c1248d7a7f",
+    "status": 503,
+    "observed": "pending"
+  },
+  {
+    "t": 83.38,
+    "case": "start",
+    "service": "rabbitmq"
+  },
+  {
+    "t": 153.89,
+    "case": "recovered",
+    "job": "fb119197-ec59-41d1-91ca-10c1248d7a7f",
+    "service": "rabbitmq",
+    "outcomes": [
+      "republished",
+      "claimed",
+      "completed"
+    ],
+    "state": "completed"
+  },
+  {
+    "t": 154.41,
+    "case": "PASS",
+    "system": "up"
+  }
+]

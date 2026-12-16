@@ -75,9 +75,9 @@ After B supplies the real replica set and storage in the same project/network, u
 # Existing files must be preserved; prepare only missing env files and edit locally.
 python3 scripts/init_local_env.py
 # .env.api.example documents new S3 names; supply actual URIs/credentials privately.
-docker compose --env-file .env --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml up --build -d --wait
-docker compose --env-file .env --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml ps --all
-docker compose --env-file .env --env-file .env.api -f docker-compose.yml -f docker-compose.api.yml down
+docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml -f docker-compose.api.yml up --build -d --wait
+docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml -f docker-compose.api.yml ps --all
+docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml -f docker-compose.api.yml down
 ```
 
 MongoDB must support snapshot transactions: a standalone server is insufficient for analytics. B owns the actual three-member deployment and production MinIO/function. The default base Compose remains broker-only; this phase does not claim one-command complete-team-stack readiness. Normal shutdown preserves named data volumes. API containers still run UID/GID 10001, read-only with tmpfs/capabilities dropped. Nginx is unchanged and still disables unsafe retries for every method.

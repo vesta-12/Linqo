@@ -117,3 +117,12 @@ The table shows the plan. The personal actions of A and B during the runs are to
 **Preliminary runs** (the same day, 14:45 to 15:06 UTC): run by Claude at Student C's request. They found the nginx problem and gave the same picture: [API](../logs/experiments/20261215T150405Z_api/timeline.md) and [MongoDB](../logs/experiments/20261215T150505Z_mongodb/timeline.md) after the fix.
 
 Claude wrote the experiment script, the nginx fix and this document.
+
+## Candidate rerun · December 16
+
+Independent rerun on `4deb13e`, with no demo seed, using project `linqo-rc-161226` and port 18086. The earlier observations above remain specific to their builds. See [current analysis](release_readiness.md) and the [CAP discussion](architecture.md).
+
+| Event | Measured result |
+|---|---|
+| [api-1 stopped](../logs/experiments/20261216T121716Z_api/timeline.md) | 447 successful reads out of 449. Two 502s, one during restart. Longest gap 264 ms. Monitor degraded at +4 s. First response from restored API at +34.742 s. |
+| [mongo1 killed](../logs/experiments/20261216T121801Z_mongodb/timeline.md) | Write success gap 10.910 s. New mongo3 primary, former primary secondary and monitor up at +55.014 s. All 117 accepted mappings checked. 117 confirmed redirects, 19 uncertain and final total 117. DLQ unchanged. |

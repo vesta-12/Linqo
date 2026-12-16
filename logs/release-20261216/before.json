@@ -1,0 +1,39 @@
+{
+  "total": 12,
+  "claims": 1,
+  "attempts": 1,
+  "key": "reports/bf00bf69-7275-436b-831b-ecb1ea21bc34.csv",
+  "sha256": "33295fc22833929a9544254c64d79213c5aae97004073c148c83209ab00a43ef",
+  "size": 137,
+  "snapshot_match": true,
+  "broker": {
+    "linqo.clicks.v1": {
+      "publish": 12,
+      "deliver": 12,
+      "ack": 12
+    },
+    "linqo.dead.v1": {
+      "publish": 0,
+      "deliver": 0,
+      "ack": 0
+    },
+    "linqo.reports.v1": {
+      "publish": 1,
+      "deliver": 1,
+      "ack": 1
+    }
+  },
+  "worker_outcomes": [
+    "claimed",
+    "completed"
+  ],
+  "system": "up",
+  "matched_worker_clicks": 12,
+  "volume_names": [
+    "linqo-rc-161226_minio_data",
+    "linqo-rc-161226_mongo1_data",
+    "linqo-rc-161226_mongo2_data",
+    "linqo-rc-161226_mongo3_data",
+    "linqo-rc-161226_rabbitmq_data"
+  ]
+}
