@@ -1,5 +1,7 @@
 # Core API — Part B.1 independent foundation
 
+> Historical phase record. Current B.1 completion/B.2 implementation and authorization are documented in [URL shortening and redirects](url_shortening_redirects.md). Statements below about gated or absent components describe that earlier phase.
+
 Owner: **Sofiya Serbina / vesta-12 (Student A)**. Date: December 10, 2026.
 
 ## Actual scope and contract gate

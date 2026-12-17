@@ -57,6 +57,10 @@ class RequestLoggingMiddleware:
             nonlocal status
             if message["type"] == "http.response.start":
                 status = message["status"]
+                headers = list(message.get("headers", []))
+                headers = [(k,v) for k,v in headers if k.lower() != b"x-served-by"]
+                headers.append((b"x-served-by",self.instance_id.encode("ascii")))
+                message = {**message,"headers":headers}
             await send(message)
 
         try:

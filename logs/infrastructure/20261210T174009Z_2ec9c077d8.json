@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "phase": "Part B.0",
+  "started_at": "2026-12-10T17:39:07.386246+00:00",
+  "project": "linqo-smoke-2ec9c077d8",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "compose_configuration_and_exposure",
+      "status": "PASS",
+      "seconds": 0.401,
+      "detail": {
+        "base_services": [
+          "rabbitmq"
+        ],
+        "test_services": [
+          "api-1",
+          "api-2",
+          "nginx",
+          "rabbitmq"
+        ],
+        "all_pins_have_digests": true,
+        "all_host_bindings": "127.0.0.1",
+        "fixture_host_ports": 0
+      }
+    },
+    {
+      "name": "base_broker_startup_and_health",
+      "status": "PASS",
+      "seconds": 6.422,
+      "detail": {
+        "rabbitmq": "healthy"
+      }
+    },
+    {
+      "name": "base_management_authentication",
+      "status": "PASS",
+      "seconds": 0.109,
+      "detail": {
+        "authenticated_management": true,
+        "rabbitmq_version": "4.4.1"
+      }
+    },
+    {
+      "name": "base_clean_shutdown",
+      "status": "PASS",
+      "seconds": 0.402,
+      "detail": "No containers for this unique test project"
+    },
+    {
+      "name": "test_stack_startup_and_all_healthchecks",
+      "status": "PASS",
+      "seconds": 7.766,
+      "detail": {
+        "api-1": "healthy",
+        "api-2": "healthy",
+        "nginx": "healthy",
+        "rabbitmq": "healthy"
+      }
+    },
+    {
+      "name": "actual_native_image_architectures",
+      "status": "PASS",
+      "seconds": 1.004,
+      "detail": {
+        "nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5": {
+          "architecture": "arm64",
+          "os": "linux",
+          "digests": [
+            "nginx@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5"
+          ]
+        },
+        "python:3.12.16-alpine3.24@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89": {
+          "architecture": "arm64",
+          "os": "linux",
+          "digests": [
+            "python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89"
+          ]
+        },
+        "rabbitmq:4.4.1-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a": {
+          "architecture": "arm64",
+          "os": "linux",
+          "digests": [
+            "rabbitmq@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a"
+          ]
+        }
+      }
+    },
+    {
+      "name": "nginx_configuration",
+      "status": "PASS",
+      "seconds": 0.085,
+      "detail": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful"
+    },
+    {
+      "name": "management_authentication_and_version",
+      "status": "PASS",
+      "seconds": 0.089,
+      "detail": {
+        "authenticated_management": true,
+        "rabbitmq_version": "4.4.1"
+      }
+    },
+    {
+      "name": "amqp_rejects_incorrect_credentials",
+      "status": "PASS",
+      "seconds": 0.051,
+      "detail": "Incorrect AMQP password rejected"
+    },
+    {
+      "name": "amqp_confirmed_persistent_publish",
+      "status": "PASS",
+      "seconds": 0.009,
+      "detail": {
+        "amqp_protocol": "0-9-1",
+        "publisher_confirmed": true,
+        "queue_durable": true,
+        "delivery_mode": 2,
+        "namespace": "isolated smoke vhost/project"
+      }
+    },
+    {
+      "name": "nginx_round_robin_and_forwarded_headers",
+      "status": "PASS",
+      "seconds": 0.382,
+      "detail": {
+        "requests": 24,
+        "distribution": {
+          "api-1": 12,
+          "api-2": 12
+        },
+        "forwarded_headers": true,
+        "test_only": true
+      }
+    },
+    {
+      "name": "nginx_no_ambiguous_post_replay",
+      "status": "PASS",
+      "seconds": 4.392,
+      "detail": {
+        "gateway_status": 502,
+        "upstream_side_effects": 1,
+        "automatic_replays": 0
+      }
+    },
+    {
+      "name": "nginx_survivor_after_fixture_stop",
+      "status": "PASS",
+      "seconds": 6.619,
+      "detail": {
+        "requests": 12,
+        "successful_on_survivor": 11,
+        "transient_errors": [
+          504
+        ],
+        "acceptance": "At least 11/12 successful; at most one initial 502/504 gateway error; no automatic request replay",
+        "not_final_F6": true
+      }
+    },
+    {
+      "name": "nginx_recovery_after_fixture_recreation",
+      "status": "PASS",
+      "seconds": 4.354,
+      "detail": {
+        "requests": 12,
+        "distribution": {
+          "api-2": 6,
+          "api-1": 6
+        },
+        "forwarded_headers": true,
+        "test_only": true
+      }
+    },
+    {
+      "name": "shutdown_preserving_durable_volume",
+      "status": "PASS",
+      "seconds": 10.615,
+      "detail": "No containers for this unique test project"
+    },
+    {
+      "name": "repeated_start_without_manual_corrections",
+      "status": "PASS",
+      "seconds": 8.465,
+      "detail": {
+        "api-1": "healthy",
+        "api-2": "healthy",
+        "nginx": "healthy",
+        "rabbitmq": "healthy"
+      }
+    },
+    {
+      "name": "durable_consume_after_container_recreation",
+      "status": "PASS",
+      "seconds": 0.08,
+      "detail": {
+        "persisted_across": "compose down without -v, then compose up",
+        "message_matches": true,
+        "manual_ack_verified": true,
+        "test_queue_deleted": true
+      }
+    },
+    {
+      "name": "isolated_test_resource_cleanup",
+      "status": "PASS",
+      "seconds": 10.643,
+      "detail": "Only this unique smoke project's containers, volumes and networks removed"
+    }
+  ],
+  "commands": [
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml config --quiet",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml config --quiet",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml config --format json",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml config --format json",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml up -d --wait --wait-timeout 120",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml ps --all --format json",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml port rabbitmq 15672",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml down --timeout 10",
+    "docker ps -a --filter label=com.docker.compose.project=linqo-smoke-2ec9c077d8 --format '{{.ID}}'",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml up -d --wait --wait-timeout 120",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml ps --all --format json",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml config --format json",
+    "docker info --format '{{.Architecture}}'",
+    "docker image inspect nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5 --format '{\"architecture\":\"{{.Architecture}}\",\"os\":\"{{.Os}}\",\"digests\":{{json .RepoDigests}}}'",
+    "docker image inspect python:3.12.16-alpine3.24@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 --format '{\"architecture\":\"{{.Architecture}}\",\"os\":\"{{.Os}}\",\"digests\":{{json .RepoDigests}}}'",
+    "docker image inspect rabbitmq:4.4.1-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a --format '{\"architecture\":\"{{.Architecture}}\",\"os\":\"{{.Os}}\",\"digests\":{{json .RepoDigests}}}'",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml exec -T nginx nginx -t",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml port rabbitmq 15672",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml port rabbitmq 5672",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml port nginx 8080",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml exec -T api-1 python -c 'import urllib.request; print(urllib.request.urlopen('\"'\"'http://127.0.0.1:8000/fixture/stats'\"'\"', timeout=2).read().decode())'",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml exec -T api-2 python -c 'import urllib.request; print(urllib.request.urlopen('\"'\"'http://127.0.0.1:8000/fixture/stats'\"'\"', timeout=2).read().decode())'",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml exec -T api-1 python -c 'import urllib.request; print(urllib.request.urlopen('\"'\"'http://127.0.0.1:8000/fixture/stats'\"'\"', timeout=2).read().decode())'",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml exec -T api-2 python -c 'import urllib.request; print(urllib.request.urlopen('\"'\"'http://127.0.0.1:8000/fixture/stats'\"'\"', timeout=2).read().decode())'",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml stop --timeout 5 api-1",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml up -d --wait --wait-timeout 30 --force-recreate --no-deps api-1",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml down --timeout 10",
+    "docker ps -a --filter label=com.docker.compose.project=linqo-smoke-2ec9c077d8 --format '{{.ID}}'",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml up -d --wait --wait-timeout 120",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml ps --all --format json",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml port rabbitmq 5672",
+    "docker compose --project-name linqo-smoke-2ec9c077d8 --env-file /var/folders/tg/ffj2m9d94q3cpbp0gfn_6cxr0000gn/T/linqo-smoke-_fe5c247/.env -f docker-compose.yml -f docker-compose.smoke.yml down --volumes --remove-orphans --timeout 10",
+    "docker ps -a --filter label=com.docker.compose.project=linqo-smoke-2ec9c077d8 --format '{{.ID}}'",
+    "docker volume ls --filter label=com.docker.compose.project=linqo-smoke-2ec9c077d8 --format '{{.Name}}'",
+    "docker network ls --filter label=com.docker.compose.project=linqo-smoke-2ec9c077d8 --format '{{.Name}}'"
+  ],
+  "runtime_pytest_tests": 0,
+  "scope": "Generic broker and test-only upstream fixtures; no Linqo API/worker/function/monitoring",
+  "host": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.12.14",
+    "pika": "1.3.2"
+  },
+  "seconds": 61.89,
+  "finished_at": "2026-12-10T17:40:09.276656+00:00"
+}

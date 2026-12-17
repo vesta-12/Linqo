@@ -1,0 +1,43 @@
+# Isolated single-node test fixture only. This is not Student B's replica set.
+services:
+  rabbitmq:
+    restart: "no"
+    ports: !override
+      - {target: 5672, published: "0", host_ip: 127.0.0.1}
+      - {target: 15672, published: "0", host_ip: 127.0.0.1}
+  mongodb-test:
+    image: mongo:8.0.40-noble@sha256:0383db8ebb6859be8b9e6bcfebb36b1e312cdcc12253fe2f66113d150d7dee00
+    command: [mongod, --bind_ip_all, --wiredTigerCacheSizeGB, "0.25"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${TEST_MONGO_USER:?Test-only generated user required}
+      MONGO_INITDB_ROOT_PASSWORD: ${TEST_MONGO_PASS:?Test-only generated password required}
+    networks: [linqo_internal, local_access]
+    volumes: [mongodb_test_data:/data/db]
+    ports:
+      - {target: 27017, published: "0", host_ip: 127.0.0.1}
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, "db.adminCommand({ping:1}).ok"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 15s
+    mem_limit: 768m
+    labels: {linqo.test-only: "true"}
+    restart: "no"
+  api-1:
+    restart: "no"
+    ports:
+      - {target: 8000, published: "0", host_ip: 127.0.0.1}
+    networks: [linqo_internal, local_access]
+    depends_on:
+      mongodb-test: {condition: service_healthy}
+  api-2:
+    restart: "no"
+    ports:
+      - {target: 8000, published: "0", host_ip: 127.0.0.1}
+    networks: [linqo_internal, local_access]
+    depends_on:
+      mongodb-test: {condition: service_healthy}
+
+volumes:
+  mongodb_test_data:

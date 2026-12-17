@@ -1,5 +1,7 @@
 # Core infrastructure — Part B.0
 
+> Historical phase record. Current B.1 completion/B.2 implementation and authorization are documented in [URL shortening and redirects](url_shortening_redirects.md). Statements below about gated or absent components describe that earlier phase.
+
 Owner: **Sofiya Serbina / vesta-12 (Student A)**. Date: December 10, 2026.
 
 This phase implements independent container infrastructure, not the Linqo application. The base Compose file starts only a real RabbitMQ broker. A separate test overlay runs nginx with two explicitly test-only HTTP fixtures. There is no FastAPI application, worker, MongoDB setup, MinIO integration, report function, independent monitoring service or GitHub Actions workflow in this branch.
