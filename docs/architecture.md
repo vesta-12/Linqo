@@ -1,6 +1,6 @@
 # Linqo architecture
 
-Integrated local deployment, December 16, 2026. [OpenAPI 1.1.0](../api/openapi.yaml), [message policy 1.1 and wire version 1.0](../api/messages.md), [monitoring 1.0.0](../api/monitoring.yaml). Formal team review is pending.
+Integrated local deployment, December 16, 2026. [OpenAPI 1.1.0](../api/openapi.yaml), [message policy 1.1 and wire version 1.0](../api/messages.md), [monitoring 1.0.0](../api/monitoring.yaml). [Delivery policy agreement](team_contract.md#agreement-register) was confirmed on December 17. See [release evidence](release_readiness.md).
 
 ## Component diagram
 

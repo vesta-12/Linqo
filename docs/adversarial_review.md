@@ -2,7 +2,7 @@
 
 On December 15, 2026 the code and the fault tolerance of Linqo were reviewed at commit `dad2a95`. The review found one way to lose confirmed clicks and one way to lose reports. Both are fixed, and the same failures were repeated to confirm it.
 
-The review was done by Claude agents at the request of Student C, Kurlykov Yevgenii. It is not the peer review that the team contract asks for, and it does not replace it.
+The review was done by Claude agents at the request of Student C, Evgeniy Kurlykov. It is not the peer review that the team contract asks for, and it does not replace it.
 
 ## Method
 

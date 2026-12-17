@@ -1,6 +1,6 @@
 # Team integration handoff
 
-December 16 update. The B and C components below have been integrated in [PR #10](https://github.com/vesta-12/Linqo/pull/10). The candidate uses `docker compose up`, [message revision 1.1](../api/messages.md), [monitoring](monitoring.md) and [CI](ci.md). Use [current instructions](../README.md) and [verification](release_readiness.md) for release work. Contract consent, independent peer reviews and the main protection rule remain separate gates.
+December 16 update. The B and C components below have been integrated in [PR #10](https://github.com/vesta-12/Linqo/pull/10). The candidate uses `docker compose up`, [message revision 1.1](../api/messages.md), [monitoring](monitoring.md) and [CI](ci.md). Use [current instructions](../README.md) and [verification](release_readiness.md) for release work. See the December 17 [agreement](team_contract.md#agreement-register), [reviews](abet_evidence.md) and [main rule](ci.md#required-check). The earlier handoff below records historical responsibilities.
 
 ## Historical B.5 handoff
 

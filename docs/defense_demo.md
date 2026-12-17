@@ -1,62 +1,105 @@
-# Defense rehearsal and release checklist
+# Linqo defense · ICT4401-ENG-1 · December 18, 2026
 
-Use an isolated local project. Never interrupt another demonstration. Run the [README setup](../README.md) and `docker compose up` before the timed talk. In a second terminal wait for `docker compose ps -a` and the System page to show readiness. Open the actual commit and CI run. The audience should see the command and state without waiting through a cold build.
+Plan for 30 minutes. Present the [approved eight slides](presentation.pdf) for five minutes, demonstrate the running system for ten, then allow about five minutes of questions per student. The slides retain December 16 measurements. Give the latest totals from the matching [main push](https://github.com/vesta-12/Linqo/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) separately.
 
-## Five-minute run of show
+## Before the audience arrives
 
-| Time | Speaker | Action and explanation |
+Use a dedicated local project with no user data. Warm the images and check the ports first. In a **new checkout only**, run `python3 scripts/init_local_env.py` and `python3 scripts/init_storage_env.py`. Before first startup set these non-secret values in the generated .env, replacing any existing settings with the same names. Preserve the generated credentials. The release demo checkout already has these settings. Do not reuse its project name in another checkout on the same machine.
+
+```dotenv
+COMPOSE_PROJECT_NAME=linqo-defense-171226
+RABBITMQ_MANAGEMENT_PORT=15687
+LINQO_HTTP_PORT=18087
+PUBLIC_BASE_URL=http://127.0.0.1:18087
+GRAFANA_PORT=13087
+```
+
+Run from the root. Keep two terminals open. Use `docker compose up` for attached startup or the detached equivalent below. Wait for 12 healthy services and four successful initialization exits. Keep the same environment between restarts. Never remove volumes for a rehearsal.
+
+```sh
+docker compose config --quiet
+docker compose up -d
+docker compose ps -a
+curl -fsS http://127.0.0.1:18087/readyz
+curl -fsS http://127.0.0.1:18087/api/v1/status
+```
+
+Optional charts can start after the core stack. Prometheus stays on the internal network. Open [Grafana](http://127.0.0.1:13087) and [System](http://127.0.0.1:18087/system) in separate tabs.
+
+```sh
+bash scripts/full_compose.sh -f docker-compose.grafana.yml up -d --no-deps prometheus grafana
+```
+
+## Presentation · 0–5 minutes
+
+Sofiya introduces the user journey, nginx and asynchronous boundaries. Darya traces a click, transaction and report snapshot. Evgeniy presents monitoring and the measured failure windows. Close with team contributions and the limits of a single host.
+
+## Live demonstration · 5–15 minutes
+
+| Elapsed demo time | Speaker | What the audience sees |
 |---|---|---|
-| 0:00–0:35 | A | Show the startup command, private dependencies and two API identities from repeated `/healthz` calls through nginx. |
-| 0:35–1:25 | A | Create a link in Links, open it three times and refresh Analytics. Explain confirmed publication, 302 and asynchronous visibility. |
-| 1:25–2:15 | B | Generate a CSV. Show 202, the job ID, final status and downloaded rows. Trace the dedup marker, frozen snapshot, function invocation, object check and ACK. |
-| 2:15–3:00 | C | Show live System observations and the API failure timeline. Explain the surviving instance, transient 502s and no replay. |
-| 3:00–4:05 | B and C | Show the measured MongoDB timeline, real primary change, majority write gap, rejoin and data verification. A stopped process is different from a partition. |
-| 4:05–4:50 | C then A | Open the green aggregate and push artifact for the exact revision if available. Identify the tested revision accurately. Each person points to their own code, tests and review evidence. |
-| 4:50–5:00 | Team | State the single-host limits and reserve time for questions. |
+| 0–2 min | Sofiya | Repeat the startup and status commands on the warm stack. In [Links](http://127.0.0.1:18087/links) create https://example.org/linqo and copy the eight-character code. Show 201 and both identities through nginx using the commands below. |
+| 2–4 min | Darya | Show 302 without following the destination, then [Analytics](http://127.0.0.1:18087/analytics). Explain why committed counts can lag. In [Reports](http://127.0.0.1:18087/reports), generate a CSV for that code. Use the Network panel to show 202, job ID, status and completed download. Compare CSV daily counts with the frozen snapshot. |
+| 4–6 min | Evgeniy | Show independent monitoring. Run the API experiment, point out the surviving identity, any errors, explicit degraded state and return of the stopped instance. |
+| 6–8 min | Evgeniy and Darya | Run the primary experiment. Identify old and new primary, gap between successful writes, secondary rejoin, verified reads and click bounds. Wait for recovery. |
+| 8–10 min | All three | Show System up, the green aggregate followed by the image artifact at the merge SHA, then each student's [commits, PRs and review links](abet_evidence.md). |
 
-Use measured timelines for the timed presentation. For a requested live reproduction, first verify `docker compose ps`, the intended project name and the port. For the default project only, run these sequentially and verify recovery after each.
+In the second terminal enter the actual code when prompted. The four reads must succeed. Watch for both served_by values. Each redirect is a real event.
 
 ```sh
-python3 tests/experiments/failure_experiments.py api --project linqo --base-url http://127.0.0.1:8080
-python3 tests/experiments/failure_experiments.py mongodb --project linqo --base-url http://127.0.0.1:8080
+base=http://127.0.0.1:18087
+printf 'Short code? '
+read -r code
+for i in 1 2 3 4; do curl -fsS "$base/api/v1/links/$code"; echo; done
+for i in 1 2 3; do curl -sS -o /dev/null -D - "$base/r/$code"; done
+curl -fsS "$base/api/v1/links/$code/analytics"
 ```
 
-These commands stop a real API or kill the detected primary and restore the target. They create records and write timestamped evidence. Keep the first attempt even if it fails.
+For an independent repeat, `python3 tests/e2e/check_stack.py http://127.0.0.1:18087` checks 201, both identities on real link responses, five 302s, five processed clicks, 202, completion, CSV and monitoring. It creates a separate link and job.
 
-## Release procedure for a later authorized session
+### Failure runs on the disposable project only
 
-1. Complete and review the 6–8 slide `docs/presentation.pdf` separately. Confirm names, group, instructor access and submission instructions. Close individual and contract review gaps. Require the aggregate test check. Obtain explicit merge and release approval.
-2. After the authorized merge, verify the final **main SHA**, successful main push CI and five-image artifact. Inspect the tracked files, slides, historical logs and screenshots for privacy. The ZIP must contain the committed sources, contracts, tests, documentation and appropriate evidence. Exclude local environments, IDE directories, build output, data directories, private credentials and unrelated artifacts.
-3. Only after approval, from the reviewed Git checkout, run the following in Bash. Set `APPROVED_SHA` to the authorized full SHA. Stop on any mismatch or existing tag. The archive is written outside the checkout.
+Check the Compose project and port. Stop if either differs. Run one experiment at a time. The scripts stop one API or kill the detected MongoDB primary and attempt restoration. Keep all evidence, including failed runs. Show [prior timelines](failure_experiments.md) explicitly as historical if recovery takes longer than the slot.
 
 ```sh
-set -eu
+docker compose ls
+docker compose ps -a
+python3 tests/experiments/failure_experiments.py api --project linqo-defense-171226 --base-url http://127.0.0.1:18087
+```
+
+Check the exit status and wait for System to return to up before continuing.
+
+```sh
+python3 tests/experiments/failure_experiments.py mongodb --project linqo-defense-171226 --base-url http://127.0.0.1:18087
+docker compose ps -a
+curl -fsS http://127.0.0.1:18087/api/v1/status
+```
+
+Two of three voting members can elect a new primary. Majority writes pause during election and cannot be confirmed without a majority. This favors consistency over write availability during a partition. The experiment stops a process. It measures a client-visible success gap, which also includes discovery and request latency. nginx can maintain partial service with transient errors and avoids replaying unsafe writes.
+
+## Individual questions · 15–30 minutes
+
+- Sofiya shows the confirmed publish path, the same-key test and what a lost publisher confirmation means.
+- Darya shows the atomic marker and counters, the expiring lease, snapshot hash and deterministic MinIO key.
+- Evgeniy shows freshness checks, failed-response rejection, recovery evidence and the five-job CI gate.
+
+## Verify the submission
+
+Use a Git checkout with GitHub CLI access. Compare the tag, main merge at release, CI head and archive comment. The release ZIP is named `Serbina_Ivaikina_Kurlykov_Final.zip`. Run the archive commands in its containing directory.
+
+```sh
 git fetch origin main --tags
-sha=$(git rev-parse origin/main)
-test "$sha" = "${APPROVED_SHA:?Set the reviewed full SHA first}"
-test -z "$(git tag --list v1.0-final)"
-test -z "$(git ls-remote --tags origin refs/tags/v1.0-final)"
-git cat-file -e "$sha:docs/presentation.pdf"
-gh run list --branch main --commit "$sha" --event push --workflow ci.yml
-gh run view "${APPROVED_RUN_ID:?Select the successful main push above}" --exit-status
-test "$(gh run view "$APPROVED_RUN_ID" --json headSha,headBranch,event,conclusion --jq '[.headSha,.headBranch,.event,.conclusion]|join(" ")')" = "$sha main push success"
-test ! -e ../Linqo-v1.0-final.zip
-git archive --format=zip --prefix=Linqo/ -o ../Linqo-v1.0-final.zip "$sha"
-unzip -t ../Linqo-v1.0-final.zip
-unzip -Z1 ../Linqo-v1.0-final.zip
-shasum -a 256 ../Linqo-v1.0-final.zip
+git rev-parse 'v1.0-final^{commit}' origin/main
+git log --graph --oneline --max-count=15 v1.0-final
+git shortlog -sn v1.0-final
+gh pr view 11 --web
+gh run list --workflow ci.yml --branch main --event push --commit "$(git rev-parse 'v1.0-final^{commit}')"
 ```
-
-Review that listing and inspect the actual archive before publication. The following is a **separate**, authorization-dependent step. Never move an existing tag.
 
 ```sh
-set -eu
-git fetch origin main --tags
-test "$(git rev-parse origin/main)" = "$APPROVED_SHA"
-test -z "$(git ls-remote --tags origin refs/tags/v1.0-final)"
-git tag -a v1.0-final "$APPROVED_SHA" -m "Linqo DCC 4441 final submission"
-git push origin refs/tags/v1.0-final
-git ls-remote --tags origin 'refs/tags/v1.0-final*'
+unzip -tq Serbina_Ivaikina_Kurlykov_Final.zip
+unzip -z Serbina_Ivaikina_Kurlykov_Final.zip
+shasum -a 256 Serbina_Ivaikina_Kurlykov_Final.zip
 ```
 
-The peeled remote tag must resolve to the approved SHA. Submission to the instructor is a separate team action.
+After the demonstration, `docker compose stop` stops the core without deleting volumes. With optional charts use `bash scripts/full_compose.sh -f docker-compose.grafana.yml stop`. Sofiya handles the university upload separately.

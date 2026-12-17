@@ -2,7 +2,7 @@
 
 **Small links. Big insights.** A distributed URL shortener and analytics service for DCC 4441, Distributed & Cloud Computing, topic T3. This is a local cloud-equivalent deployment. It needs no AWS account.
 
-Create a short link, count redirects asynchronously and download an immutable CSV snapshot. The System page shows observations from a separate monitoring service. This checkout contains the integrated candidate. See the [release audit](docs/release_readiness.md) before treating any revision as a release.
+Create a short link, count redirects asynchronously and download an immutable CSV snapshot. The System page shows observations from a separate monitoring service. See the [verification record](docs/release_readiness.md), [eight-slide presentation](docs/presentation.pdf) and [live demonstration](docs/defense_demo.md). Match the tag to the successful main push before distributing an archive.
 
 ## Run from a clean Git checkout
 
@@ -51,7 +51,7 @@ python tests/infrastructure/verify.py
 python scripts/verify_frontend.py
 ```
 
-On a **new, empty** local full stack with `PUBLIC_BASE_URL=http://localhost:8080`, before any other scenario, exercise the interface and save screenshots to a new private directory. The script performs real writes.
+On a **new, empty** local full stack with `PUBLIC_BASE_URL=http://localhost:8080`, before any other scenario, exercise the interface and save screenshots to a new private directory. Use the exact configured origin, including the hostname. This opt-in Chromium check performs real writes. CI runs a browser fixture suite and a separate live HTTP check.
 
 ```sh
 node frontend/tests/release/live.mjs http://localhost:8080 ../linqo-live
@@ -61,13 +61,13 @@ docker compose run --rm --no-deps --entrypoint python worker-check /checks/check
 docker compose run --rm --no-deps generator-check
 ```
 
-## Team and implementation
+## Team and implementation · ICT4401-ENG-1
 
 | Student | Responsibility |
 |---|---|
-| A · Sofiya Serbina ([vesta-12](https://github.com/vesta-12)) | Contracts, FastAPI, RabbitMQ producers, nginx, orchestration, React/TypeScript UI |
-| B · Darya Ivaikina ([nastoikazhenshen](https://github.com/nastoikazhenshen)) | Three MongoDB nodes, private MinIO, transactional analytics and report consumers, local CSV function |
-| C · Kurlykov Yevgenii ([ZxZxZ143](https://github.com/ZxZxZ143)) | Integration, independent monitoring, failure experiments, Prometheus, Grafana and GitHub Actions |
+| A · Sofiya Serbina ([vesta-12](https://github.com/vesta-12)) | **System Architecture, Core Platform & Frontend**. Contracts, FastAPI, RabbitMQ producers, nginx, orchestration, React/TypeScript UI |
+| B · Darya Ivaikina ([nastoikazhenshen](https://github.com/nastoikazhenshen)) | **Data, Asynchronous Processing & Serverless**. Three MongoDB nodes, private MinIO, transactional analytics and report consumers, local CSV function |
+| C · Evgeniy Kurlykov ([ZxZxZ143](https://github.com/ZxZxZ143)) | **Integration, Monitoring & Reliability**. Integration, independent monitoring, failure experiments, Prometheus, Grafana and GitHub Actions |
 
 nginx balances two stateless FastAPI instances. Confirmed RabbitMQ events feed the analytics and report consumers. MongoDB stores mappings, deduplication markers and jobs. The worker invokes a local event-driven function, verifies its MinIO object and records completion. External components also include Python, PyMongo, aio-pika, aiobotocore, Uvicorn, Vite, Lucide, pytest, Vitest and Playwright. Image digests and dependency locks live with the builds.
 
@@ -80,4 +80,4 @@ All services share a single host. RabbitMQ and MinIO each have one node. This la
 - [CI and protection](docs/ci.md) · [Failure timelines](docs/failure_experiments.md) · [Adversarial review](docs/adversarial_review.md) · [Evidence](logs/)
 - [Team contract](docs/team_contract.md) · [Tasks](docs/tasks.md) · [Integration log](docs/integration_log.md) · [ABET evidence](docs/abet_evidence.md) · [Defense and packaging](docs/defense_demo.md)
 
-ChatGPT, Codex and Claude assisted with implementation, tests, diagnostics and documentation. The release audit used Codex under Sofiya's direction. Automated checks and generated reviews cannot establish individual peer review or personal defense participation.
+ChatGPT, Codex and Claude assisted with implementation, tests, diagnostics and documentation. Sofiya directed the Codex-assisted release audit, regression checks, evidence compilation, repository settings and release operations. The approved presentation was supplied by Sofiya. Automated checks and generated reviews cannot establish individual peer review or personal defense participation.

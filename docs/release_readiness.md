@@ -1,4 +1,10 @@
-# Release readiness · December 16, 2026
+# Release readiness · December 17, 2026
+
+[Final integration #11](https://github.com/vesta-12/Linqo/pull/11) preserves all three contributors. See [current agreement](team_contract.md#agreement-register), [ABET](abet_evidence.md), [protection](ci.md#required-check), [presentation](presentation.pdf) and [defense](defense_demo.md). Match the peeled final tag to the merge SHA, [main push](https://github.com/vesta-12/Linqo/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) and image artifact. The pre-merge record cannot certify a future SHA.
+
+On December 17, the assertion fixes and new transport regression raised the local non-integration count to 349. See the [integration log](integration_log.md) and [offline reanalysis of both December 16 timelines](../logs/release-20261217/replay.json). The approved slides describe the earlier run. Product services and retry logic were unchanged during finalization.
+
+## Historical baseline · December 16, 2026
 
 **Candidate only.** GitHub and `git ls-remote` showed `main` at `103001ff5cc94f7392b773fd1fa4b9af697ac643` with an empty tree. No releases, tags, main workflow runs, protection or effective rules were found at audit time. PRs 1–4 and 6–10 were open, including draft 7. Only [5](https://github.com/vesta-12/Linqo/pull/5) was merged, into `feature/url-shortening-redirects`. Its merge tree `c2ad6a1` matches `87b40fd` exactly.
 
@@ -6,20 +12,20 @@ The candidate started from that main commit and fast-forwarded **only the new br
 
 ## Requirement traceability
 
-PASS denotes a verified technical scenario on this candidate. The project still needs a reviewed merge, final main CI, personal evidence and presentation. [Run data](../logs/release-20261216/) and the [integration log](integration_log.md) identify distinct checks. Prior branch runs alone are insufficient.
+PASS denotes a verified technical scenario on this candidate. Later evidence is linked above. [Run data](../logs/release-20261216/) and the [integration log](integration_log.md) identify distinct checks. Prior branch runs alone are insufficient.
 
 | ID | Status at local audit | Owner | Implementation | Verification and evidence |
 |---|---|---|---|---|
-| F1 | PASS technical, agreement pending | A with B/C | [REST](../api/openapi.yaml), [messages](../api/messages.md), [observer](../api/monitoring.yaml) | Both specs validated, [11 snapshots](../scripts/check_contract_snapshots.py), five message examples and [live interfaces](../logs/release-20261216/interfaces.json) |
+| F1 | PASS · policy agreement Dec 17 | A with B/C | [REST](../api/openapi.yaml), [messages](../api/messages.md), [observer](../api/monitoring.yaml) | Both specs validated, [11 snapshots](../scripts/check_contract_snapshots.py), five message examples and [live interfaces](../logs/release-20261216/interfaces.json) |
 | F2 | PASS | A/B | [acceptance](../services/api/app/reports.py), [consumers](../services/worker/main.py) | `test_atomic_idempotency_across_both_real_api_instances`, [live 202 and UUID](../logs/release-20261216/live.json) |
 | F3 | PASS | A with B/C fragments | [default Compose](../docker-compose.yml) | `docker compose up`, [clock and service states](../logs/release-20261216/startup.json), `tests/e2e/check_stack.py` |
 | F4 | PASS | B | [replica set](../infrastructure/mongodb/), [bucket](../infrastructure/minio/) | [storage smoke](../tests/storage/smoke.py), [before](../logs/release-20261216/before.json) and [after](../logs/release-20261216/after.json) recreation |
 | F5 | PASS | A | [gateway](../nginx/nginx.frontend.conf) | `test_real_end_to_end_persistence_and_load_balancing` plus both identities in [live redirects](../logs/release-20261216/live.json) |
 | F6 | PASS with measured errors | C harness, A-directed rerun | [experiment runner](../tests/experiments/failure_experiments.py) | `api_experiment` and `mongodb_experiment`, [API](../logs/experiments/20261216T121716Z_api/summary.json), [MongoDB](../logs/experiments/20261216T121801Z_mongodb/summary.json), [CAP](architecture.md) |
 | F7 | PASS local emulation | B | [invocation and verification](../services/worker/report_consumer.py), [function](../services/report_generator/) | `test_live_repeat_and_checksum`, [actual object](../logs/release-20261216/before.json), [function outage and recovery](../logs/release-20261216/recovery.json) |
-| F8 | PENDING exact GitHub run at commit time | C with A startup correction | [workflow](../.github/workflows/ci.yml) | Five jobs, `All tests passed` and push-only `Package images`. Check the [candidate runs](https://github.com/vesta-12/Linqo/actions?query=branch%3Afix%2Ffinal-submission-readiness) at the PR SHA. [Main protection](ci.md) absent at audit. |
+| F8 | PASS at 298d333 | C with A startup correction | [Workflow](../.github/workflows/ci.yml) | [Push including package](https://github.com/vesta-12/Linqo/actions/runs/49796239396) and [PR](https://github.com/vesta-12/Linqo/actions/runs/49796317069). Verify main independently. |
 | F9 | PASS scoped checks | A/B/C | [URL validation](../services/api/app/urls.py), [events](../services/worker/events.py), [exclusions](../.gitignore) | `test_real_request_log_privacy`, `test_invalid_or_missing_key_never_persists`, S3 denial check, scan limitations below |
-| F10 | PASS core documents | A/B/C | [README](../README.md), [architecture](architecture.md), [tasks](tasks.md), [log](integration_log.md) | [ABET links](abet_evidence.md), [defense and packaging](defense_demo.md). Presentation remains a separate blocker for submission. |
+| F10 | PASS · PDF added Dec 17 | A/B/C | [README](../README.md), [architecture](architecture.md), [tasks](tasks.md), [log](integration_log.md) | [ABET links](abet_evidence.md), [defense and packaging](defense_demo.md). Presentation remains a separate blocker for submission. |
 | Independent monitoring | PASS | C, A UI correction | [probes](../services/monitoring/probes.py), [System](../frontend/src/pages/System.tsx) | `test_readyz_turns_503_when_observations_go_stale`, [partial readiness regression](../frontend/tests/unit/system.test.tsx), eight live observations and two failure transitions |
 
 ## Reproduction and evidence
@@ -42,6 +48,6 @@ Run `python3 tests/experiments/failure_experiments.py api --project linqo-rc-161
 
 A signature and path review covered tracked files, reachable Git blobs and commit messages. Test URIs, public placeholders, code references, verification prose and synthetic canary strings produced matches. No genuine credential was identified. Current private values were checked against tracked content and the frontend build. The image build contexts restrict copied sources. Monitor access to the broker is shared, the function has no database or AMQP secret, and the API object reader failed a forbidden write. Application access logs omit destinations. Docker administrators can inspect configuration. This is not an exhaustive binary, historical artifact or vulnerability assessment. npm audit and a no-resolution pip-audit of the hashed test lock reported no known issues in their scope. Windows wheel resolution and hash checks were performed for CPython 3.12 x64 on macOS, without native Windows execution.
 
-## Release gates
+## Release checks
 
-See [individual actions](abet_evidence.md), [branch rules](ci.md) and [release procedure](defense_demo.md). Verify the final SHA after any merge. No final tag, presentation PDF, submission ZIP or instructor delivery is part of this audit.
+The [defense guide](defense_demo.md) includes the exact commands for checking the final tag, CI and archive. Sofiya is responsible for the university submission. Branch evidence alone does not certify delivery.

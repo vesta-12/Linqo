@@ -102,7 +102,7 @@ Each run takes about a minute. The script finds the target itself, always starts
 
 ## Who did what
 
-**Final runs** (December 15, 2026, 15:38 and 15:40 UTC): run jointly by the team. Kurlykov Yevgenii (Student C) ran them on their own computer and watched the system in Grafana. Participation is recorded as reported by Student C.
+**Final runs** (December 15, 2026, 15:38 and 15:40 UTC): run jointly by the team. Evgeniy Kurlykov (Student C) ran them on their own computer and watched the system in Grafana. Participation is recorded as reported by Student C.
 
 Roles for these experiments, as assigned in the [architecture plan](architecture.md#consistency-cap-and-failure-experiments):
 
@@ -110,7 +110,7 @@ Roles for these experiments, as assigned in the [architecture plan](architecture
 |---|---|
 | A: Sofiya Serbina | API and nginx diagnosis |
 | B: Darya Ivaikina | Data and election diagnosis |
-| C: Kurlykov Yevgenii | Running the experiments and collecting the evidence |
+| C: Evgeniy Kurlykov | Running the experiments and collecting the evidence |
 
 The table shows the plan. The personal actions of A and B during the runs are to be added by them.
 

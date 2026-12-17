@@ -1,5 +1,7 @@
 # Student B — Worker, storage and serverless handoff
 
+This records the original delivery. For the integrated service use [current startup](../README.md), [delivery policy 1.1](../api/messages.md) and [release results](release_readiness.md).
+
 Owner: Darya Ivaikina (`nastoikazhenshen`). Repository: `vesta-12/Linqo`.
 Base: `d3808fd1aaea55a5bc64d9785492a464ccbcfd06` (Student A frontend). Delivery branch: [feature/report-worker-serverless](https://github.com/vesta-12/Linqo/tree/feature/report-worker-serverless), which includes `feature/analytics-worker-storage`. Student C performs full team integration and branch merges. This document supersedes preliminary runtime status in the phase-specific documents. AI assistance (ChatGPT) was used for code, tests and documentation; local execution and commits were performed by Student B.
 

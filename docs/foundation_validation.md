@@ -79,7 +79,7 @@ A subsequent documentation-only record commit may capture these actual publicati
 
 ## Limitations and agreement
 
-No running application, eight-test CI suite, merge protection, failure evidence, measured election time, clean-clone startup, instructor access or three-person agreement has been verified. B/C identities remain TBD. The contract is proposed. Part B is explicitly out of scope. Pattern-based secret review cannot guarantee detection of every possible credential.
+No running application, eight-test CI suite, merge protection, failure evidence, measured election time, clean-clone startup, instructor access or three-person agreement has been verified. The identities were unconfirmed at this checkpoint. See the [current roster](team_contract.md). The contract is proposed. Part B is explicitly out of scope. Pattern-based secret review cannot guarantee detection of every possible credential.
 
 ## Part A.1 — authorized GitHub foundation resolution
 

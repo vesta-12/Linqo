@@ -80,7 +80,7 @@ docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml 
 docker compose --env-file .env --env-file .env.api -f docker-compose.broker.yml -f docker-compose.api.yml down
 ```
 
-MongoDB must support snapshot transactions: a standalone server is insufficient for analytics. B owns the actual three-member deployment and production MinIO/function. The default base Compose remains broker-only; this phase does not claim one-command complete-team-stack readiness. Normal shutdown preserves named data volumes. API containers still run UID/GID 10001, read-only with tmpfs/capabilities dropped. Nginx is unchanged and still disables unsafe retries for every method.
+MongoDB must support snapshot transactions: a standalone server is insufficient for analytics. B owns the actual three-member deployment and production MinIO/function. The B.3 broker-only base is now docker-compose.broker.yml. The [current default](../docker-compose.yml) starts the complete integrated stack. Normal shutdown preserves named data volumes. API containers still run UID/GID 10001, read-only with tmpfs/capabilities dropped. Nginx is unchanged and still disables unsafe retries for every method.
 
 ## Test-only Docker environment
 

@@ -18,7 +18,9 @@ Images are not published to a registry.
 
 At the December 16 audit, GitHub reported `protected=false`, classic protection returned 404 and the effective branch rules list was empty. No settings were changed.
 
-An owner should open Settings → Rules → Rulesets → New branch ruleset, target the default branch `main`, select Active, require a pull request and require status checks to pass. Add the GitHub Actions check **All tests passed** from the CI workflow, save and verify it appears as required on an open PR. Check for bypass actors. If using classic protection instead, select the same branch, pull request rule and check. [GitHub ruleset instructions](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository).
+On December 17 the owner authorized [Protect main](https://github.com/vesta-12/Linqo/rules/29806961). The [active rule](../logs/release-20261217/ruleset.json) and [effective branch response](../logs/release-20261217/effective-main.json) agree. GitHub reported main protected and listed **All tests passed** as required on #11. The check is bound to GitHub Actions (15368). PRs are mandatory. Force pushes and deletion are blocked. There are no bypass actors, linear-history requirement or additional numeric approval threshold. The course review obligation is tracked separately.
+
+Recheck with `gh api repos/vesta-12/Linqo/rules/branches/main` and `gh api repos/vesta-12/Linqo/branches/main --jq .protected`.
 
 The aggregate runs even on a failure. It compares all five prerequisite results with success. The release correction also avoids dumping raw dependency logs on CI failures. The test lock now includes the Windows-only colorama wheel for pytest. A Windows wheel resolution on macOS is distinct from running the suite natively on Windows.
 

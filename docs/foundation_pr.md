@@ -2,7 +2,7 @@
 
 ## Project overview
 
-Linqo — Distributed URL Shortener & Analytics Service ("Small links. Big insights.") is a three-student DCC 4441 final project, approved topic T3. This PR establishes the proposed foundation before dependent implementation. Documentation and contracts are in English; agreement by the real team is pending.
+Linqo — Distributed URL Shortener & Analytics Service ("Small links. Big insights.") is a three-student DCC 4441 final project, approved topic T3. This PR establishes the proposed foundation before dependent implementation. Documentation and contracts are in English; agreement was pending at this checkpoint. See the [later register](team_contract.md#agreement-register).
 
 Scope: documentation, declarative contracts and .gitignore only. No API application, worker, database/broker/object-store runtime, function handler, monitoring application, nginx configuration, Compose runtime, CI workflow or frontend is implemented. No runtime success or checkpoint completion is claimed. User main.py and IDE files are excluded.
 
@@ -34,8 +34,8 @@ Message/function schema 1.0: click.recorded, report.requested and report.generat
 | Student | Identity | Independent area |
 |---|---|---|
 | A | Sofiya Serbina / vesta-12 | Architecture, API, producers/RabbitMQ, nginx/two APIs, shared Compose orchestration, API tests/docs and integration coordination |
-| B | Name and GitHub TBD | Analytics worker, MongoDB/transactions/deduplication, MinIO, report function and own tests/docs |
-| C | Name and GitHub TBD | Independent monitoring, probes, CI/gated packaging, integration/failure tests, evidence and own docs |
+| B | Darya Ivaikina / nastoikazhenshen (confirmed later) | Analytics worker, MongoDB/transactions/deduplication, MinIO, report function and own tests/docs |
+| C | Evgeniy Kurlykov / ZxZxZ143 (confirmed later) | Independent monitoring, probes, CI/gated packaging, integration/failure tests, evidence and own docs |
 
 Each student must have personal code/tests/docs/tasks/commits/PRs and at least two substantive reviews of another student's PRs. No B/C identity, review, contribution or approval is fabricated.
 
