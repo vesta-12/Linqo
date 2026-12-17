@@ -1,0 +1,1 @@
+{"status":"ready","dependencies":{"mongodb":{"status":"up","checked_at":"2026-12-10T22:17:35.780586Z"},"rabbitmq":{"status":"up","checked_at":"2026-12-10T22:17:35.831092Z"}},"served_by":"api-2"}

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-10T19:01:18.623101+00:00",
+  "original_copy": {
+    "branch": "docs/foundation-contract",
+    "head": "e677fb69b66bee9baaef6a81d392b78fc01a7a27",
+    "status": "AM main.py\n",
+    "index": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\tmain.py\n",
+    "main": "bec6b07c8dc4f5cca9a44b4d1ea001eb4bdc141a8f258929a81519b600905ea0",
+    "staged": "c58a28faaa8b65855095c63437886b7824e5439c71cf76a491b3291ff7dbf89f",
+    "unstaged": "0ab5a523688664c0a4d3db0e707e9ecace80a13bb946a8125fe148d724b52a70"
+  },
+  "original_files_preserved": 18,
+  "candidate_files_scanned": 237,
+  "secret_signature_findings": [],
+  "ignored_local_artifacts": [
+    ".env",
+    ".env.api",
+    ".env.integration",
+    ".venv/bin/python",
+    ".idea/workspace.xml",
+    "frontend/node_modules/pkg/index.js",
+    "frontend/dist/index.html",
+    "frontend/test-results/trace.zip"
+  ],
+  "unchanged_B4_files": [
+    "nginx/nginx.conf",
+    "docker-compose.yml",
+    "docker-compose.smoke.yml",
+    "services/api/app/urls.py",
+    "services/api/app/object_storage.py",
+    "services/api/requirements.txt",
+    "tests/api/requirements.txt",
+    "tests/infrastructure/verify.py"
+  ],
+  "checks": [
+    "Original branch/HEAD/main.py/index/staged/unstaged hashes preserved",
+    "Original queue/function contract and source revision hashes preserved",
+    "No common AWS/GitHub/private-key signatures in candidate text files",
+    "Env, IDE, virtualenv, npm/build and transient browser artifacts ignored",
+    "No server-side HTTP destination fetch client added",
+    "git diff --check and staged diff --check"
+  ],
+  "limitations": "Signature and targeted source review, not universal secret detection or a penetration test. Browser dependencies separately audited by npm."
+}

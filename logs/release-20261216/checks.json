@@ -1,0 +1,74 @@
+{
+  "runtime_revision": "4deb13e93db2b4b3398e7724a59addfb364b2401",
+  "source": "Local audit, 2026-12-16, macOS ARM64. Independent suites, no combined count.",
+  "pytest_unit": {
+    "api": 153,
+    "experiments": 24,
+    "infrastructure": 12,
+    "integration": 2,
+    "monitoring": 112,
+    "worker": 33
+  },
+  "pytest_integration": {
+    "integration": 16
+  },
+  "infrastructure": {
+    "status": "PASS",
+    "checks": 18
+  },
+  "api_container": {
+    "status": "PASS",
+    "checks": 5
+  },
+  "worker_container_passed": 9,
+  "reports_container_passed": 12,
+  "generator_container_passed": 5,
+  "storage": [
+    "PASS Mongo majority transaction, all-member replication, unique index",
+    "PASS S3 bytes, content type, size, SHA-256, read-only API account"
+  ],
+  "stack": [
+    "PASS readiness",
+    "PASS create link",
+    "PASS both API instances serve requests",
+    "PASS redirects",
+    "PASS worker counted every click once",
+    "PASS report accepted",
+    "PASS report generated",
+    "PASS CSV download",
+    "PASS CSV contains every click",
+    "PASS monitoring sees every component up"
+  ],
+  "browser_fixture_stages": [
+    1,
+    6,
+    1,
+    1
+  ],
+  "browser_fixture_scope": "B.5 fixture tests run before partial-observation fix. Live acceptance on corrected System UI in live.json.",
+  "frontend_unit": "35 passed (35)",
+  "frontend_typecheck_build": "PASS",
+  "contract_snapshots": 11,
+  "openapi": [
+    "api/openapi.yaml",
+    "api/monitoring.yaml"
+  ],
+  "prometheus": {
+    "monitoring": "up",
+    "rabbitmq": "up"
+  },
+  "grafana": "13.4.0, health database ok, browser dashboard up",
+  "npm_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "windows_check": "3.12 win_amd64 dry-run, win32 marker selected explicitly, hashed binaries only, no Windows session",
+  "transients": [
+    "Initial partial-readiness assertion failed before fix 4deb13e.",
+    "Initial schema sweep download HTTP 503. Six repeats HTTP 200 and complete second sweep passed. Cause unconfirmed."
+  ]
+}

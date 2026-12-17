@@ -1,0 +1,5 @@
+ Container linqo-b1-storage-check-run-c3c181ea5fcb Creating
+ Container linqo-b1-storage-check-run-c3c181ea5fcb Created
+Mongo members: {'mongo1:27017': 'PRIMARY', 'mongo2:27017': 'SECONDARY', 'mongo3:27017': 'SECONDARY'}
+PASS Mongo majority transaction, all-member replication, unique index
+PASS S3 bytes, content type, size, SHA-256, read-only API account

@@ -1,0 +1,18 @@
+worker-1  | {"component": "analytics-worker", "outcome": "connected", "event_id": null}
+worker-1  | {"component": "report-worker", "outcome": "connected", "event_id": null}
+worker-1  | {"component": "report-worker", "outcome": "claimed", "event_id": "1d02a14c-44de-4304-b02c-b1103188858d"}
+worker-1  | {"component": "report-worker", "outcome": "completed", "event_id": "1d02a14c-44de-4304-b02c-b1103188858d", "attempt": 1}
+worker-1  | {"component": "report-worker", "outcome": "claimed", "event_id": "d6ca3096-ecc9-457d-99cf-ffa219365ff3"}
+worker-1  | {"component": "report-worker", "outcome": "completed", "event_id": "d6ca3096-ecc9-457d-99cf-ffa219365ff3", "attempt": 1}
+worker-1  | {"component": "report-worker", "outcome": "terminal_duplicate", "event_id": "d6ca3096-ecc9-457d-99cf-ffa219365ff3", "status": "completed"}
+worker-1  | {"component": "report-worker", "outcome": "terminal_duplicate", "event_id": "d6ca3096-ecc9-457d-99cf-ffa219365ff3", "status": "completed"}
+worker-1  | {"component": "report-worker", "outcome": "terminal_duplicate", "event_id": "d6ca3096-ecc9-457d-99cf-ffa219365ff3", "status": "completed"}
+worker-1  | {"component": "report-worker", "outcome": "terminal_duplicate", "event_id": "d6ca3096-ecc9-457d-99cf-ffa219365ff3", "status": "completed"}
+worker-1  | {"component": "report-worker", "outcome": "claimed", "event_id": "2856feb6-3e44-4e5c-bc93-d0b6ef55a580"}
+worker-1  | {"component": "analytics-worker", "outcome": "connected", "event_id": null}
+worker-1  | {"component": "report-worker", "outcome": "connected", "event_id": null}
+worker-1  | {"component": "report-worker", "outcome": "leases_recovered", "event_id": null, "count": 1}
+worker-1  | {"component": "report-worker", "outcome": "republished", "event_id": "2856feb6-3e44-4e5c-bc93-d0b6ef55a580"}
+worker-1  | {"component": "report-worker", "outcome": "claimed", "event_id": "2856feb6-3e44-4e5c-bc93-d0b6ef55a580"}
+worker-1  | {"component": "report-worker", "outcome": "completed", "event_id": "2856feb6-3e44-4e5c-bc93-d0b6ef55a580", "attempt": 1}
+worker-1  | {"component": "report-worker", "outcome": "terminal_duplicate", "event_id": "2856feb6-3e44-4e5c-bc93-d0b6ef55a580", "status": "completed"}

@@ -1,0 +1,576 @@
+{"at": "2026-12-15T14:45:25.856Z", "elapsed_ms": -12105, "kind": "mark", "label": "preflight_ok"}
+{"at": "2026-12-15T14:45:27.959Z", "elapsed_ms": -10001, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:27.960Z", "elapsed_ms": -10001, "kind": "mark", "label": "baseline_start"}
+{"at": "2026-12-15T14:45:27.960Z", "elapsed_ms": -10000, "kind": "status", "duration_ms": 2037, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:28.072Z", "elapsed_ms": -9888, "kind": "request", "duration_ms": 2165, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:28.165Z", "elapsed_ms": -9795, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:28.264Z", "elapsed_ms": -9696, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:28.364Z", "elapsed_ms": -9596, "kind": "request", "duration_ms": 2022, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:28.469Z", "elapsed_ms": -9491, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:28.569Z", "elapsed_ms": -9392, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:28.667Z", "elapsed_ms": -9294, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:28.767Z", "elapsed_ms": -9193, "kind": "request", "duration_ms": 2066, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:28.868Z", "elapsed_ms": -9093, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:28.972Z", "elapsed_ms": -8989, "kind": "status", "duration_ms": 2063, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:28.972Z", "elapsed_ms": -8988, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:29.069Z", "elapsed_ms": -8891, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:29.164Z", "elapsed_ms": -8796, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:29.264Z", "elapsed_ms": -8696, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:29.371Z", "elapsed_ms": -8590, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:29.469Z", "elapsed_ms": -8492, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:29.568Z", "elapsed_ms": -8392, "kind": "request", "duration_ms": 2089, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:29.663Z", "elapsed_ms": -8297, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:29.763Z", "elapsed_ms": -8198, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:29.861Z", "elapsed_ms": -8099, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:29.972Z", "elapsed_ms": -7988, "kind": "status", "duration_ms": 2048, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:29.972Z", "elapsed_ms": -7988, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:30.068Z", "elapsed_ms": -7892, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:30.174Z", "elapsed_ms": -7786, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:30.270Z", "elapsed_ms": -7690, "kind": "request", "duration_ms": 2018, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:30.368Z", "elapsed_ms": -7592, "kind": "request", "duration_ms": 2021, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:30.466Z", "elapsed_ms": -7495, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:30.575Z", "elapsed_ms": -7386, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:30.668Z", "elapsed_ms": -7292, "kind": "request", "duration_ms": 2065, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:30.774Z", "elapsed_ms": -7187, "kind": "request", "duration_ms": 2022, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:30.870Z", "elapsed_ms": -7090, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:30.966Z", "elapsed_ms": -6994, "kind": "status", "duration_ms": 2043, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:30.966Z", "elapsed_ms": -6994, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:31.071Z", "elapsed_ms": -6889, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:31.162Z", "elapsed_ms": -6799, "kind": "request", "duration_ms": 2054, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:31.266Z", "elapsed_ms": -6694, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:31.370Z", "elapsed_ms": -6590, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:31.468Z", "elapsed_ms": -6493, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:31.573Z", "elapsed_ms": -6387, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:31.674Z", "elapsed_ms": -6286, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:31.772Z", "elapsed_ms": -6188, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:31.867Z", "elapsed_ms": -6094, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:31.971Z", "elapsed_ms": -5989, "kind": "status", "duration_ms": 2027, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:31.977Z", "elapsed_ms": -5984, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:32.069Z", "elapsed_ms": -5891, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:32.167Z", "elapsed_ms": -5794, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:32.273Z", "elapsed_ms": -5687, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:32.369Z", "elapsed_ms": -5591, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:32.463Z", "elapsed_ms": -5497, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:32.561Z", "elapsed_ms": -5399, "kind": "request", "duration_ms": 2060, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:32.667Z", "elapsed_ms": -5294, "kind": "request", "duration_ms": 2018, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:32.764Z", "elapsed_ms": -5196, "kind": "request", "duration_ms": 2022, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:32.875Z", "elapsed_ms": -5086, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:32.968Z", "elapsed_ms": -4992, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:32.968Z", "elapsed_ms": -4992, "kind": "status", "duration_ms": 2032, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:33.074Z", "elapsed_ms": -4887, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:33.170Z", "elapsed_ms": -4791, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:33.271Z", "elapsed_ms": -4689, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:33.364Z", "elapsed_ms": -4596, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:33.469Z", "elapsed_ms": -4491, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:33.570Z", "elapsed_ms": -4391, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:33.674Z", "elapsed_ms": -4286, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:33.760Z", "elapsed_ms": -4200, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:33.863Z", "elapsed_ms": -4097, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:33.974Z", "elapsed_ms": -3986, "kind": "status", "duration_ms": 2040, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:33.975Z", "elapsed_ms": -3986, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:34.070Z", "elapsed_ms": -3891, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:34.167Z", "elapsed_ms": -3793, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:34.277Z", "elapsed_ms": -3684, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:34.372Z", "elapsed_ms": -3589, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:34.474Z", "elapsed_ms": -3487, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:34.569Z", "elapsed_ms": -3391, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:34.667Z", "elapsed_ms": -3294, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:34.764Z", "elapsed_ms": -3196, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:34.862Z", "elapsed_ms": -3099, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:34.972Z", "elapsed_ms": -2988, "kind": "status", "duration_ms": 2045, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:34.973Z", "elapsed_ms": -2988, "kind": "request", "duration_ms": 2057, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:35.067Z", "elapsed_ms": -2893, "kind": "request", "duration_ms": 2020, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:35.161Z", "elapsed_ms": -2799, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:35.270Z", "elapsed_ms": -2690, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:35.366Z", "elapsed_ms": -2594, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:35.466Z", "elapsed_ms": -2495, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:35.575Z", "elapsed_ms": -2385, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:35.665Z", "elapsed_ms": -2295, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:35.765Z", "elapsed_ms": -2195, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:35.869Z", "elapsed_ms": -2092, "kind": "request", "duration_ms": 2025, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:35.963Z", "elapsed_ms": -1997, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:35.964Z", "elapsed_ms": -1997, "kind": "status", "duration_ms": 2037, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:36.073Z", "elapsed_ms": -1888, "kind": "request", "duration_ms": 2025, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:45:36.170Z", "elapsed_ms": -1790, "kind": "request", "duration_ms": 2073, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:36.275Z", "elapsed_ms": -1686, "kind": "request", "duration_ms": 2018, "status": 502, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:45:36.366Z", "elapsed_ms": -1595, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:36.472Z", "elapsed_ms": -1488, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:36.568Z", "elapsed_ms": -1392, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:36.668Z", "elapsed_ms": -1293, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:36.765Z", "elapsed_ms": -1196, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:36.868Z", "elapsed_ms": -1092, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:36.969Z", "elapsed_ms": -991, "kind": "status", "duration_ms": 2027, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:36.969Z", "elapsed_ms": -991, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.063Z", "elapsed_ms": -898, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.167Z", "elapsed_ms": -794, "kind": "request", "duration_ms": 2023, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.271Z", "elapsed_ms": -689, "kind": "request", "duration_ms": 2059, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.362Z", "elapsed_ms": -598, "kind": "request", "duration_ms": 2016, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.472Z", "elapsed_ms": -488, "kind": "request", "duration_ms": 2054, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.571Z", "elapsed_ms": -390, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.672Z", "elapsed_ms": -288, "kind": "request", "duration_ms": 2019, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.770Z", "elapsed_ms": -190, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.870Z", "elapsed_ms": -91, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:37.960Z", "elapsed_ms": 0, "kind": "mark", "label": "failure_command"}
+{"at": "2026-12-15T14:45:37.966Z", "elapsed_ms": 6, "kind": "status", "duration_ms": 2062, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:37.967Z", "elapsed_ms": 6, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.062Z", "elapsed_ms": 101, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.161Z", "elapsed_ms": 200, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.274Z", "elapsed_ms": 313, "kind": "request", "duration_ms": 2025, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.362Z", "elapsed_ms": 401, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.465Z", "elapsed_ms": 505, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.562Z", "elapsed_ms": 601, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.665Z", "elapsed_ms": 705, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.765Z", "elapsed_ms": 804, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.860Z", "elapsed_ms": 900, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.976Z", "elapsed_ms": 1015, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:38.976Z", "elapsed_ms": 1016, "kind": "status", "duration_ms": 2073, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:39.070Z", "elapsed_ms": 1110, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.170Z", "elapsed_ms": 1209, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.264Z", "elapsed_ms": 1304, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.362Z", "elapsed_ms": 1402, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.474Z", "elapsed_ms": 1514, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.556Z", "elapsed_ms": 1596, "kind": "mark", "label": "failure_returned", "exit_code": 0}
+{"at": "2026-12-15T14:45:39.563Z", "elapsed_ms": 1602, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.666Z", "elapsed_ms": 1706, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.776Z", "elapsed_ms": 1816, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.868Z", "elapsed_ms": 1908, "kind": "request", "duration_ms": 2069, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:39.966Z", "elapsed_ms": 2006, "kind": "status", "duration_ms": 2029, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:39.967Z", "elapsed_ms": 2006, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.062Z", "elapsed_ms": 2101, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.167Z", "elapsed_ms": 2207, "kind": "request", "duration_ms": 2022, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.262Z", "elapsed_ms": 2301, "kind": "request", "duration_ms": 3025, "status": 504, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:45:40.372Z", "elapsed_ms": 2412, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.464Z", "elapsed_ms": 2504, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.573Z", "elapsed_ms": 2612, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.661Z", "elapsed_ms": 2701, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.765Z", "elapsed_ms": 2805, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.868Z", "elapsed_ms": 2908, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:40.974Z", "elapsed_ms": 3014, "kind": "status", "duration_ms": 2032, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:40.975Z", "elapsed_ms": 3014, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.073Z", "elapsed_ms": 3112, "kind": "request", "duration_ms": 2015, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.169Z", "elapsed_ms": 3209, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.273Z", "elapsed_ms": 3313, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.370Z", "elapsed_ms": 3410, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.463Z", "elapsed_ms": 3503, "kind": "request", "duration_ms": 2076, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.565Z", "elapsed_ms": 3605, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.677Z", "elapsed_ms": 3717, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.774Z", "elapsed_ms": 3814, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.871Z", "elapsed_ms": 3911, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:41.965Z", "elapsed_ms": 4004, "kind": "status", "duration_ms": 2026, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:41.965Z", "elapsed_ms": 4005, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.071Z", "elapsed_ms": 4111, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.169Z", "elapsed_ms": 4209, "kind": "request", "duration_ms": 2059, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.269Z", "elapsed_ms": 4308, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.368Z", "elapsed_ms": 4408, "kind": "request", "duration_ms": 2080, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.473Z", "elapsed_ms": 4512, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.570Z", "elapsed_ms": 4609, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.668Z", "elapsed_ms": 4707, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.763Z", "elapsed_ms": 4802, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.875Z", "elapsed_ms": 4915, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:42.973Z", "elapsed_ms": 5013, "kind": "status", "duration_ms": 2036, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:42.973Z", "elapsed_ms": 5013, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.062Z", "elapsed_ms": 5101, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.165Z", "elapsed_ms": 5205, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.272Z", "elapsed_ms": 5312, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.369Z", "elapsed_ms": 5408, "kind": "request", "duration_ms": 2018, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.471Z", "elapsed_ms": 5511, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.561Z", "elapsed_ms": 5601, "kind": "request", "duration_ms": 2020, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.667Z", "elapsed_ms": 5707, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.772Z", "elapsed_ms": 5812, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.869Z", "elapsed_ms": 5908, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.964Z", "elapsed_ms": 6004, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:43.964Z", "elapsed_ms": 6004, "kind": "status", "duration_ms": 2025, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:44.067Z", "elapsed_ms": 6106, "kind": "request", "duration_ms": 2017, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.166Z", "elapsed_ms": 6206, "kind": "request", "duration_ms": 2057, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.272Z", "elapsed_ms": 6312, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.369Z", "elapsed_ms": 6409, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.475Z", "elapsed_ms": 6515, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.573Z", "elapsed_ms": 6613, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.668Z", "elapsed_ms": 6707, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.772Z", "elapsed_ms": 6811, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.869Z", "elapsed_ms": 6908, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.960Z", "elapsed_ms": 7000, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:44.973Z", "elapsed_ms": 7013, "kind": "status", "duration_ms": 2046, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:45.070Z", "elapsed_ms": 7110, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.173Z", "elapsed_ms": 7212, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.265Z", "elapsed_ms": 7305, "kind": "request", "duration_ms": 3051, "status": 504, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:45:45.366Z", "elapsed_ms": 7406, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.472Z", "elapsed_ms": 7512, "kind": "request", "duration_ms": 2066, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.562Z", "elapsed_ms": 7601, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.668Z", "elapsed_ms": 7707, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.774Z", "elapsed_ms": 7814, "kind": "request", "duration_ms": 2062, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.873Z", "elapsed_ms": 7913, "kind": "request", "duration_ms": 2070, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.968Z", "elapsed_ms": 8008, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:45.968Z", "elapsed_ms": 8008, "kind": "status", "duration_ms": 2049, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:46.062Z", "elapsed_ms": 8102, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.175Z", "elapsed_ms": 8214, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.273Z", "elapsed_ms": 8313, "kind": "request", "duration_ms": 2058, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.362Z", "elapsed_ms": 8401, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.466Z", "elapsed_ms": 8506, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.567Z", "elapsed_ms": 8607, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.666Z", "elapsed_ms": 8705, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.768Z", "elapsed_ms": 8807, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.869Z", "elapsed_ms": 8909, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:46.966Z", "elapsed_ms": 9005, "kind": "status", "duration_ms": 2052, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:46.966Z", "elapsed_ms": 9006, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.074Z", "elapsed_ms": 9114, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.170Z", "elapsed_ms": 9209, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.263Z", "elapsed_ms": 9303, "kind": "request", "duration_ms": 2021, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.360Z", "elapsed_ms": 9400, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.478Z", "elapsed_ms": 9518, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.566Z", "elapsed_ms": 9605, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.665Z", "elapsed_ms": 9705, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.766Z", "elapsed_ms": 9806, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.875Z", "elapsed_ms": 9914, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:47.965Z", "elapsed_ms": 10004, "kind": "status", "duration_ms": 2037, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:47.965Z", "elapsed_ms": 10004, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.073Z", "elapsed_ms": 10113, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.166Z", "elapsed_ms": 10206, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.271Z", "elapsed_ms": 10311, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.369Z", "elapsed_ms": 10409, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.474Z", "elapsed_ms": 10514, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.567Z", "elapsed_ms": 10607, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.665Z", "elapsed_ms": 10705, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.770Z", "elapsed_ms": 10810, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.871Z", "elapsed_ms": 10910, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:48.966Z", "elapsed_ms": 11006, "kind": "status", "duration_ms": 2053, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:48.966Z", "elapsed_ms": 11006, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.063Z", "elapsed_ms": 11102, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.167Z", "elapsed_ms": 11206, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.263Z", "elapsed_ms": 11303, "kind": "request", "duration_ms": 2060, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.367Z", "elapsed_ms": 11407, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.460Z", "elapsed_ms": 11500, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.567Z", "elapsed_ms": 11606, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.663Z", "elapsed_ms": 11703, "kind": "request", "duration_ms": 2060, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.773Z", "elapsed_ms": 11813, "kind": "request", "duration_ms": 2063, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.871Z", "elapsed_ms": 11910, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:49.965Z", "elapsed_ms": 12004, "kind": "status", "duration_ms": 2048, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:49.965Z", "elapsed_ms": 12005, "kind": "request", "duration_ms": 2075, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.070Z", "elapsed_ms": 12110, "kind": "request", "duration_ms": 2073, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.163Z", "elapsed_ms": 12202, "kind": "request", "duration_ms": 3066, "status": 504, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:45:50.273Z", "elapsed_ms": 12313, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.367Z", "elapsed_ms": 12406, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.478Z", "elapsed_ms": 12517, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.564Z", "elapsed_ms": 12604, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.668Z", "elapsed_ms": 12708, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.764Z", "elapsed_ms": 12803, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.861Z", "elapsed_ms": 12901, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:50.986Z", "elapsed_ms": 13026, "kind": "status", "duration_ms": 2038, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:50.987Z", "elapsed_ms": 13027, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.080Z", "elapsed_ms": 13120, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.169Z", "elapsed_ms": 13209, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.274Z", "elapsed_ms": 13314, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.375Z", "elapsed_ms": 13415, "kind": "request", "duration_ms": 2060, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.468Z", "elapsed_ms": 13507, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.572Z", "elapsed_ms": 13612, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.662Z", "elapsed_ms": 13702, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.766Z", "elapsed_ms": 13805, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.866Z", "elapsed_ms": 13906, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.961Z", "elapsed_ms": 14001, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:51.976Z", "elapsed_ms": 14016, "kind": "status", "duration_ms": 2055, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:52.075Z", "elapsed_ms": 14115, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.162Z", "elapsed_ms": 14202, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.278Z", "elapsed_ms": 14317, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.369Z", "elapsed_ms": 14409, "kind": "request", "duration_ms": 2079, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.472Z", "elapsed_ms": 14511, "kind": "request", "duration_ms": 2067, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.562Z", "elapsed_ms": 14602, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.665Z", "elapsed_ms": 14705, "kind": "request", "duration_ms": 2063, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.764Z", "elapsed_ms": 14804, "kind": "request", "duration_ms": 2070, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.870Z", "elapsed_ms": 14910, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.963Z", "elapsed_ms": 15003, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:52.964Z", "elapsed_ms": 15004, "kind": "status", "duration_ms": 2040, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:53.064Z", "elapsed_ms": 15103, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.174Z", "elapsed_ms": 15214, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.270Z", "elapsed_ms": 15310, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.365Z", "elapsed_ms": 15404, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.462Z", "elapsed_ms": 15502, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.561Z", "elapsed_ms": 15601, "kind": "request", "duration_ms": 2057, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.661Z", "elapsed_ms": 15701, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.770Z", "elapsed_ms": 15810, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.872Z", "elapsed_ms": 15911, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.964Z", "elapsed_ms": 16004, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:53.965Z", "elapsed_ms": 16004, "kind": "status", "duration_ms": 2029, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:54.071Z", "elapsed_ms": 16111, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.164Z", "elapsed_ms": 16204, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.260Z", "elapsed_ms": 16299, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.363Z", "elapsed_ms": 16403, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.471Z", "elapsed_ms": 16510, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.565Z", "elapsed_ms": 16604, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.676Z", "elapsed_ms": 16715, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.772Z", "elapsed_ms": 16811, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.875Z", "elapsed_ms": 16914, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:54.968Z", "elapsed_ms": 17007, "kind": "status", "duration_ms": 2033, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:54.968Z", "elapsed_ms": 17007, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.062Z", "elapsed_ms": 17101, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.165Z", "elapsed_ms": 17204, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.263Z", "elapsed_ms": 17303, "kind": "request", "duration_ms": 3036, "status": 504, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:45:55.364Z", "elapsed_ms": 17404, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.465Z", "elapsed_ms": 17505, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.562Z", "elapsed_ms": 17602, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.663Z", "elapsed_ms": 17703, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.765Z", "elapsed_ms": 17804, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.863Z", "elapsed_ms": 17903, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:55.974Z", "elapsed_ms": 18014, "kind": "status", "duration_ms": 2045, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:55.974Z", "elapsed_ms": 18014, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.068Z", "elapsed_ms": 18108, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.174Z", "elapsed_ms": 18214, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.271Z", "elapsed_ms": 18311, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.366Z", "elapsed_ms": 18405, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.473Z", "elapsed_ms": 18513, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.579Z", "elapsed_ms": 18619, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.666Z", "elapsed_ms": 18706, "kind": "request", "duration_ms": 2054, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.765Z", "elapsed_ms": 18805, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.877Z", "elapsed_ms": 18917, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.964Z", "elapsed_ms": 19004, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:56.964Z", "elapsed_ms": 19004, "kind": "status", "duration_ms": 2044, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:57.068Z", "elapsed_ms": 19108, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.175Z", "elapsed_ms": 19215, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.263Z", "elapsed_ms": 19303, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.368Z", "elapsed_ms": 19408, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.465Z", "elapsed_ms": 19505, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.563Z", "elapsed_ms": 19602, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.662Z", "elapsed_ms": 19701, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.773Z", "elapsed_ms": 19813, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.871Z", "elapsed_ms": 19910, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.968Z", "elapsed_ms": 20008, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:57.968Z", "elapsed_ms": 20008, "kind": "status", "duration_ms": 2023, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:58.065Z", "elapsed_ms": 20105, "kind": "request", "duration_ms": 2024, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.168Z", "elapsed_ms": 20208, "kind": "request", "duration_ms": 2071, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.261Z", "elapsed_ms": 20300, "kind": "request", "duration_ms": 2066, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.363Z", "elapsed_ms": 20402, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.473Z", "elapsed_ms": 20513, "kind": "request", "duration_ms": 2020, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.573Z", "elapsed_ms": 20612, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.661Z", "elapsed_ms": 20701, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.763Z", "elapsed_ms": 20803, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.874Z", "elapsed_ms": 20913, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.963Z", "elapsed_ms": 21003, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:58.964Z", "elapsed_ms": 21003, "kind": "status", "duration_ms": 2032, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:45:59.069Z", "elapsed_ms": 21109, "kind": "request", "duration_ms": 2064, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.167Z", "elapsed_ms": 21206, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.264Z", "elapsed_ms": 21304, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.361Z", "elapsed_ms": 21400, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.468Z", "elapsed_ms": 21508, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.563Z", "elapsed_ms": 21603, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.666Z", "elapsed_ms": 21706, "kind": "request", "duration_ms": 2067, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.770Z", "elapsed_ms": 21810, "kind": "request", "duration_ms": 2061, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.871Z", "elapsed_ms": 21911, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.967Z", "elapsed_ms": 22007, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:45:59.967Z", "elapsed_ms": 22007, "kind": "status", "duration_ms": 2034, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:00.062Z", "elapsed_ms": 22102, "kind": "request", "duration_ms": 2058, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.177Z", "elapsed_ms": 22217, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.266Z", "elapsed_ms": 22306, "kind": "request", "duration_ms": 3039, "status": 504, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:46:00.363Z", "elapsed_ms": 22402, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.470Z", "elapsed_ms": 22509, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.563Z", "elapsed_ms": 22603, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.661Z", "elapsed_ms": 22700, "kind": "request", "duration_ms": 2065, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.762Z", "elapsed_ms": 22802, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.861Z", "elapsed_ms": 22900, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:00.962Z", "elapsed_ms": 23002, "kind": "status", "duration_ms": 2045, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:00.968Z", "elapsed_ms": 23008, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.069Z", "elapsed_ms": 23109, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.172Z", "elapsed_ms": 23211, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.275Z", "elapsed_ms": 23314, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.372Z", "elapsed_ms": 23411, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.468Z", "elapsed_ms": 23508, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.565Z", "elapsed_ms": 23605, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.674Z", "elapsed_ms": 23713, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.772Z", "elapsed_ms": 23812, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.868Z", "elapsed_ms": 23908, "kind": "request", "duration_ms": 2061, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:01.968Z", "elapsed_ms": 24008, "kind": "status", "duration_ms": 2042, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:01.970Z", "elapsed_ms": 24010, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.064Z", "elapsed_ms": 24104, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.174Z", "elapsed_ms": 24214, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.265Z", "elapsed_ms": 24305, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.369Z", "elapsed_ms": 24408, "kind": "request", "duration_ms": 2060, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.463Z", "elapsed_ms": 24503, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.573Z", "elapsed_ms": 24613, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.666Z", "elapsed_ms": 24706, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.763Z", "elapsed_ms": 24802, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.877Z", "elapsed_ms": 24917, "kind": "request", "duration_ms": 2068, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:02.968Z", "elapsed_ms": 25008, "kind": "status", "duration_ms": 2043, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:02.968Z", "elapsed_ms": 25008, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.065Z", "elapsed_ms": 25104, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.161Z", "elapsed_ms": 25200, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.261Z", "elapsed_ms": 25300, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.372Z", "elapsed_ms": 25412, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.462Z", "elapsed_ms": 25502, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.564Z", "elapsed_ms": 25603, "kind": "request", "duration_ms": 2025, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.664Z", "elapsed_ms": 25704, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.771Z", "elapsed_ms": 25811, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.872Z", "elapsed_ms": 25912, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:03.972Z", "elapsed_ms": 26011, "kind": "status", "duration_ms": 2042, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:03.972Z", "elapsed_ms": 26012, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.065Z", "elapsed_ms": 26105, "kind": "request", "duration_ms": 2023, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.163Z", "elapsed_ms": 26203, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.265Z", "elapsed_ms": 26305, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.368Z", "elapsed_ms": 26407, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.465Z", "elapsed_ms": 26504, "kind": "request", "duration_ms": 2069, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.571Z", "elapsed_ms": 26611, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.675Z", "elapsed_ms": 26715, "kind": "request", "duration_ms": 2059, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.765Z", "elapsed_ms": 26805, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.869Z", "elapsed_ms": 26908, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.974Z", "elapsed_ms": 27014, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:04.974Z", "elapsed_ms": 27014, "kind": "status", "duration_ms": 2048, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:05.062Z", "elapsed_ms": 27101, "kind": "request", "duration_ms": 2020, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.167Z", "elapsed_ms": 27207, "kind": "request", "duration_ms": 3029, "status": 504, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:46:05.267Z", "elapsed_ms": 27307, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.374Z", "elapsed_ms": 27413, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.473Z", "elapsed_ms": 27513, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.572Z", "elapsed_ms": 27612, "kind": "request", "duration_ms": 2021, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.676Z", "elapsed_ms": 27715, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.765Z", "elapsed_ms": 27805, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.870Z", "elapsed_ms": 27909, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.972Z", "elapsed_ms": 28012, "kind": "request", "duration_ms": 2071, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:05.972Z", "elapsed_ms": 28012, "kind": "status", "duration_ms": 2055, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:06.064Z", "elapsed_ms": 28104, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.163Z", "elapsed_ms": 28202, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.271Z", "elapsed_ms": 28310, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.370Z", "elapsed_ms": 28410, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.465Z", "elapsed_ms": 28505, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.576Z", "elapsed_ms": 28616, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.661Z", "elapsed_ms": 28700, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.764Z", "elapsed_ms": 28803, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.869Z", "elapsed_ms": 28908, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:06.964Z", "elapsed_ms": 29004, "kind": "status", "duration_ms": 2047, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:06.965Z", "elapsed_ms": 29004, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.063Z", "elapsed_ms": 29103, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.161Z", "elapsed_ms": 29201, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.267Z", "elapsed_ms": 29307, "kind": "request", "duration_ms": 2061, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.365Z", "elapsed_ms": 29404, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.465Z", "elapsed_ms": 29504, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.571Z", "elapsed_ms": 29611, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.667Z", "elapsed_ms": 29707, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.772Z", "elapsed_ms": 29812, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.867Z", "elapsed_ms": 29907, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:07.976Z", "elapsed_ms": 30015, "kind": "status", "duration_ms": 2024, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:07.976Z", "elapsed_ms": 30016, "kind": "request", "duration_ms": 2025, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.069Z", "elapsed_ms": 30109, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.171Z", "elapsed_ms": 30211, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.267Z", "elapsed_ms": 30307, "kind": "request", "duration_ms": 2022, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.371Z", "elapsed_ms": 30410, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.467Z", "elapsed_ms": 30506, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.572Z", "elapsed_ms": 30611, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.674Z", "elapsed_ms": 30713, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.777Z", "elapsed_ms": 30816, "kind": "request", "duration_ms": 2018, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.868Z", "elapsed_ms": 30908, "kind": "request", "duration_ms": 2064, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.966Z", "elapsed_ms": 31006, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:08.966Z", "elapsed_ms": 31006, "kind": "status", "duration_ms": 2050, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:09.065Z", "elapsed_ms": 31104, "kind": "request", "duration_ms": 2069, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.169Z", "elapsed_ms": 31209, "kind": "request", "duration_ms": 2067, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.262Z", "elapsed_ms": 31302, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.369Z", "elapsed_ms": 31409, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.463Z", "elapsed_ms": 31502, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.557Z", "elapsed_ms": 31596, "kind": "mark", "label": "restart_command"}
+{"at": "2026-12-15T14:46:09.569Z", "elapsed_ms": 31608, "kind": "request", "duration_ms": 2054, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.675Z", "elapsed_ms": 31715, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.765Z", "elapsed_ms": 31805, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.875Z", "elapsed_ms": 31914, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:09.962Z", "elapsed_ms": 32001, "kind": "status", "duration_ms": 2042, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:09.962Z", "elapsed_ms": 32002, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.064Z", "elapsed_ms": 32103, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.165Z", "elapsed_ms": 32204, "kind": "request", "duration_ms": 2062, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.247Z", "elapsed_ms": 32286, "kind": "mark", "label": "restart_returned", "exit_code": 0}
+{"at": "2026-12-15T14:46:10.270Z", "elapsed_ms": 32309, "kind": "request", "duration_ms": 2045, "status": 502, "error": null, "served_by": null, "ok": false}
+{"at": "2026-12-15T14:46:10.371Z", "elapsed_ms": 32410, "kind": "request", "duration_ms": 2051, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.466Z", "elapsed_ms": 32505, "kind": "request", "duration_ms": 2057, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.561Z", "elapsed_ms": 32600, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.661Z", "elapsed_ms": 32701, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.770Z", "elapsed_ms": 32810, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.865Z", "elapsed_ms": 32905, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:10.963Z", "elapsed_ms": 33003, "kind": "status", "duration_ms": 2050, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:10.963Z", "elapsed_ms": 33003, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.062Z", "elapsed_ms": 33102, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.172Z", "elapsed_ms": 33212, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.275Z", "elapsed_ms": 33315, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.367Z", "elapsed_ms": 33407, "kind": "request", "duration_ms": 2037, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.468Z", "elapsed_ms": 33508, "kind": "request", "duration_ms": 2060, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.572Z", "elapsed_ms": 33612, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.661Z", "elapsed_ms": 33700, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.768Z", "elapsed_ms": 33808, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.874Z", "elapsed_ms": 33913, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:11.966Z", "elapsed_ms": 34006, "kind": "status", "duration_ms": 2033, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:11.966Z", "elapsed_ms": 34006, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.063Z", "elapsed_ms": 34103, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.170Z", "elapsed_ms": 34209, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.271Z", "elapsed_ms": 34310, "kind": "request", "duration_ms": 2055, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.375Z", "elapsed_ms": 34414, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.471Z", "elapsed_ms": 34511, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.572Z", "elapsed_ms": 34612, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.669Z", "elapsed_ms": 34709, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.768Z", "elapsed_ms": 34808, "kind": "request", "duration_ms": 2022, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.868Z", "elapsed_ms": 34908, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:12.974Z", "elapsed_ms": 35014, "kind": "status", "duration_ms": 2045, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:12.974Z", "elapsed_ms": 35014, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.070Z", "elapsed_ms": 35109, "kind": "request", "duration_ms": 2040, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.165Z", "elapsed_ms": 35205, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.273Z", "elapsed_ms": 35313, "kind": "request", "duration_ms": 2028, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.366Z", "elapsed_ms": 35406, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.464Z", "elapsed_ms": 35503, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.564Z", "elapsed_ms": 35604, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.670Z", "elapsed_ms": 35710, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.760Z", "elapsed_ms": 35800, "kind": "request", "duration_ms": 2052, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.863Z", "elapsed_ms": 35902, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:13.961Z", "elapsed_ms": 36001, "kind": "status", "duration_ms": 2042, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:13.961Z", "elapsed_ms": 36001, "kind": "request", "duration_ms": 2043, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:14.071Z", "elapsed_ms": 36111, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:14.165Z", "elapsed_ms": 36205, "kind": "request", "duration_ms": 2081, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:14.270Z", "elapsed_ms": 36310, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:14.362Z", "elapsed_ms": 36401, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:14.466Z", "elapsed_ms": 36505, "kind": "request", "duration_ms": 2046, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:14.565Z", "elapsed_ms": 36605, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:14.669Z", "elapsed_ms": 36708, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:14.771Z", "elapsed_ms": 36811, "kind": "request", "duration_ms": 2050, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:14.864Z", "elapsed_ms": 36904, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:14.969Z", "elapsed_ms": 37009, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:14.969Z", "elapsed_ms": 37009, "kind": "status", "duration_ms": 2043, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:15.065Z", "elapsed_ms": 37105, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:15.171Z", "elapsed_ms": 37211, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:15.265Z", "elapsed_ms": 37305, "kind": "request", "duration_ms": 2027, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:15.361Z", "elapsed_ms": 37401, "kind": "request", "duration_ms": 2060, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:15.470Z", "elapsed_ms": 37509, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:15.573Z", "elapsed_ms": 37613, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:15.661Z", "elapsed_ms": 37701, "kind": "request", "duration_ms": 2035, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:15.760Z", "elapsed_ms": 37800, "kind": "request", "duration_ms": 2022, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:15.872Z", "elapsed_ms": 37911, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:15.967Z", "elapsed_ms": 38007, "kind": "status", "duration_ms": 2033, "status": 200, "error": null, "served_by": null, "ok": true, "system": "degraded", "components": {"nginx": "up", "api-1": "down", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:15.967Z", "elapsed_ms": 38007, "kind": "request", "duration_ms": 2045, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:16.062Z", "elapsed_ms": 38102, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:16.166Z", "elapsed_ms": 38206, "kind": "request", "duration_ms": 2042, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:16.264Z", "elapsed_ms": 38304, "kind": "request", "duration_ms": 2023, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:16.375Z", "elapsed_ms": 38415, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:16.475Z", "elapsed_ms": 38514, "kind": "request", "duration_ms": 2072, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:16.565Z", "elapsed_ms": 38605, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:16.661Z", "elapsed_ms": 38701, "kind": "request", "duration_ms": 2048, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:16.766Z", "elapsed_ms": 38806, "kind": "request", "duration_ms": 2021, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:16.861Z", "elapsed_ms": 38901, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:16.975Z", "elapsed_ms": 39015, "kind": "request", "duration_ms": 2030, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:16.976Z", "elapsed_ms": 39015, "kind": "status", "duration_ms": 2029, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:17.063Z", "elapsed_ms": 39102, "kind": "request", "duration_ms": 2036, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:17.174Z", "elapsed_ms": 39213, "kind": "request", "duration_ms": 2064, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:17.271Z", "elapsed_ms": 39311, "kind": "request", "duration_ms": 2029, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:17.365Z", "elapsed_ms": 39405, "kind": "request", "duration_ms": 2031, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:17.461Z", "elapsed_ms": 39501, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:17.571Z", "elapsed_ms": 39610, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:17.672Z", "elapsed_ms": 39712, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:17.775Z", "elapsed_ms": 39815, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:17.871Z", "elapsed_ms": 39910, "kind": "request", "duration_ms": 2033, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:17.966Z", "elapsed_ms": 40006, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:17.967Z", "elapsed_ms": 40006, "kind": "status", "duration_ms": 2052, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:18.064Z", "elapsed_ms": 40104, "kind": "request", "duration_ms": 2034, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:18.166Z", "elapsed_ms": 40206, "kind": "request", "duration_ms": 2019, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:18.268Z", "elapsed_ms": 40308, "kind": "request", "duration_ms": 2041, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:18.361Z", "elapsed_ms": 40401, "kind": "request", "duration_ms": 2026, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:18.466Z", "elapsed_ms": 40506, "kind": "request", "duration_ms": 2039, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:18.573Z", "elapsed_ms": 40613, "kind": "request", "duration_ms": 2049, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:18.670Z", "elapsed_ms": 40709, "kind": "request", "duration_ms": 2032, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:18.766Z", "elapsed_ms": 40806, "kind": "request", "duration_ms": 2047, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:18.872Z", "elapsed_ms": 40912, "kind": "request", "duration_ms": 2038, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:18.968Z", "elapsed_ms": 41008, "kind": "status", "duration_ms": 2056, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:18.968Z", "elapsed_ms": 41008, "kind": "request", "duration_ms": 2056, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:19.063Z", "elapsed_ms": 41102, "kind": "request", "duration_ms": 2085, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:19.172Z", "elapsed_ms": 41212, "kind": "request", "duration_ms": 2044, "status": 200, "error": null, "served_by": "api-2", "ok": true}
+{"at": "2026-12-15T14:46:19.262Z", "elapsed_ms": 41302, "kind": "mark", "label": "recovered"}
+{"at": "2026-12-15T14:46:19.262Z", "elapsed_ms": 41302, "kind": "request", "duration_ms": 2053, "status": 200, "error": null, "served_by": "api-1", "ok": true}
+{"at": "2026-12-15T14:46:19.965Z", "elapsed_ms": 42005, "kind": "status", "duration_ms": 2059, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:20.969Z", "elapsed_ms": 43009, "kind": "status", "duration_ms": 2039, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}
+{"at": "2026-12-15T14:46:23.008Z", "elapsed_ms": 45048, "kind": "status", "duration_ms": 2050, "status": 200, "error": null, "served_by": null, "ok": true, "system": "up", "components": {"nginx": "up", "api-1": "up", "api-2": "up", "rabbitmq": "up", "mongodb": "up", "worker": "up", "report-generator": "up", "minio": "up"}, "mongodb_primary": "mongo3", "majority_write": true, "clicks_queued": 0, "reports_queued": 0, "dead_letters": 0}

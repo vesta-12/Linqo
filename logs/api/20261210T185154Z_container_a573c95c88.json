@@ -1,0 +1,292 @@
+{
+  "phase": "API process isolation",
+  "status": "PASS",
+  "image": "linqo-api:b5",
+  "started_at": "2026-12-10T18:51:48.732149+00:00",
+  "checks": [
+    {
+      "name": "native_nonroot_runtime_and_instance_isolation",
+      "status": "PASS",
+      "seconds": 3.523,
+      "detail": {
+        "image_id": "sha256:2b57ae1eee3c6400a2842f9d03b258c51a24e8b498dc8e56afcee6584a2248ef",
+        "architecture": "arm64",
+        "instances": [
+          {
+            "uid": 10001,
+            "instance_id": "api-1",
+            "routes": 10,
+            "python": "3.12.16",
+            "no_env_file": true,
+            "versions": {
+              "fastapi": "0.166.0",
+              "uvicorn": "0.56.0",
+              "pydantic": "2.14.4",
+              "starlette": "1.10.0"
+            }
+          },
+          {
+            "uid": 10001,
+            "instance_id": "api-2",
+            "routes": 10,
+            "python": "3.12.16",
+            "no_env_file": true,
+            "versions": {
+              "fastapi": "0.166.0",
+              "uvicorn": "0.56.0",
+              "pydantic": "2.14.4",
+              "starlette": "1.10.0"
+            }
+          }
+        ],
+        "readonly_rootfs": true,
+        "public_paths": 10
+      }
+    },
+    {
+      "name": "structured_request_log_privacy",
+      "status": "PASS",
+      "seconds": 0.054,
+      "detail": [
+        {
+          "container": "linqo-api-b3-a573c95c88-1",
+          "json_log_records": 7,
+          "request_canary_absent": true
+        },
+        {
+          "container": "linqo-api-b3-a573c95c88-2",
+          "json_log_records": 7,
+          "request_canary_absent": true
+        }
+      ]
+    },
+    {
+      "name": "sigterm_and_lifespan_shutdown",
+      "status": "PASS",
+      "seconds": 0.929,
+      "detail": [
+        {
+          "container": "linqo-api-b3-a573c95c88-1",
+          "exit_code": 0,
+          "lifespan_shutdown": true
+        },
+        {
+          "container": "linqo-api-b3-a573c95c88-2",
+          "exit_code": 0,
+          "lifespan_shutdown": true
+        }
+      ]
+    },
+    {
+      "name": "invalid_configuration_fails_closed",
+      "status": "PASS",
+      "seconds": 0.921,
+      "detail": {
+        "exit_code": 1,
+        "sensitive_input_absent": true,
+        "fails_closed": true
+      }
+    },
+    {
+      "name": "scoped_container_cleanup",
+      "status": "PASS",
+      "seconds": 0.128,
+      "detail": "Only this run's uniquely named containers removed"
+    }
+  ],
+  "commands": [
+    [
+      "docker",
+      "image",
+      "inspect",
+      "linqo-api:b5",
+      "--format",
+      "{{json .}} "
+    ],
+    [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "linqo-api-b3-a573c95c88-1",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:size=16m,mode=1777",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges:true",
+      "--memory",
+      "256m",
+      "--cpus",
+      "1",
+      "--publish",
+      "127.0.0.1::8000",
+      "--env",
+      "LINQO_INSTANCE_ID=api-1",
+      "--env",
+      "LINQO_ENVIRONMENT=test",
+      "--env",
+      "MONGODB_URI=mongodb://127.0.0.1:9/linqo",
+      "--env",
+      "RABBITMQ_URL=amqp://127.0.0.1:9/",
+      "linqo-api:b5"
+    ],
+    [
+      "docker",
+      "port",
+      "linqo-api-b3-a573c95c88-1",
+      "8000/tcp"
+    ],
+    [
+      "docker",
+      "exec",
+      "linqo-api-b3-a573c95c88-1",
+      "python",
+      "-c",
+      "import os,json,platform,importlib.metadata as m; from pathlib import Path; from app.main import create_app; a=create_app(); print(json.dumps({'uid':os.getuid(),'instance_id':a.state.settings.instance_id,'routes':len(a.openapi()['paths']),'python':platform.python_version(),'no_env_file':not Path('/app/.env').exists(),'versions':{n:m.version(n) for n in ['fastapi','uvicorn','pydantic','starlette']}}))"
+    ],
+    [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "linqo-api-b3-a573c95c88-2",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:size=16m,mode=1777",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges:true",
+      "--memory",
+      "256m",
+      "--cpus",
+      "1",
+      "--publish",
+      "127.0.0.1::8000",
+      "--env",
+      "LINQO_INSTANCE_ID=api-2",
+      "--env",
+      "LINQO_ENVIRONMENT=test",
+      "--env",
+      "MONGODB_URI=mongodb://127.0.0.1:9/linqo",
+      "--env",
+      "RABBITMQ_URL=amqp://127.0.0.1:9/",
+      "linqo-api:b5"
+    ],
+    [
+      "docker",
+      "port",
+      "linqo-api-b3-a573c95c88-2",
+      "8000/tcp"
+    ],
+    [
+      "docker",
+      "exec",
+      "linqo-api-b3-a573c95c88-2",
+      "python",
+      "-c",
+      "import os,json,platform,importlib.metadata as m; from pathlib import Path; from app.main import create_app; a=create_app(); print(json.dumps({'uid':os.getuid(),'instance_id':a.state.settings.instance_id,'routes':len(a.openapi()['paths']),'python':platform.python_version(),'no_env_file':not Path('/app/.env').exists(),'versions':{n:m.version(n) for n in ['fastapi','uvicorn','pydantic','starlette']}}))"
+    ],
+    [
+      "docker",
+      "logs",
+      "linqo-api-b3-a573c95c88-1"
+    ],
+    [
+      "docker",
+      "logs",
+      "linqo-api-b3-a573c95c88-2"
+    ],
+    [
+      "docker",
+      "stop",
+      "--time",
+      "15",
+      "linqo-api-b3-a573c95c88-1"
+    ],
+    [
+      "docker",
+      "inspect",
+      "linqo-api-b3-a573c95c88-1",
+      "--format",
+      "{{json .State}} "
+    ],
+    [
+      "docker",
+      "logs",
+      "linqo-api-b3-a573c95c88-1"
+    ],
+    [
+      "docker",
+      "stop",
+      "--time",
+      "15",
+      "linqo-api-b3-a573c95c88-2"
+    ],
+    [
+      "docker",
+      "inspect",
+      "linqo-api-b3-a573c95c88-2",
+      "--format",
+      "{{json .State}} "
+    ],
+    [
+      "docker",
+      "logs",
+      "linqo-api-b3-a573c95c88-2"
+    ],
+    [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "linqo-api-b3-a573c95c88-invalid",
+      "--network",
+      "none",
+      "--env",
+      "LINQO_INSTANCE_ID=bad/[CANARY]",
+      "linqo-api:b5"
+    ],
+    [
+      "docker",
+      "wait",
+      "linqo-api-b3-a573c95c88-invalid"
+    ],
+    [
+      "docker",
+      "logs",
+      "linqo-api-b3-a573c95c88-invalid"
+    ],
+    [
+      "docker",
+      "rm",
+      "-f",
+      "linqo-api-b3-a573c95c88-1"
+    ],
+    [
+      "docker",
+      "rm",
+      "-f",
+      "linqo-api-b3-a573c95c88-2"
+    ],
+    [
+      "docker",
+      "rm",
+      "-f",
+      "linqo-api-b3-a573c95c88-invalid"
+    ],
+    [
+      "docker",
+      "ps",
+      "-a",
+      "--filter",
+      "name=linqo-api-b3-a573c95c88",
+      "--format",
+      "{{.Names}} "
+    ]
+  ],
+  "seconds": 5.556,
+  "finished_at": "2026-12-10T18:51:54.288117+00:00"
+}

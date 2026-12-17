@@ -1,0 +1,49 @@
+# Integration log
+
+**No runtime integration has been performed in Part A.** No API, broker, worker, function or monitoring success is claimed. Dates for December 2/4/8 checkpoints must not be reconstructed as completed activity.
+
+## Actual foundation activity
+
+December 10, 2026: Sofiya's authorized Codex session inspected the existing local Linqo repository, confirmed origin, preserved user-owned main.py/index changes and prepared proposed documentation/contracts on docs/foundation-contract. Students B/C did not participate in this session and are not credited with review or implementation. This is foundation work, **not** a joint integration result. The foundation commit was published to docs/foundation-contract; the initial draft PR creation failed because main did not exist at that time. This was a publication blocker, not contract agreement; its later Part A.1 resolution is recorded below. Static checks and limitations are recorded in [foundation validation](foundation_validation.md).
+
+## Part A.1 foundation maintenance — actual activity
+
+December 10, 2026: under Sofiya's explicit authorization, Codex created a genuinely empty main baseline, published it and verified main as the GitHub default. The two foundation commits were replayed in order with cherry-pick -x into docs/foundation-contract-pr in a separate worktree. Before documentation updates, its tree matched the original foundation tree exactly. The original PyCharm branch/files/index were not switched or rewritten. This is Git/documentation maintenance, not runtime integration, a team review or another student's contribution. The new review branch was pushed and [contract PR #1](https://github.com/vesta-12/Linqo/pull/1) was created OPEN (not draft) from docs/foundation-contract-pr into main. It is unmerged with no reviews/approvals at verification. Actual static/environment/publication outcomes are recorded in foundation_validation.md.
+
+## Runtime integration records
+
+Append only after an actual check, using the following fields; do not fill planned work as if it occurred.
+
+| Date and time (with timezone) | Integrated components | Actual participants and personal actions | Problem | Resolution | Verification command and observed result | Evidence / PR link |
+|---|---|---|---|---|---|---|
+| 2026-12-15, Asia/Almaty | Branches of A and B, startup fixes, CI | Student C, Evgeniy Kurlykov (ZxZxZ143), ordered the integration; Claude merged and checked it. A and B did not take part | CRLF line endings broke the MongoDB start script on Windows; parallel builds of one image collided; the MinIO setup ran out of memory | `.gitattributes`, one builder for the API image, a higher memory limit | Start from a clean clone, then `tests/e2e/check_stack.py`: passed | [PR 9](https://github.com/vesta-12/Linqo/pull/9), [PR 10](https://github.com/vesta-12/Linqo/pull/10) |
+| 2026-12-15, Asia/Almaty | Monitoring with all components | Same | The report function created a new S3 session per request, and its readiness check timed out | One shared session | `tests/e2e/check_stack.py`, which also checks that monitoring sees every component up: passed locally and in CI | [Monitoring](monitoring.md), [CI run](https://github.com/vesta-12/Linqo/actions/runs/49556559282) |
+| 2026-12-15 20:04 Asia/Almaty (15:04 UTC) | Preliminary run: full system with api-2 stopped | Claude at the request of Student C. A and B did not take part | An earlier run showed 3.7 s of 502 for all requests while the other API was healthy | nginx closes idle connections before the API does | `failure_experiments.py api`: passed | [Report](failure_experiments.md), [timeline](../logs/experiments/20261215T150405Z_api/timeline.md) |
+| 2026-12-15 20:05 Asia/Almaty (15:05 UTC) | Preliminary run: full system with the primary, mongo3, killed | Claude at the request of Student C. A and B did not take part | About 10 s of 503 during the election, as expected | mongo2 was elected; mongo3 returned as a secondary | `failure_experiments.py mongodb`: passed, no confirmed data lost | [Report](failure_experiments.md), [timeline](../logs/experiments/20261215T150505Z_mongodb/timeline.md) |
+| 2026-12-15 20:38 Asia/Almaty (15:38 UTC) | Final run: full system with api-1 stopped | Joint team run, as reported by Student C. Evgeniy Kurlykov (C) ran it and watched Grafana. Assigned roles: A, API and nginx diagnosis; B, data and election diagnosis. A and B add their own actions | 7 of 453 requests failed while nginx retried the stopped API | Expected: requests are not repeated, to avoid counting a click twice | `failure_experiments.py api`: passed, longest time without an answer 0.2 s | [Report](failure_experiments.md), [timeline](../logs/experiments/20261215T153843Z_api/timeline.md) |
+| 2026-12-15 20:40 Asia/Almaty (15:40 UTC) | Final run: full system with the primary, mongo2, killed | Joint team run, as reported by Student C. Evgeniy Kurlykov (C) ran it and watched Grafana. Assigned roles: A, API and nginx diagnosis; B, data and election diagnosis. A and B add their own actions | About 10 s of 503 during the election, as expected | mongo1 was elected; mongo2 returned as a secondary | `failure_experiments.py mongodb`: passed, 107 of 107 links and clicks correct | [Report](failure_experiments.md), [timeline](../logs/experiments/20261215T154010Z_mongodb/timeline.md) |
+
+For a failure experiment also record the discovered target/primary before stopping, baseline, stop/start commands, first failing request, election/readiness observations, recovery, acknowledged data verification, relevant timestamps, CAP explanation and sanitized evidence paths. An API failure and a MongoDB primary failure are separate experiments. Do not invent elapsed times; derive them from captured timestamps.
+
+## Release audit · December 16, 2026
+
+All rows below were executed by Codex under Sofiya's direction. No additional participant or peer review is inferred. [Integration parent PR #10](https://github.com/vesta-12/Linqo/pull/10). [Candidate history](https://github.com/vesta-12/Linqo/commits/fix/final-submission-readiness).
+
+| Date (UTC) | Components | Participant scope | Problem | Resolution | Verification and evidence |
+|---|---|---|---|---|---|
+| Dec 16 | Repository, Compose, storage and CI | A-directed audit | Main was empty and default Compose broker-only | Preserved full history from #10 on a separate branch. Included all fragments with private interpolation and isolated fixture base | [6236341](https://github.com/vesta-12/Linqo/commit/6236341), [clean launch](../logs/release-20261216/startup.json) |
+| Dec 16 | Producer/consumer contract and monitor UI | A-directed audit | Three attempts documented for both consumers. Liveness-only details falsely implied readiness | Documented six per report claim. Required explicit positive checks | [c2bce3c](https://github.com/vesta-12/Linqo/commit/c2bce3c), [4deb13e](https://github.com/vesta-12/Linqo/commit/4deb13e), [suite summary](../logs/release-20261216/checks.json) |
+| Dec 16 12:15 | Browser through MongoDB, AMQP, worker, function and MinIO | A-directed audit | Needed unseeded proof after integration | Created link, 12 redirects and actual report, then recreated containers retaining volumes | [Before](../logs/release-20261216/before.json), [after](../logs/release-20261216/after.json) |
+| Dec 16 12:17–12:19 | API and replica failures | A-directed rerun of C's harness | Two 502s, temporary 503s | Restored API, elected mongo3, restored mongo1 as secondary | [API](../logs/experiments/20261216T121716Z_api/timeline.md), [MongoDB](../logs/experiments/20261216T121801Z_mongodb/timeline.md) |
+| Dec 16 | MinIO, generator, worker, RabbitMQ | A-directed audit | Interrupted processing, pending after 503 | Restored dependencies. Reconciliation and durable recovery completed the jobs | [Outages](../logs/release-20261216/recovery.json) |
+| Dec 16 | Interface checks | A-directed audit | One download returned 503 during an extra sweep | No change to API timeout or assertions. Six reads and second full sweep passed, cause unconfirmed | [Interface sweep](../logs/release-20261216/interfaces.json) |
+
+
+## Release verification · December 17, 2026 · ICT4401-ENG-1
+
+| Components | Participation | Problem | Resolution | Verification and evidence |
+|---|---|---|---|---|
+| API, worker, monitoring and experiment tests | Evgeniy authored abc897f. Sofiya authorized integration with Codex. Reviews are attributed separately. | Failed HTTP requests could inflate distribution and detection results. A serial fake and mutable checksum weakened coverage. | [Preserve C’s correction](https://github.com/vesta-12/Linqo/commit/5bd37b5), [exercise the race and contract invariants](https://github.com/vesta-12/Linqo/commit/59a942c). | 349 non-integration pytest cases passed locally, 16 integration cases deselected. Both OpenAPI documents and 11 snapshots passed. [Offline replay](../logs/release-20261217/replay.json) passed 6 API and 9 database checks on December 16 events using the original recorded verification. No new outage is implied. |
+| Contracts, evidence, CI and defense | Sofiya directed release preparation. Darya and Evgeniy posted their own reviews. | Incomplete review index, missing branch rule and slides. | [Policy agreement](team_contract.md#agreement-register), [review index](abet_evidence.md), [approved PDF](presentation.pdf) and [main rules](ci.md#required-check). | [Review metadata](../logs/release-20261217/reviews.json), [effective rules](../logs/release-20261217/effective-main.json) and [PR #11](https://github.com/vesta-12/Linqo/pull/11). The final merge SHA and push outcome must be read from GitHub. |
+
+The eight-slide presentation retains the December 16 test count and failure measurements. Its SHA-256 is 08824e6c4eeacee8ac484281f47950636ff94e302ee68b0cdc0aaef6c727e913. This entry records release work and review evidence, without inferring a joint meeting.

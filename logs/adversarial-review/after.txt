@@ -1,0 +1,95 @@
+# After the fixes, same scenarios, local time (UTC+5).
+up=0
+redirect after 'up' restored topology: 302
+PASS monitoring sees every component up
+----------------------------------------------------------------------
+Ran 9 tests in 0.574s
+
+OK
+ Container linqo-j-worker-check-run-d7f937a7e0e2 Creating
+ Container linqo-j-worker-check-run-d7f937a7e0e2 Created
+
+## clicks_outage 21:14:31
+  confirmed 8 dead before 29
+   {'probes': 0, 'reports': 0, 'clicks': 8, 'dead': 29}
+   {'probes': 0, 'reports': 0, 'clicks': 8, 'dead': 29}
+   {'probes': 0, 'reports': 0, 'clicks': 8, 'dead': 29}
+   {'probes': 0, 'reports': 0, 'clicks': 8, 'dead': 29}
+   {'probes': 0, 'reports': 0, 'clicks': 8, 'dead': 29}
+   {'probes': 0, 'reports': 0, 'clicks': 8, 'dead': 29}
+  recovered True
+three-minute MongoDB outage: counted 8 of 8, 26s after restart queues {'probes': 0, 'reports': 0, 'clicks': 0, 'dead': 29}
+-- healthy again: True
+## report_blip 21:18:25
+function down 12s: accepted 202 -> final completed queues {'probes': 0, 'reports': 0, 'clicks': 0, 'dead': 29}
+-- healthy again: True
+## minio_outage 21:19:42
+MinIO down 40s: accepted 202 -> final completed 12s after restart
+-- healthy again: True
+## report_flood 21:20:36
+  frozen function, queues {'probes': 0, 'reports': 10, 'clicks': 0, 'dead': 29}
+  frozen function, queues {'probes': 0, 'reports': 19, 'clicks': 0, 'dead': 29}
+  frozen function, queues {'probes': 0, 'reports': 19, 'clicks': 0, 'dead': 29}
+  frozen function, queues {'probes': 0, 'reports': 19, 'clicks': 0, 'dead': 29}
+  frozen function, queues {'probes': 0, 'reports': 19, 'clicks': 0, 'dead': 29}
+  frozen function, queues {'probes': 0, 'reports': 19, 'clicks': 0, 'dead': 29}
+flood: states Counter({'completed': 10}) queues {'probes': 0, 'reports': 0, 'clicks': 0, 'dead': 29}
+-- healthy again: True
+## pause_primary 21:26:26
+frozen primary mongo1 ({'200': 247, '503': 50}, 'max 1.1s') failures from 0.3 to 10.2 s
+  recovered True
+-- healthy again: True
+
+[exited with code 0]
+
+# Final version: stack checks, frontend stopped, function down for good, both experiments
+up=0
+PASS CSV contains every click
+PASS monitoring sees every component up
+----------------------------------------------------------------------
+Ran 12 tests in 1.180s
+
+OK
+
+OK
+Persisted test object: reports/0d41aee1-cbea-4169-9138-8246630d4d1f.csv
+PASS Mongo majority transaction, all-member replication, unique index
+PASS S3 bytes, content type, size, SHA-256, read-only API account
+{"Type":"json-file","Config":{"max-file":"3","max-size":"10m"}}
+-- frontend stopped
+degraded [{'name': 'nginx', 'status': 'degraded', 'checked_at': '2026-12-15T16:29:36.325Z', 'duration_ms': 1002, 'error': 'timeout', 'details': {'routes_to_api': True, 'routes_to_frontend': False}}]
+{"status":"up","
+function down for good: accepted 202 -> failed after 112s
+{'probes': 0, 'reports': 0, 'clicks': 0, 'dead': 30}
+healthy True
+[   0.9s] preflight ok
+[   1.0s] baseline start
+[  11.0s] failure command
+[  12.4s] failure returned
+[  42.4s] restart command
+[  43.4s] restart returned
+[  49.4s] recovered
+PASS baseline saw both instances: ['api-1', 'api-2']
+PASS survivor served throughout: longest gap 211 ms
+PASS longest gap without any success < 2 s: 211 ms
+PASS monitoring reported not up within 15 s: 2015
+PASS stopped instance rejoined: 37974
+PASS system up at end: up
+failures by phase: {'baseline': {}, 'failure': {'502': 1, '504': 6}, 'after_restart': {'502': 1}}
+PASSED
+[  58.1s] restart returned
+[  67.1s] recovered
+[  71.1s] verified 115 acknowledged links, click total 115
+PASS a new primary was elected: mongo3 -> mongo1
+PASS writes succeeded again: 11327
+PASS write outage at most 30 s: 11327
+PASS monitoring reported not up within 15 s: 3969
+PASS every acknowledged link readable with the right original_url: 115 checked, unreadable []
+PASS click total stable and acknowledged <= total <= acknowledged + uncertain: {'acknowledged': 115, 'uncertain': 20, 'total': 115, 'lower': 115, 'upper': 135, 'within_bounds': True}
+PASS dead_letters did not grow: 30 -> 30
+PASS old primary rejoined as secondary: secondary
+PASS system up at end: up
+failures during the experiment (write): {'baseline': {}, 'failure': {'503': 20}, 'after_restart': {}}
+failures during the experiment (read): {'baseline': {}, 'failure': {'503': 50}, 'after_restart': {}}
+failures during the experiment (click): {'baseline': {}, 'failure': {'503': 20}, 'after_restart': {}}
+PASSED

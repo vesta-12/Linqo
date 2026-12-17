@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-12-10T19:00:29.744080+00:00",
+  "status": "PASS",
+  "base_url": "http://127.0.0.1:8080",
+  "scope": "Real API/frontend, empty disposable test database, no seeded analytics/completed CSV, Worker/function/monitor not running",
+  "observed_instances": [
+    "api-1",
+    "api-2"
+  ],
+  "requests": [
+    {
+      "path": "/links",
+      "status": 200,
+      "content_type": "text/html",
+      "body": null
+    },
+    {
+      "path": "/analytics",
+      "status": 200,
+      "content_type": "text/html",
+      "body": null
+    },
+    {
+      "path": "/reports",
+      "status": 200,
+      "content_type": "text/html",
+      "body": null
+    },
+    {
+      "path": "/system",
+      "status": 200,
+      "content_type": "text/html",
+      "body": null
+    },
+    {
+      "path": "/api/v1/links",
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "items": [],
+        "next_cursor": null,
+        "has_more": false,
+        "served_by": "api-1"
+      }
+    },
+    {
+      "path": "/healthz",
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "alive",
+        "served_by": "api-2"
+      }
+    },
+    {
+      "path": "/readyz",
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "ready",
+        "dependencies": {
+          "mongodb": {
+            "status": "up",
+            "checked_at": "2026-12-10T19:00:29.678941Z"
+          },
+          "rabbitmq": {
+            "status": "up",
+            "checked_at": "2026-12-10T19:00:29.681099Z"
+          }
+        },
+        "served_by": "api-1"
+      }
+    }
+  ],
+  "stop_command": "kill -TERM 31952"
+}

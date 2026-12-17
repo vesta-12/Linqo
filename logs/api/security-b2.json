@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-10T17:16:41.396087+00:00",
+  "status": "PASS",
+  "original_copy": {
+    "branch": "docs/foundation-contract",
+    "head": "e677fb69b66bee9baaef6a81d392b78fc01a7a27",
+    "status": "AM main.py\n",
+    "index": "100644 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 0\tmain.py\n",
+    "main": "bec6b07c8dc4f5cca9a44b4d1ea001eb4bdc141a8f258929a81519b600905ea0",
+    "staged": "c58a28faaa8b65855095c63437886b7824e5439c71cf76a491b3291ff7dbf89f",
+    "unstaged": "0ab5a523688664c0a4d3db0e707e9ecace80a13bb946a8125fe148d724b52a70"
+  },
+  "original_files_unchanged": 18,
+  "contract_reference": {
+    "revision": "5a995db64a124a10cfd1d22b7c571d5d1908ae12",
+    "openapi_version": "1.0.0",
+    "messages_version": "1.0",
+    "openapi_sha256": "bc803aef270f2a6ede5239280b7b69eaed3791b9742769c52cda5fc92e9950ad",
+    "messages_sha256": "2084af41088428534af187242298f9983a6560a9cd0a532995feb1122044ded6",
+    "note": "Resolved schema test snapshots only; original contracts are unchanged."
+  },
+  "candidate_files_scanned": 63,
+  "secret_signature_findings": [],
+  "ignored_local_files": [
+    ".env",
+    ".env.api",
+    ".env.integration",
+    ".venv/",
+    ".idea/"
+  ],
+  "protected_baseline_files_unchanged": [
+    "docker-compose.yml",
+    "docker-compose.smoke.yml",
+    "tests/infrastructure/verify.py",
+    "tests/infrastructure/fixture.py",
+    "scripts/init_local_env.py",
+    ".gitignore"
+  ],
+  "scope": "Student A API/repository adapter, producer/topology and integration fixtures only; no B/C production components",
+  "checks": [
+    "Original main.py contents, Git blob/index, staged/unstaged binary diffs and branch/HEAD preserved",
+    "No common AWS/GitHub/private-key secret signatures in candidate files",
+    "No real env files, IDE files or virtual environment tracked",
+    "No HTTP fetch-client imports in API source; MongoDB/AMQP clients are explicit dependencies",
+    "Contract reference SHA-256 matches exact source Git objects",
+    "git diff --check and staged diff --check passed"
+  ],
+  "limitations": "Limited source and signature review; no universal secret detection, vulnerability scan or production penetration test claimed"
+}

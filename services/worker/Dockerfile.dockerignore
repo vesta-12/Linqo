@@ -1,0 +1,8 @@
+**
+!services/
+!services/api/
+!services/api/requirements.txt
+!services/worker/
+!services/worker/**
+**/__pycache__/
+**/*.pyc

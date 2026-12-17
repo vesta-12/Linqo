@@ -1,0 +1,15 @@
+# Compose merges the fragments as one model, with both private files available
+# for interpolation. Isolated test projects select the broker file explicitly.
+name: ${COMPOSE_PROJECT_NAME:-linqo}
+include:
+  - path:
+      - docker-compose.broker.yml
+      - docker-compose.api.yml
+      - docker-compose.storage.yml
+      - docker-compose.worker.yml
+      - docker-compose.report.yml
+      - docker-compose.frontend.yml
+      - docker-compose.monitoring.yml
+    env_file:
+      - .env
+      - .env.storage

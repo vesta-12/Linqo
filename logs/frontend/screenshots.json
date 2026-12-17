@@ -1,0 +1,223 @@
+{
+  "origin": "Actual Playwright captures; analytics/completed CSV are explicit test fixtures",
+  "fixture": "fixture.json",
+  "captures": [
+    {
+      "file": "analytics.png",
+      "width": 1440,
+      "height": 1037,
+      "bytes": 88558,
+      "sha256": "df26db25f35e79a82c6a03f567f5049d5172b711ced84e88f7d2932b7895a68a"
+    },
+    {
+      "file": "broker-down.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 88113,
+      "sha256": "75ffb1d206d7d9fff906503bc4b5043e92f5ee616ccc2e4bbaaff08a268eb797"
+    },
+    {
+      "file": "create-dialog.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 132364,
+      "sha256": "078a9244aa7a3283cbfc8c783ec54fc2af482594f27ee64252ebf844cfcc71e1"
+    },
+    {
+      "file": "database-down.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 42048,
+      "sha256": "0f467335216e7842470d47c9ea8238f1f5abc411d97b7570e523ae147d946e45"
+    },
+    {
+      "file": "empty.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 50318,
+      "sha256": "37630b73f8900c3bf5301b3566096e55c29ef9b80b60b4f206fc4a008d0cee6b"
+    },
+    {
+      "file": "link-details.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 138206,
+      "sha256": "a22a43b7ede704a9e96df97ec17050e189f8d3cc7d48f3f630291e599d836b11"
+    },
+    {
+      "file": "links.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 100664,
+      "sha256": "a87a31b35bfb416d0d9562cab5ae7ec5260c4154519745af2af6a54f4db66352"
+    },
+    {
+      "file": "mobile-dialog.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 59240,
+      "sha256": "b1f5b4660b7c5fb973b9ea21684eee877d17453ade9a2d840cc09a5d01462595"
+    },
+    {
+      "file": "mobile.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 56357,
+      "sha256": "0e9ba68fc841b360ad8a77388b9964962f1dc6f3a7e06cb4a7b2aabda1818981"
+    },
+    {
+      "file": "reports.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 66253,
+      "sha256": "ef5fb2754c2f9f166f439a52513f67020b2079de405a08b48b793266721550b1"
+    },
+    {
+      "file": "responsive-1024-analytics.png",
+      "width": 1024,
+      "height": 768,
+      "bytes": 59669,
+      "sha256": "dc861a68400c7d62422889058532cf44cdef9f62787da3fa9abfe7885c7c4d67"
+    },
+    {
+      "file": "responsive-1024-links.png",
+      "width": 1024,
+      "height": 768,
+      "bytes": 84650,
+      "sha256": "4e181d675b84e2daafe8f74ab6890dc9fb132dddb80fa826c644b64c6cc13f5c"
+    },
+    {
+      "file": "responsive-1024-reports.png",
+      "width": 1024,
+      "height": 768,
+      "bytes": 51691,
+      "sha256": "abf91ef22831e8f046a443d5fcdefb02a110d93b502c65c8fd166697612abfed"
+    },
+    {
+      "file": "responsive-1024-system.png",
+      "width": 1024,
+      "height": 1164,
+      "bytes": 105688,
+      "sha256": "c51febd5cfbb1ba3698fe5047b5617cd9929169dd494075871419bf709665b46"
+    },
+    {
+      "file": "responsive-1280-analytics.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 64241,
+      "sha256": "355bce660d6f8c65079c1b8706353d594666c83ff2e59b097541ac34b8704baf"
+    },
+    {
+      "file": "responsive-1280-links.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 88286,
+      "sha256": "573cfa0c5ef8d191d23f43c6e8c41cbe1fd650e0dce20c22df6e079075655581"
+    },
+    {
+      "file": "responsive-1280-reports.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 53041,
+      "sha256": "1eb46515843938131a69bf395296d04f545a132d515f7243150f3fc245e85fd5"
+    },
+    {
+      "file": "responsive-1280-system.png",
+      "width": 1280,
+      "height": 1202,
+      "bytes": 106284,
+      "sha256": "426504b5450c693905d21e815307bddb684c7ab1ac85c6c3f8ea9f589074c10b"
+    },
+    {
+      "file": "responsive-1440-analytics.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 74461,
+      "sha256": "f64274f60cc8a12d875b8ab180d8ba7e197c67410e1a3aabf69a7a9afc047d37"
+    },
+    {
+      "file": "responsive-1440-links.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 100465,
+      "sha256": "04d75780ff1db7c9fca545f6e4148f5c71c09d8c2d988e8491ef4050517f7596"
+    },
+    {
+      "file": "responsive-1440-reports.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 55052,
+      "sha256": "1f9b99ec570740fba07e8b1dece006bb4ae15cc28ddcda8700d087852dd23a3d"
+    },
+    {
+      "file": "responsive-1440-system.png",
+      "width": 1440,
+      "height": 1182,
+      "bytes": 108544,
+      "sha256": "ceecb34887d7b36721e2822a1c7afa0e3fcabea35cbe8ec096484ea3bd73cb45"
+    },
+    {
+      "file": "responsive-1920-analytics.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 87879,
+      "sha256": "9cf7f145968997d189c407abdd55b4b12383fc413d06dd5e67d9e2b883501685"
+    },
+    {
+      "file": "responsive-1920-links.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 122478,
+      "sha256": "ad45698dc7c053b22cf4bf072d50a04bb0d1e6c382f0545e977863a8819816cb"
+    },
+    {
+      "file": "responsive-1920-reports.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 58593,
+      "sha256": "afe3b6b8fb0000cd1459881735509c1de11c3bb46c00b7205bca0a0e46adbc80"
+    },
+    {
+      "file": "responsive-1920-system.png",
+      "width": 1920,
+      "height": 1190,
+      "bytes": 111398,
+      "sha256": "dd1642e1ee726e8840ae14c348846cb6990321d3034833da46ccfc47b0244fb8"
+    },
+    {
+      "file": "responsive-390-analytics.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 46153,
+      "sha256": "f01efbc432080d548f5d228b82d5ca790507d3290142cce9558371aa2b4fe76e"
+    },
+    {
+      "file": "responsive-390-links.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 55539,
+      "sha256": "1356837727f2cdc070c42fb4407b9a66168eb383a5a2df1f2744febae97073d6"
+    },
+    {
+      "file": "responsive-390-reports.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 33539,
+      "sha256": "7efcaea277d7808bbacae68d3b4a0bd12572bebc86501d0952916d18bcabb108"
+    },
+    {
+      "file": "responsive-390-system.png",
+      "width": 390,
+      "height": 1237,
+      "bytes": 82288,
+      "sha256": "743bad7e09f27078015b03fcea1e407b247b4d73ad7de38f6981a4ee86cbd2df"
+    },
+    {
+      "file": "system.png",
+      "width": 1440,
+      "height": 1182,
+      "bytes": 112545,
+      "sha256": "9093f1237826fd70721f6f5534771f8a7ebaf63613233cb2d25aba3a42b0a9e9"
+    }
+  ]
+}

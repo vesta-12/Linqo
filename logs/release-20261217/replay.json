@@ -1,0 +1,99 @@
+{
+  "api": {
+    "source": "logs/experiments/20261216T121716Z_api/summary.json",
+    "analysis": "abc897f offline replay, including recorded post-run verification for MongoDB",
+    "checks": [
+      {
+        "name": "baseline saw both instances",
+        "passed": true,
+        "detail": [
+          "api-1",
+          "api-2"
+        ]
+      },
+      {
+        "name": "survivor served throughout",
+        "passed": true,
+        "detail": "longest gap 264 ms"
+      },
+      {
+        "name": "longest gap without any success < 2 s",
+        "passed": true,
+        "detail": "264 ms"
+      },
+      {
+        "name": "monitoring reported not up within 15 s",
+        "passed": true,
+        "detail": 4000
+      },
+      {
+        "name": "stopped instance rejoined",
+        "passed": true,
+        "detail": 34742
+      },
+      {
+        "name": "system up at end",
+        "passed": true,
+        "detail": "up"
+      }
+    ]
+  },
+  "mongodb": {
+    "source": "logs/experiments/20261216T121801Z_mongodb/summary.json",
+    "analysis": "abc897f offline replay, including recorded post-run verification for MongoDB",
+    "checks": [
+      {
+        "name": "a new primary was elected",
+        "passed": true,
+        "detail": "mongo1 -> mongo3"
+      },
+      {
+        "name": "writes succeeded again",
+        "passed": true,
+        "detail": 10910
+      },
+      {
+        "name": "write outage at most 30 s",
+        "passed": true,
+        "detail": 10910
+      },
+      {
+        "name": "monitoring reported not up within 15 s",
+        "passed": true,
+        "detail": 1012
+      },
+      {
+        "name": "every acknowledged link readable with the right original_url",
+        "passed": true,
+        "detail": "117 checked, unreadable []"
+      },
+      {
+        "name": "click total stable and acknowledged <= total <= acknowledged + uncertain",
+        "passed": true,
+        "detail": {
+          "acknowledged": 117,
+          "uncertain": 19,
+          "total": 117,
+          "lower": 117,
+          "upper": 136,
+          "within_bounds": true
+        }
+      },
+      {
+        "name": "dead_letters did not grow",
+        "passed": true,
+        "detail": "0 -> 0"
+      },
+      {
+        "name": "old primary rejoined as secondary",
+        "passed": true,
+        "detail": "secondary"
+      },
+      {
+        "name": "system up at end",
+        "passed": true,
+        "detail": "up"
+      }
+    ]
+  }
+}

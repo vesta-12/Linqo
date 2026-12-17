@@ -1,0 +1,11 @@
+HTTP: 202
+Job ID: 1d02a14c-44de-4304-b02c-b1103188858d
+Status: processing
+Status: completed
+job_id,code,snapshot_at,date,clicks,total_clicks
+1d02a14c-44de-4304-b02c-b1103188858d,LWTh2Sdx,2026-12-10T22:33:13.266Z,2026-12-10,11,11
+
+Size: 137
+SHA-256: c6d2a0b147576464549e61622d003d9d78fa666310fdc9773eda03ee2ee8bd79
+E2E seconds: 5.34
+PASS: Real report generated and downloaded
