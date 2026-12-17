@@ -11,6 +11,22 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_transport(original, messages):
+    """Policy 1.1 retains the original bindings, prefetch and quarantine headers."""
+    for label, pattern in (
+        ("topology", r"^## Transport and topology\n.*?(?=^## Envelope and semantic rules)"),
+        ("prefetch", r"[Pp]refetch: [^;\n]+"),
+        ("dead-letter headers", r"failure metadata in headers \([^)]+\)"),
+    ):
+        expected = re.findall(pattern, original, re.M | re.S)
+        actual = re.findall(pattern, messages, re.M | re.S)
+        if label == "prefetch":
+            expected = [value.lower() for value in expected]
+            actual = [value.lower() for value in actual]
+        if len(expected) != 1 or actual != expected:
+            raise SystemExit(f"Transport drift from original revision: {label}")
+
+
 def main():
     reference = json.loads((ROOT / 'tests/contracts/reference.json').read_text())
     revision = reference['revision']
@@ -35,6 +51,12 @@ def main():
     if hashlib.sha256(data).hexdigest() != reference['messages_sha256']:
         raise SystemExit('Tracked message contract checksum mismatch')
     messages = data.decode()
+    check_transport(original, messages)
+    provenance = json.loads((ROOT / "api/provenance.json").read_text())
+    if (provenance["original_revision"] != revision
+            or provenance["message_revision"] != reference["messages_version"]
+            or provenance["wire_version"] != "1.0"):
+        raise SystemExit("Unexpected message provenance")
     # Revision 1.1 is a policy correction. Pin all five wire schemas and examples.
     pattern = r'### (Schema|Example): (\w+)\s+```json\s+(.*?)\s+```'
     blocks = re.findall(pattern, messages, re.S)

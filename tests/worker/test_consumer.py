@@ -1,5 +1,6 @@
 """Click handler outage semantics, consume backoff and report retry/renew/reconcile; fakes only."""
 import asyncio
+from pathlib import Path
 from types import SimpleNamespace
 
 import aio_pika
@@ -76,11 +77,20 @@ def test_outage_raises_without_ack_or_dead_letter(click):
     assert message.acked == 0 and not dead.published and store.calls == 1
 
 
-def test_available_but_failing_dead_letters_after_three(click):
+def test_available_but_failing_dead_letters_after_three(click, monkeypatch):
+    delays = []
+
+    async def wait(seconds):
+        delays.append(seconds)
+
+    monkeypatch.setattr(main.asyncio, "sleep", wait)
     message, dead = Msg(), Dead()
     store = Store([Retryable('x'), PyMongoError('y'), Retryable('z')])
     run(main.handle(message, store, dead))
     assert store.calls == 3 and message.acked == 1 and len(dead.published) == 1
+    assert delays == [1, 2]
+    policy = (Path(__file__).parents[2] / "api/messages.md").read_text(encoding="utf-8")
+    assert f"| Click | {store.calls} | {', '.join(map(str, delays))} |" in policy
     assert dead.published[0][1]['routing_key'] == 'retry_exhausted'
 
 

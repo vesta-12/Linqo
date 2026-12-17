@@ -173,15 +173,28 @@ def test_acceptance_never_overwrites_worker_progress(reports,state):
     assert len(publisher.report_events) == 1
 
 
-def test_concurrent_first_requests_share_one_logical_job(reports):
+def test_concurrent_first_requests_share_one_logical_job(reports, monkeypatch):
     client,data,publisher,storage,links = reports
     settings = Settings()
     service = ReportService(settings,LinkService(settings,links,publisher),data,publisher,storage)
     key = str(uuid4())
+    # Force all first reads to miss before the winning reservation is visible.
+    read_job = data.get_job
+    barrier = asyncio.Barrier(16)
+
+    async def concurrent_read(job_id):
+        result = await read_job(job_id)
+        if result is None:
+            await asyncio.wait_for(barrier.wait(), timeout=2)
+        return result
+
+    monkeypatch.setattr(data, "get_job", concurrent_read)
+
     async def exercise():
         return await asyncio.gather(*(service.create(CODE,'csv',key) for _ in range(16)))
     receipts = asyncio.run(exercise())
     assert {r['job_id'] for r in receipts} == {key} and len(data.jobs) == 1
+    assert publisher.report_events
     assert all(event.model_dump() == data.jobs[key]['event'] for event in publisher.report_events)
 
 
