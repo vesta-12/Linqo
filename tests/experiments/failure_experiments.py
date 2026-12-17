@@ -209,6 +209,18 @@ def parse_hello(text):
     return None
 
 
+def reports_failure(event):
+    """True only for an answer from monitoring that says degraded or down. A failed status request
+    (502, timeout) carries no status: it is not proof that monitoring saw anything."""
+    return event['ok'] and event.get('system') in ('degraded', 'down')
+
+
+def final_system_status(statuses):
+    """What the very last status request said; None when that request failed."""
+    last = max(statuses, key=lambda e: e['elapsed_ms'], default=None)
+    return last.get('system') if last and last['ok'] else None
+
+
 def monitoring_noticed(results):
     """Monitoring has to see the failure, not stay on "up" while it happens."""
     ms = results['monitoring_not_up_ms']
@@ -587,7 +599,7 @@ def analyse_api(events, facts, restart_ms):
     stopped_before = last_event(requests, by(target), 0)
     stopped_after = first_event(requests, by(target), restart_ms or 0)
     statuses = of_kind(events, 'status')
-    not_up = first_event(statuses, lambda e: e.get('system') != 'up', 0)
+    not_up = first_event(statuses, reports_failure, 0)
     up_again = first_event(statuses, lambda e: e.get('system') == 'up', not_up['elapsed_ms']) if not_up else None
     results = {
         'stopped_instance': target, 'surviving_instance': survivor, 'requests': len(requests),
@@ -603,7 +615,7 @@ def analyse_api(events, facts, restart_ms):
         'requests_spanning_the_stop': spanning(requests),
         'monitoring_not_up_ms': not_up['elapsed_ms'] if not_up else None,
         'monitoring_up_again_ms': up_again['elapsed_ms'] if up_again else None,
-        'final_system_status': value_at_edge(statuses, 'system')}
+        'final_system_status': final_system_status(statuses)}
     checks = [
         make_check('baseline saw both instances', results['baseline_identities'] == ['api-1', 'api-2'],
                    results['baseline_identities']),
@@ -725,7 +737,7 @@ def analyse_mongodb(events, facts, restart_ms):
     seen_by_monitoring = first_event(statuses, lambda e: new is not None and e.get('mongodb_primary') == new, 0)
     old_primary_hello = last_event(hellos, lambda e: e.get('role') == 'primary' and e['member'] == old, 0)
     rejoined = first_event(hellos, lambda e: e['member'] == old and e.get('role') == 'secondary', restart_ms or 0)
-    not_up = first_event(statuses, lambda e: e.get('system') != 'up', 0)
+    not_up = first_event(statuses, reports_failure, 0)
     up_again = first_event(statuses, lambda e: e.get('system') == 'up', not_up['elapsed_ms']) if not_up else None
     verification = facts.get('verification', {})
     dead_before, dead_after = value_at_edge(statuses, 'dead_letters', 0), value_at_edge(statuses, 'dead_letters')
@@ -742,7 +754,7 @@ def analyse_mongodb(events, facts, restart_ms):
         'dead_letters_baseline': dead_before, 'dead_letters_final': dead_after,
         'old_primary_rejoined_ms': end_ms(rejoined) if rejoined else None,
         'old_primary_role_when_rejoined': rejoined.get('role') if rejoined else None,
-        'final_system_status': value_at_edge(statuses, 'system'),
+        'final_system_status': final_system_status(statuses),
         'write': kind_results(of_kind(events, 'write'), restart_ms),
         'read': kind_results(of_kind(events, 'read'), restart_ms),
         'click': kind_results(of_kind(events, 'click'), restart_ms),

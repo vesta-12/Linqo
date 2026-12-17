@@ -4,6 +4,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import pytest  # noqa: E402
+
 import failure_experiments as fx  # noqa: E402
 
 
@@ -224,3 +226,38 @@ def test_mongodb_write_outage_over_the_limit_fails():
 def test_mongodb_monitoring_stuck_on_up_fails():
     checks = checks_of(mongo_run(system='up'), fx.analyse_mongodb, MONGO_FACTS)
     assert checks['monitoring reported not up within 15 s'] is False
+
+
+NOTICED = 'monitoring reported not up within 15 s'
+RUNS = [(api_run, fx.analyse_api, None), (mongo_run, fx.analyse_mongodb, MONGO_FACTS)]
+
+
+def replace_status(events, start, replacement):
+    return [e for e in events if not (e['kind'] == 'status' and e['elapsed_ms'] == start)] + [replacement]
+
+
+@pytest.mark.parametrize('failed', [{'status': 502}, {'error': 'TimeoutError'}])
+@pytest.mark.parametrize('make_run, analyse, facts', RUNS)
+def test_failed_status_request_is_not_detection(make_run, analyse, facts, failed):
+    events = make_run()
+    noticed_at = next(e['elapsed_ms'] for e in events if e.get('system') == 'degraded')
+    events = replace_status(events, noticed_at, event('status', noticed_at, ok=False, **failed))
+    results, _ = analyse(events, facts or {'target': 'api-1', 'survivor': 'api-2'}, 20000)
+    assert results['monitoring_not_up_ms'] is None
+    assert checks_of(events, analyse, facts)[NOTICED] is False
+
+
+def test_detection_is_the_first_explicit_answer_not_an_earlier_502():
+    events = api_run() + [event('status', 500, ok=False, status=502)]
+    results, _ = fx.analyse_api(events, {'target': 'api-1', 'survivor': 'api-2'}, 20000)
+    assert results['monitoring_not_up_ms'] == 2000
+
+
+def test_explicit_down_counts_as_detection():
+    assert checks_of(api_run(system_after=('down', 'up')))[NOTICED] is True
+
+
+@pytest.mark.parametrize('make_run, analyse, facts', RUNS)
+def test_failed_last_status_request_is_not_up_at_end(make_run, analyse, facts):
+    events = make_run() + [event('status', 22000, ok=False, status=502)]
+    assert checks_of(events, analyse, facts)['system up at end'] is False

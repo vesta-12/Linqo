@@ -49,6 +49,16 @@ def wait_for(probe, step, seconds=60):
     raise SystemExit(f'FAIL {step}: timed out after {seconds}s')
 
 
+def serving_instance(result, code):
+    """Name the instance behind a response, but only for HTTP 200 with the expected link.
+    Error responses carry served_by too, so an instance that only fails must not count."""
+    status, body = result
+    data = json.loads(body) if status == 200 else {}
+    if data.get('code') != code:
+        raise SystemExit(f'FAIL read link: expected 200 with code {code!r}, got {status} with {data.get("code")!r}')
+    return data['served_by']
+
+
 def main():
     base = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else 'http://localhost:8080'
 
@@ -59,7 +69,7 @@ def main():
     expect(status, 201, 'create link')
     code = json.loads(body)['code']
 
-    served = {json.loads(call(f'{base}/api/v1/links/{code}')[1])['served_by'] for _ in range(10)}
+    served = {serving_instance(call(f'{base}/api/v1/links/{code}'), code) for _ in range(10)}
     expect(served, {'api-1', 'api-2'}, 'both API instances serve requests')
 
     expect([call(f'{base}/r/{code}')[0] for _ in range(CLICKS)], [302] * CLICKS, 'redirects')
